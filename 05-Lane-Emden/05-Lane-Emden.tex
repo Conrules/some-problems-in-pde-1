@@ -1,0 +1,525 @@
+% Self-contained manuscript. Compile with pdfLaTeX three times.
+% The shared first-author note and affiliation are set in the authorinfo command.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,booktabs,etoolbox}
+\usepackage[a4paper,top=28mm,bottom=27mm,left=27mm,right=27mm,headheight=16pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage{xcolor,fancyhdr,titlesec,needspace}
+\definecolor{deep}{HTML}{162E43}
+\definecolor{pine}{HTML}{065E57}
+\definecolor{quiet}{HTML}{455D6A}
+\usepackage[colorlinks=true,allcolors=pine,bookmarksnumbered=true,pdfencoding=auto,psdextra]{hyperref}
+\urlstyle{same}
+\newcommand{\shortname}{}
+\newcommand{\authorinfo}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par
+  \footnotetext{\normalcolor Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\small\itshape\color{quiet}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{quiet}\shortname}
+\fancyhead[R]{\small\color{deep}\thepage}
+\fancyfoot[C]{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small\thepage}}
+\newcommand{\paperhead}[5]{%
+\renewcommand{\shortname}{#2}%
+\hypersetup{pdftitle={#1},pdfsubject={#2},pdfkeywords={#4},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+\thispagestyle{opening}
+\begingroup
+\centering\color{deep}\fontsize{20}{23.5}\selectfont\bfseries #1\par
+\ifx\authorinfo\empty\else\vspace{9pt}\normalfont\large\authorinfo\par\fi
+\endgroup
+\vspace{14pt}
+\begingroup
+\leftskip=12pt\rightskip=12pt\parindent=0pt\small
+{\color{deep}\bfseries Abstract.}\enspace #3\par
+\vspace{5pt}
+{\itshape Keywords.}\enspace #4.\par
+{\itshape 2020 Mathematics Subject Classification.}\enspace #5.\par
+\endgroup
+\vspace{3pt}}
+\titleformat{\section}{\normalfont\large\bfseries\color{deep}}{\thesection.}{.58em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{deep}}{\thesubsection.}{.5em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{3pt}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.2pt plus .4pt minus .2pt}
+\linespread{1.065}
+\AtBeginDocument{\setlength{\abovedisplayskip}{6.5pt plus 1.5pt minus 1pt}\setlength{\belowdisplayskip}{6.5pt plus 1.5pt minus 1pt}\setlength{\abovedisplayshortskip}{4pt plus 1pt}\setlength{\belowdisplayshortskip}{4pt plus 1pt}}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheoremstyle{mt}{6pt}{5pt}{\itshape}{}{\bfseries\color{deep}}{.}{.5em}{}
+\theoremstyle{mt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{claim}{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathbb D}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\widetilde}
+\newcommand{\p}{\partial}
+\newcommand{\link}[2]{\href{#1}{#2}}
+\AtBeginEnvironment{thebibliography}{\small}
+\newcommand{\Om}{\Omega}
+\newcommand{\Ma}{\mathcal M}
+\newcommand{\GG}{\mathcal G}
+\begin{document}
+\paperhead{Single-pole concentration and its scale\texorpdfstring{\\}{ }for a Lane--Emden system}
+{Single-pole concentration for a Lane--Emden system}
+{We study positive least-energy solutions of the Dirichlet Lane--Emden
+system as one exponent tends to infinity and the other stays fixed.
+Along a subsequence the source converges to a single point mass at a pole
+maximizing the appropriate Green function norm. This identifies the profiles
+conjectured by Abatangelo, Salda\~na and Tavares. A unique maximizing pole
+gives convergence of the full family, whereas an annulus admits selections
+with distinct limits. We also determine the order of the radius containing
+half the source mass, including a logarithmic correction in the plane, and
+derive asymptotic formulas for the best variational constant and the total
+mass. The proof combines strict convexity with a quantitative estimate for
+the loss in averaging two Green functions.}
+{Lane--Emden system, least energy, Green function, concentration, relative entropy}
+{35J47, 35J08, 35B44}
+
+\section{Introduction}
+Let $\Om\subset\R^d$, $d\ge1$, be a bounded connected domain of class
+$C^{2,\gamma}$, $0<\gamma<1$. Fix $\alpha>0$, set $q=\alpha+1$ and
+assume $q<d/(d-2)$ if $d\ge3$. For sufficiently large
+$\beta$ let $(U_\beta,V_\beta)$ be a positive least-energy solution of
+\begin{equation}\label{eq:system}
+ \begin{cases}
+ -\Delta U_\beta=V_\beta^\beta,\qquad
+ -\Delta V_\beta=U_\beta^\alpha &\text{in }\Om,\\
+ U_\beta=V_\beta=0 &\text{on }\partial\Om.
+ \end{cases}
+\end{equation}
+A least-energy solution minimizes
+\[
+ \mathcal E_\beta(U,V)=\int_\Om \nabla U\cdot\nabla V\dd x
+  -\frac1q\int_\Om |U|^q\dd x
+  -\frac1{\beta+1}\int_\Om |V|^{\beta+1}\dd x
+\]
+among all nonzero solutions, with the powers $t^a$ extended to $|t|^{a-1}t$
+for signed functions. Write $G_y(x)=G_\Om(x,y)$ for the Dirichlet Green function of $-\Delta$
+with pole at $y$ and $\GG\mu=\int G_y\dd\mu(y)$ for the potential of a
+finite measure. For densities we write $\GG f=\GG(f\dd x)$. Set
+\[
+ M=\max_{y\in\Om}\|G_y\|_{L^q(\Om)},\qquad
+ \Ma=\{y\in\Om:\|G_y\|_q=M\},\qquad C_*=M^{-q/(q-1)} .
+\]
+
+Abatangelo, Salda\~na and Tavares \cite[Theorems 1.1 and 1.2]{AST}
+obtained subsequential compactness for \eqref{eq:system} and identified
+the limiting profile on a ball. Their argument reduces the general case to
+a variational problem with a measure as the Laplacian. At $q=1$ this problem
+was studied by Parini, Ruf and Tarsi \cite{PRT}. For $q>1$ the results
+of \cite[Propositions 2.14--2.16]{AST} give a minimizer proportional to
+$G_a$ for any $a\in\Ma$ and uniqueness up to sign after normalization if
+$\Ma$ is a singleton. The issue is whether a limiting source can distribute
+its mass among several maximizing poles.
+
+We prove that strict convexity excludes every such distribution. This
+yields the profiles proposed in \cite[Remark 4.7]{AST} along a subsequence
+on a general domain. It also separates the question of concentration at a
+single pole from the question of selecting the same pole for every $\beta$.
+
+\begin{theorem}\label{concentration}
+For every sequence $\beta\to\infty$ there are a subsequence and $a\in\Ma$
+such that
+\begin{equation}\label{eq:profiles}
+ \begin{aligned}
+ V_\beta^\beta\dd x&\rightharpoonup C_*\delta_a
+   &&\text{as measures on }\overline\Om,\\
+ U_\beta&\longrightarrow C_*G_a &&\text{in }L^q(\Om),\\
+ V_\beta&\longrightarrow C_*^\alpha\GG(G_a^\alpha)
+   &&\text{in }C(\overline\Om).
+ \end{aligned}
+\end{equation}
+If $\Ma$ is a singleton, the full family converges. On an annulus in
+$d\ge2$ one can choose positive least-energy solutions for which the source
+has two distinct subsequential limits.
+\end{theorem}
+
+Our second result quantifies the concentration without assuming that
+$\Ma$ is finite or that the maxima are nondegenerate. Write
+\[
+ p=1+1/\beta,\qquad s=1-1/p=1/(\beta+1),\qquad
+ m_\beta=\int_\Om V_\beta^\beta\dd x,\qquad f_\beta=V_\beta^\beta/m_\beta .
+\]
+For $1<p<q$ the relevant variational constant is
+\begin{equation}\label{eq:quotient}
+ \Lambda_{p,q}=\inf_{\substack{f\ge0,\ \int_\Om f=1\\ f\in L^p(\Om)}}
+                  \frac{\|f\|_p}{\|\GG f\|_q}.
+\end{equation}
+For a probability density $f$, let $r_{1/2}(f)$ be the infimum of radii
+of Euclidean balls carrying at least half its mass, with $f$ extended
+by zero outside $\Om$. For $d\ge2$ set $\eta=d-(d-2)q>0$ and
+\[
+ R_s=\begin{cases}
+       s^{1/\eta}, & d\ge3,\\
+       s^{1/2}(\log(1/s))^{-(q-1)/2},&d=2 .
+     \end{cases}
+\]
+
+\begin{theorem}\label{scale}
+Suppose $d\ge2$. As $s\downarrow0$, uniformly over the choice of positive
+least-energy solution,
+\begin{equation}\label{eq:rates}
+ \begin{aligned}
+ r_{1/2}(f_\beta)&\asymp R_s,\qquad
+ M^q-\|\GG f_\beta\|_q^q\asymp s,\\
+ \log(M\Lambda_{p,q})&=d s\log(1/R_s)+O(s),\\
+ \log(m_\beta/C_*)&=\frac{d}{q-1}s\log(1/R_s)+O(s).
+ \end{aligned}
+\end{equation}
+The comparison constants depend only on $\Om$ and $q$.
+\end{theorem}
+
+In particular, in dimension two the leading terms of
+$\log(M\Lambda_{p,q})$ are $s\log(1/s)+(q-1)s\log\log(1/s)$.
+The extra logarithm arises from averaging the convexity gap over an
+annular sector around two nearby logarithmic poles. To obtain the radius
+estimate we compare the resulting moment bound with the entropy cost of
+concentrating the source.
+
+\section{Equality for the Green operator on measures}
+Extend $G_y$ by the zero function when $y\in\partial\Om$. The map
+$y\mapsto G_y\in L^q(\Om)$ is continuous. Indeed one can choose a slightly
+larger admissible exponent, use the uniform integrable-power estimates
+from the fundamental solution (a logarithm in the plane) and apply pointwise
+convergence away from a limiting pole. In dimension one this follows directly
+from the Green function of an interval. Thus $\Ma$ is compact in $\Om$.
+
+\begin{lemma}\label{strict}
+For a probability $\nu$ on $\overline\Om$ one has
+$\|\GG\nu\|_q\le M$, where $\GG\nu=\int G_y\dd\nu(y)$.
+Equality holds exactly for $\nu=\delta_a$, $a\in\Ma$.
+\end{lemma}
+\begin{proof}
+Write $\GG\nu$ as the mean of $(G_y+G_z)/2$ under $\nu\otimes\nu$.
+By convexity,
+\[
+ \|\GG\nu\|_q^q\le\iint\|(G_y+G_z)/2\|_q^q\dd\nu(y)\dd\nu(z)\le M^q.
+\]
+Equality forces $y,z\in\Ma$ and $G_y=G_z$ for almost every pair by strict
+convexity of the $q$-th power. Taking distributional Laplacians forces $y=z$.
+Two independent draws agree almost surely only for a point mass.
+\end{proof}
+
+This argument gives the equality cases in the relaxed problem of
+\cite[Theorem 1.6(b)]{AST}. Write $BL_0(\Om)$ for the space of
+$u\in W^{1,1}_0(\Om)$ whose distributional Laplacian is a finite Radon
+measure. For $u$ in this space and $\mu=-\Delta u$ the representation
+$u=\GG\mu$ holds by \cite[Remark A.8]{AST}.
+
+\begin{corollary}\label{cor:classify}
+The minimizers of $|\Delta u|(\Om)$ over $u\in BL_0(\Om)$ with
+$\|u\|_q=1$ are precisely $\pm G_a/M$, $a\in\Ma$.
+\end{corollary}
+\begin{proof}
+The inequalities $|u|\le\GG|\mu|$ and
+$\|\GG|\mu|\|_q\le M|\mu|(\Om)$ give the lower bound $1/M$.
+It is attained by $G_a/M$ for each $a\in\Ma$. In the equality case
+Lemma~\ref{strict} applied to the probability $M|\mu|$ gives a single
+point mass, so $\mu=\pm\delta_a/M$.
+\end{proof}
+
+This is where $q>1$ enters. For $q=1$ every probability supported on
+the set of maximizing poles gives equality by linearity on positive
+functions.
+
+\section{The variational limit and the choice of pole}
+\subsection{The least-energy quotient}
+For completeness we verify the relation to \eqref{eq:quotient} used in
+\cite[Theorem 3.1]{AST}. We work with $\beta$ large enough that $p<q$.
+The function $f_\beta$ minimizes \eqref{eq:quotient}, and
+\begin{equation}\label{eq:mass}
+ m_\beta^{q-p}=\frac{\|f_\beta\|_p^p}{\|\GG f_\beta\|_q^q}.
+\end{equation}
+Indeed, testing each equation against the other component gives
+\[
+ \int_\Om\nabla U_\beta\cdot\nabla V_\beta\dd x
+ =\int_\Om U_\beta^q\dd x=\int_\Om V_\beta^{\beta+1}\dd x=:E.
+\]
+Since $U_\beta=m_\beta\GG f_\beta$ and $\beta p=\beta+1$,
+this proves \eqref{eq:mass}. The quotient at $f_\beta$ is $E^{1/p-1/q}$,
+whereas the energy is $(1/p-1/q)E$.
+
+To see that the infimum produces a solution, first allow arbitrary nonzero
+real $f$ in the quotient. Positivity gives $|\GG f|\le\GG|f|$, and
+homogeneity recovers \eqref{eq:quotient}. The operator $\GG$ is compact
+from $L^p$ to $L^q$. Indeed, the continuous map $y\mapsto G_y\in L^q$
+can be approximated uniformly on $\overline\Om$ by finite sums
+$\sum_j\chi_j(y)G_{y_j}$ using a continuous partition of unity. Each gives
+a finite-rank operator and the error in the image of $f$ is bounded by
+the uniform approximation error times $\|f\|_1$. Maximizing $\|\GG f\|_q$
+on the weakly compact unit ball of $L^p$ thus gives a nonnegative
+extremizer $f$. Write $w=\GG f$. Differentiating the unrestricted
+quotient and using symmetry of the kernel yields
+\[
+ f^{p-1}=\kappa\GG(w^{q-1}),\qquad
+ \kappa=\frac{\|f\|_p^p}{\|w\|_q^q}.
+\]
+For $t=\kappa^{1/(q-p)}$, set $U=tw$ and $V=(tf)^{p-1}$. Then
+$V=\GG(U^\alpha)$ and $U=\GG(V^\beta)$. Both components are positive
+in $\Om$. In fact $\GG$ maps $L^{q/(q-1)}$ continuously to
+$C(\overline\Om)$ by continuity of the kernel-valued map, so $V$ and
+then $U$ are bounded. Dirichlet regularity gives a classical solution
+\cite[Chapters 6 and 9]{GT}. This solution attains the infimum of the
+quotient. The same energy identity holds for signed solutions with
+$E=\int_\Om |U|^q\dd x=\int_\Om |V|^{\beta+1}\dd x$ and source
+$|V|^{\beta-1}V$. Since energy and quotient increase strictly with $E$,
+the constructed solution has least energy, and every positive
+least-energy solution satisfies
+\[
+ \Lambda_{p,q}=\|f_\beta\|_p/\|\GG f_\beta\|_q .
+\]
+
+\subsection{Concentration and the annulus}
+\begin{proof}[Proof of Theorem~\ref{concentration}]
+By H\"older and Lemma \ref{strict},
+$\Lambda_{p,q}\ge|\Om|^{1/p-1}/M$.
+Use a fixed probability density uniform on a small ball about any $a\in\Ma$
+in \eqref{eq:quotient}. First let $p\downarrow1$, then shrink that ball. The $L^q$ continuity
+of the kernel gives $\Lambda_{p,q}\to1/M$. It follows that
+$\|\GG f_\beta\|_q\to M$ and $\|f_\beta\|_p\to1$.
+
+By compactness of the probabilities on $\overline\Om$ there is a subsequence
+along which $f_\beta\dd x$ converges weakly to a probability $\nu$.
+Then $\GG f_\beta\to\GG\nu$ in $L^q$ by the same finite-rank
+approximation, since weak convergence suffices for each coefficient
+$\int\chi_j f_\beta\dd x$. Lemma \ref{strict} gives $\nu=\delta_a$ for some $a\in\Ma$.
+By \eqref{eq:mass},
+\[
+       m_\beta^{q-p}=\frac{\|f_\beta\|_p^p}{\|\GG f_\beta\|_q^q}
+        \ \longrightarrow\ M^{-q}.
+\]
+Thus $m_\beta\to C_*$. The first two conclusions of \eqref{eq:profiles} follow.
+The power map sends nonnegative $L^q$ data continuously to $L^{q/\alpha}$
+under $u\mapsto u^\alpha$. Since $q/\alpha$ is conjugate to $q$,
+$\|\GG h\|_\infty\le M\|h\|_{q/\alpha}$ proves the last conclusion.
+If $\Ma$ is a singleton, compactness and the unique possible limit prove full
+convergence.
+
+For the final assertion take the smooth connected annulus $1<|x|<2$ in $d\ge2$.
+Choose positive least-energy solutions along a strictly increasing sequence
+of exponents tending to infinity and extract a subsequence
+as above. Its pole $a$ is nonzero. On alternating terms replace the solution
+by its composition with $x\mapsto-x$, an isometry preserving the equations
+and the energy. The two resulting subsequences concentrate at $a$ and $-a$.
+This selection has no single limit, even in distributions.
+\end{proof}
+
+The annulus example uses the freedom to choose different least-energy
+solutions at different exponents. It leaves open the behavior of any
+particular branch selected by additional conditions.
+
+\section{A quantitative convexity estimate}
+For the rest of the paper assume $d\ge2$.
+With $D=\operatorname{diam}\Om$, for $0<r\le D$ put
+\[
+ L(r)=q+2+\log(D/r),\qquad
+ W(r)=\begin{cases}r^\eta,&d\ge3,\\ r^2L(r)^{q-1},&d=2.\end{cases}
+ \quad W(0)=0.
+\]
+The weight $W$ is increasing. In fact
+\begin{equation}\label{eq:growth}
+ \frac{\eta}{2}\le\frac{r W'(r)}{W(r)}\le\eta,\qquad 0<r\le D.
+\end{equation}
+In the plane the middle expression is $2-(q-1)/L(r)$ and $\eta=2$.
+
+\begin{lemma}\label{lem:modulus}
+Every probability density $f$ on $\Om$ satisfies
+\begin{equation}\label{eq:moment}
+ \iint_{\Om\times\Om} W(|y-z|) f(y)f(z)\dd y\dd z\le C\delta(f),
+ \qquad \delta(f)=M^q-\|\GG f\|_q^q .
+\end{equation}
+\end{lemma}
+\begin{proof}
+By the proof of Lemma \ref{strict} it suffices to bound
+$M^q-\|(G_y+G_z)/2\|_q^q$ below by $c W(|y-z|)$.
+The gap is continuous on $\overline\Om\times\overline\Om$ and its
+zero set consists precisely of $(a,a)$ with $a\in\Ma$. By compactness
+we need only treat $y,z$ in a fixed compact
+interior neighborhood of $\Ma$ at small separation $h=|y-z|$. There the
+regular part of the kernel and its first derivatives are bounded uniformly
+for observation points in a slightly larger compact neighborhood.
+
+Set
+\[
+ H_q(a,b)=\frac{a^q+b^q}{2}-\left(\frac{a+b}{2}\right)^q,
+ \qquad a,b\ge0 .
+\]
+The gap in question is at least $\int_\Om H_q(G_y(x),G_z(x))\dd x$.
+For $d\ge3$ take $|x-y|<c_0 h$ with $c_0>0$ small.
+Then $G_y(x)\ge2G_z(x)$ and $G_y(x)\ge c h^{2-d}$.
+Indeed the leading terms are positive multiples of $|x-y|^{2-d}$ and
+$|x-z|^{2-d}$ with $|x-z|\ge(1-c_0)h$, while the regular parts are bounded.
+As $\min_{0\le t\le1/2}H_q(1,t)>0$, the gap on this ball is at least
+$c_qG_y(x)^q$. Integration gives $c h^\eta$.
+
+For $d=2$, use $x=y+r\omega$ with $|\omega|=1$, $2h\le r\le r_0$ and
+$\omega\cdot(z-y)\le-h/2$. Both kernel values are comparable with $L(r)$.
+The difference in their logarithmic singularities is at least $c h/r$
+since $|x-z|^2\ge r^2+rh$. The regular parts differ by $O(h)$, absorbed
+by taking $r_0$ small. The second derivative of $t^q$ on the intervening range
+is bounded below by $c_q L(r)^{q-2}$. Hence the integrated gap is at least
+\[
+     c h^2\int_{2h}^{r_0} L(r)^{q-2}\frac{\dd r}{r}
+           \ \gtrsim\ h^2 L(h)^{q-1}.
+\]
+For the last step the integral equals
+$(L(2h)^{q-1}-L(r_0)^{q-1})/(q-1)$. This proves \eqref{eq:moment}.
+\end{proof}
+
+\section{The concentration scale}
+\subsection{Comparison with a uniform source}
+Take $a\in\Ma$ and let $f$ be uniform on $B_R(a)$, $R=R_s$. Then
+$\GG f=G_a$ outside the ball by the mean value theorem in the pole.
+For $d\ge3$, integrating $G_a^q$ on this ball gives $O(R^\eta)$.
+In the plane, for $r=|x-a|<R$ we have
+\[
+  G_a(x)\le(2\pi)^{-1}\log(1/r)+C,\qquad
+  \GG f(x)\ge(2\pi)^{-1}\log(1/R)-C.
+\]
+The latter bound uses $|x-y|\le2R$ for all poles averaged. The positive
+difference of the $q$-th powers is bounded by
+$C(1+\log(R/r))(L(R)+\log(R/r))^{q-1}$.
+Integrating, or putting $r=R e^{-u}$, gives $O(R^2 L(R)^{q-1})$.
+In either case $\delta(f)\le C W(R)=O(s)$. Indeed, $W(R)=s$ in
+higher dimensions and $L(R)\sim\frac12\log(1/s)$ in dimension two,
+so $W(R)\asymp s$ in both cases. Since
+$\log\|f\|_p=-s\log |B_R|=d s\log(1/R)+O(s)$,
+\eqref{eq:quotient} gives
+\begin{equation}\label{eq:upper}
+       \log(M\Lambda_{p,q})\le d s\log(1/R)+C s.
+\end{equation}
+
+\subsection{An entropy bound}
+Now take $f=f_\beta$ and write $\delta=\delta(f)$ and $R=R_s$.
+By averaging in \eqref{eq:moment}, choose $b\in\Om$ with
+$\int W(|y-b|) f(y)\dd y\le C_0\delta$. For fixed $\kappa>0$ define the
+probability density on $B_D(b)$ given by
+\[
+  g(y)=Z^{-1}e^{-\kappa W(|y-b|)/s},\qquad
+  Z=\int_{B_D(b)} e^{-\kappa W(|y-b|)/s}\dd y .
+\]
+Then $c_\kappa R^d\le Z\le C_\kappa R^d$. Indeed, $W(R)\asymp s$ and
+$W(Rt)\ge W(R)t^{\eta/2}$ for $1\le t\le D/R$ by \eqref{eq:growth}. The part $r\le R$
+gives the lower bound and the tail after scaling is dominated by
+$C\,t^{d-1}\exp(-c_\kappa t^{\eta/2})$.
+
+Extend $f$ by zero to $B_D(b)$ and write
+$\mathcal H(f\mid g)=\int f\log(f/g)$ for relative entropy. It is
+nonnegative by convexity of $u\log u$ under the probability $g\dd x$.
+Applying Jensen's inequality to $\log\int f^{p-1}f\dd x$ gives
+\[
+ \begin{aligned}
+ \log\|f\|_p&\ge s\int f\log f
+   =s\mathcal H(f\mid g)-s\log Z-\kappa\int W(|y-b|)f(y)\dd y,\\
+ \log(M\Lambda_{p,q})
+ &\ge d s\log(1/R)-C_\kappa s+s\mathcal H(f\mid g)
+     +\left(\frac1{qM^q}-\kappa C_0\right)\delta .
+ \end{aligned}
+\]
+The last line uses $-\log(1-\delta/M^q)\ge\delta/M^q$.
+Fix $\kappa$ small. Comparison with \eqref{eq:upper} yields $\delta=O(s)$,
+$\mathcal H(f\mid g)=O(1)$ and the asserted logarithmic estimate.
+Since $\log\|\GG f\|_q=\log M+O(s)$, it follows that
+$\log\|f\|_p=d s\log(1/R)+O(s)$. Taking logarithms in
+\eqref{eq:mass} gives
+\[
+ \log m_\beta=\frac{p\log\|f\|_p-q\log\|\GG f\|_q}{q-p}
+ =-\frac{q\log M}{q-1}+\frac{d}{q-1}s\log(1/R)+O(s),
+\]
+where $p=1+O(s)$ and $s^2\log(1/R)=o(s)$.
+
+\subsection{The radius and the matching lower bound}
+\begin{proof}[Completion of the proof of Theorem~\ref{scale}]
+We prove the radius assertion for every fixed mass fraction
+$0<\theta<1$, writing $r_\theta$ for the infimum of radii of balls
+carrying mass at least $\theta$. The moment about $b$ is $O(s)$.
+For $T\ge1$ with $TR\le D$, Markov's inequality and \eqref{eq:growth}
+therefore give
+\[
+ \int_{\Om\setminus B_{TR}(b)} f(y)\dd y
+ \le \frac{C s}{W(TR)}
+ \le \frac{C s}{T^{\eta/2}W(R)}\le C' T^{-\eta/2}.
+\]
+Choosing $T$ so that the last expression is below $1-\theta$ gives
+$r_\theta(f)\le T R$ for all sufficiently small $s$.
+
+Conversely, if a ball $A$ carries mass at least $\theta$,
+Jensen's inequality applied separately on $A$ and $A^c$ gives
+the binary entropy bound
+\[
+ \mathcal H(f\mid g)\ge
+ u\log\frac{u}{v}+(1-u)\log\frac{1-u}{1-v}
+ \ge \theta\log(1/v)-\log 2,
+ \qquad u=\int_A f,\quad v=\int_A g .
+\]
+In the second inequality we used $u\ge\theta$ and
+$u\log u+(1-u)\log(1-u)\ge-\log 2$, with the usual limiting conventions
+at zero and one. Since the relative entropy is bounded, $v\ge c_\theta>0$.
+But $g\le C R^{-d}$, so the radius of $A$ is at least $c'_\theta R$.
+This proves $r_\theta(f)\asymp R$ and in particular the first estimate
+of \eqref{eq:rates}.
+
+For any fixed $0<c_1<\min\{1,c'_{1/2}\}$, every ball of radius $c_1R$
+therefore carries less than half the mass. Integrating over the complement
+of each such ball in \eqref{eq:moment} gives
+\[
+ C\delta\ge \frac12 W(c_1R)\ge \frac12 c_1^\eta W(R)\gtrsim s ,
+\]
+where the second inequality follows from \eqref{eq:growth}. This proves
+the matching lower bound on the deficit and completes the proof.
+\end{proof}
+
+\Needspace{13\baselineskip}
+\section*{Acknowledgment}
+{\small This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par}
+
+\section*{Declaration on the Use of Generative AI}
+{\small\hyphenpenalty=10000 This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par}
+
+\begin{thebibliography}{9}
+\bibitem{AST}
+N. Abatangelo, A. Salda\~na and H. Tavares,
+\link{https://doi.org/10.2422/2036-2145.202401_009}{An asymptotic relationship between Lane--Emden systems and the 1-bilaplacian equation},
+\emph{Ann. Sc. Norm. Super. Pisa Cl. Sci.} (5), published online in 2025.
+\link{https://journals.sns.it/index.php/annaliscienze/article/download/6825/2271}{Journal manuscript}.
+
+\bibitem{GT}
+D. Gilbarg and N. S. Trudinger,
+\link{https://doi.org/10.1007/978-3-642-61798-0}{\emph{Elliptic Partial Differential Equations of Second Order}},
+Classics in Mathematics, Springer, Berlin, 2001.
+
+\bibitem{PRT}
+E. Parini, B. Ruf and C. Tarsi,
+\link{https://doi.org/10.2422/2036-2145.201106_013}{The eigenvalue problem for the 1-biharmonic operator},
+\emph{Ann. Sc. Norm. Super. Pisa Cl. Sci.} (5) \textbf{13} (2014), 307--332.
+\end{thebibliography}
+\end{document}

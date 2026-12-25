@@ -1,0 +1,516 @@
+% Self-contained manuscript. Compile with pdfLaTeX three times.
+% The shared first-author note and affiliation are set in the authorinfo command.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,booktabs,etoolbox}
+\usepackage[a4paper,top=28mm,bottom=27mm,left=27mm,right=27mm,headheight=16pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage{xcolor,fancyhdr,titlesec,needspace}
+\definecolor{deep}{HTML}{162E43}
+\definecolor{pine}{HTML}{065E57}
+\definecolor{quiet}{HTML}{455D6A}
+\usepackage[colorlinks=true,allcolors=pine,bookmarksnumbered=true,pdfencoding=auto,psdextra]{hyperref}
+\urlstyle{same}
+\newcommand{\shortname}{}
+\newcommand{\authorinfo}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par
+  \footnotetext{\normalcolor Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\small\itshape\color{quiet}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{quiet}\shortname}
+\fancyhead[R]{\small\color{deep}\thepage}
+\fancyfoot[C]{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small\thepage}}
+\newcommand{\paperhead}[5]{%
+\renewcommand{\shortname}{#2}%
+\hypersetup{pdftitle={#1},pdfsubject={#2},pdfkeywords={#4},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+\thispagestyle{opening}
+\begingroup
+\centering\color{deep}\fontsize{20}{23.5}\selectfont\bfseries #1\par
+\ifx\authorinfo\empty\else\vspace{9pt}\normalfont\large\authorinfo\par\fi
+\endgroup
+\vspace{14pt}
+\begingroup
+\leftskip=12pt\rightskip=12pt\parindent=0pt\small
+{\color{deep}\bfseries Abstract.}\enspace #3\par
+\vspace{5pt}
+{\itshape Keywords.}\enspace #4.\par
+{\itshape 2020 Mathematics Subject Classification.}\enspace #5.\par
+\endgroup
+\vspace{3pt}}
+\titleformat{\section}{\normalfont\large\bfseries\color{deep}}{\thesection.}{.58em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{deep}}{\thesubsection.}{.5em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{3pt}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.2pt plus .4pt minus .2pt}
+\linespread{1.065}
+\AtBeginDocument{\setlength{\abovedisplayskip}{6.5pt plus 1.5pt minus 1pt}\setlength{\belowdisplayskip}{6.5pt plus 1.5pt minus 1pt}\setlength{\abovedisplayshortskip}{4pt plus 1pt}\setlength{\belowdisplayshortskip}{4pt plus 1pt}}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheoremstyle{mt}{6pt}{5pt}{\itshape}{}{\bfseries\color{deep}}{.}{.5em}{}
+\theoremstyle{mt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{claim}{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathbb D}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\widetilde}
+\newcommand{\p}{\partial}
+\newcommand{\link}[2]{\href{#1}{#2}}
+\AtBeginEnvironment{thebibliography}{\small}
+\newcommand{\Om}{\Omega}
+\newcommand{\G}{\mathcal G}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\Aq}{\mathcal A_q}
+\newcommand{\eone}{e_1}
+\newcommand{\dee}{\mathcal D}
+\newcommand{\RR}{\mathcal R}
+\begin{document}
+\paperhead{Monotone motion of the maximizing pole\texorpdfstring{\\}{ }of a Dirichlet Green function}
+{Monotone motion of the maximizing pole}
+{We construct strictly convex domains with analytic boundary in every
+dimension $d\ge2$ on which the pole maximizing the $L^q$ norm of the
+Dirichlet Green function is unique and moves strictly monotonically along
+a line as $q$ increases through its entire admissible range starting at one.
+The domains can be chosen arbitrarily close to the unit ball. This answers
+a question of Abatangelo, Salda\~na and Tavares. In the plane a polynomial
+conformal map gives a direct proof. In higher dimensions a level set
+representation extends the stationarity equation to the critical exponent.
+Two consecutive spherical harmonics then produce a displacement of order
+two in the perturbation parameter, with a sign determined by a covariance.}
+{Dirichlet Green function, maximizing pole, torsion function, domain perturbation}
+{35J08, 31B05, 35J25}
+
+\section{Introduction}
+Let $\Omega$ be a bounded smooth domain in $\R^d$ and let $G_\Om(x,y)$
+be the positive Dirichlet Green function normalized by
+$-\Delta_yG_\Om(x,y)=\delta_x$. We consider the function
+\[
+  h_q(x)=\|G_\Om(x,\cdot)\|_{L^q(\Om)},\qquad
+  1\le q<q_c,\qquad q_c=
+  \begin{cases}
+   \infty & d=2,\\
+   d/(d-2)& d\ge3.
+  \end{cases}
+\]
+The upper endpoint is dictated by the singularity at the pole. For each
+admissible $q$ the kernel depends continuously on $x$ as an $L^q$ function,
+with zero boundary values. Indeed, the fundamental solution bounds the
+kernel from above, up to an additive constant in the plane. These bounds
+give a uniform $L^{q'}$ estimate for any fixed $q<q'<q_c$, so pointwise
+convergence away from the limiting pole implies convergence in $L^q$.
+In particular $h_q$ attains a positive maximum in $\Om$.
+
+At $q=1$, $h_1$ is the torsion function, the solution of $-\Delta h_1=1$
+with zero boundary data. Its maximum enters the eigenvalue problem for the
+$1$-biharmonic operator studied by Parini, Ruf and Tarsi \cite{PRT}.
+More generally, the maximum of $h_q$ is the sharp norm of the Dirichlet
+inverse from finite measures to $L^q$. The upper bound follows by integrating
+the kernel against the total variation measure, and a unit mass at a
+maximizing pole gives equality. This formulation appears in the analysis
+of a limiting Lane--Emden system by Abatangelo, Salda\~na and Tavares
+\cite[Proposition 2.14 and Corollary 2.18]{AST}.
+
+For a ball the center maximizes $h_q$ for every admissible $q$.
+In \cite[Remark 2.19]{AST} the authors ask whether the maximizing pole can
+depend on $q$ and give a heuristic based on a fundamental solution integrated
+over a three-dimensional domain. The following result establishes the
+dependence for Dirichlet Green functions on a family of smooth domains.
+
+\begin{theorem}\label{main}
+For each $d\ge2$ there are bounded strictly convex domains with real analytic
+boundary, arbitrarily close to the unit ball in $C^\infty$, with the following
+property. For every $1\le q<q_c$ the function $h_q$ has a unique maximizing
+pole $x(q)$. In suitable coordinates $x(q)=\xi(q)e_1$, where $\xi$ is
+continuously differentiable and $\xi'(q)<0$ throughout this interval,
+with the right derivative at $q=1$.
+\end{theorem}
+
+The choice of domain is independent of $q$. The planar argument uses a
+conformal parameter for the pole. In dimensions $d\ge3$ we prescribe the
+torsion function so its maximum stays at the origin while the domain
+varies. We then compute how the other poles separate from it. The main
+uniformity issue is that $h_q^q$ diverges at $q_c$. We control differences
+of values by comparison with balls and derivatives by integration over
+superlevel sets.
+
+\section{A conformal construction in the plane}
+Let $\D$ denote the unit disk in $\C$. For small $\eps>0$, set
+\[
+ F(z)=z+\eps(z^3+z^4),\qquad \Om=F(\D).
+\]
+The derivative
+is uniformly close to $1$, giving injectivity on the closed disk by integration
+along segments. The image boundary is strictly convex by $C^2$ closeness.
+For $\tau_a(w)=(w+a)/(1+\bar a w)$, write $F(\tau_a(w))=\sum c_n(a)w^n$.
+Conformal invariance gives
+$2\pi G_\Om(F(a),F(\tau_a(w)))=\log(1/|w|)$. Changing variables and
+using Parseval's identity for the derivative of $F\circ\tau_a$ against
+$(\log(1/|w|))^q$ in polar coordinates, gives
+\[
+ \int_\Om (2\pi G_\Om(F(a),y))^q\dd y
+   =\frac{\pi\Gamma(q+1)}{2^q}S(a,q),\qquad
+ S(a,q)=\sum_{n\ge1} n^{1-q}|c_n(a)|^2. \tag{1}
+\]
+Here the radial integral is
+$\int_0^1 r^{2n-1}(\log(1/r))^q\dd r=\Gamma(q+1)/(2n)^{q+1}$.
+At $\eps=0$ the sum is $(1-|a|^2)^2\sum_{n\ge1}n^{1-q}|a|^{2n-2}\le1-|a|^2$.
+For general $\eps$, multiply this upper bound by $\sup_\D|F'|^2$ using the
+integral. Since $S(0,q)\ge1$, all maxima lie close to zero uniformly in $q$.
+There the coefficients and their first few real derivatives decay exponentially
+in $n$, uniformly in small $\eps$, by Cauchy estimates on a fixed circle of
+radius greater than one. The bound $n^{1-q}\le1$ therefore gives uniform bounds for the first three
+real derivatives in $a$ and for their first variations in $\eps$.
+At $(a,\eps)=(0,0)$ the Hessian is
+$-2(2-2^{1-q})I$. It remains uniformly negative definite near that point.
+Thus the maximum is unique and is real by conjugation symmetry.
+
+Write $x$ for real $a$. Differentiating $F(\tau_x(w))$ at $x=0$ gives
+$(1-w^2)F'(w)$. Hence
+\[
+ S_x(0,q)=2\eps^2(4\cdot3^{1-q}-3\cdot4^{1-q})>0 .
+\]
+It decreases strictly in $q$, since $4\log3>3\log4$.
+Moreover $2^{q-1}S_{xxq}$ is uniformly negative near $(x,\eps)=(0,0)$.
+Indeed, the $n=1$ term vanishes, the $n=2$ term equals $-2\log 2$ at the
+base point, and all higher terms vanish there. Uniform continuity follows from exponential
+decay and $(2/n)^{q-1}\le1$ for $n\ge2$. Since $S_x(0,q)>0$ and $S_{xx}<0$, the maximizing point $x=x(q)$
+is positive. At this point
+\[
+ S_{xq}(x,q)=S_{xq}(0,q)+\int_0^x S_{xxq}(u,q)\dd u<0,\qquad
+ x'(q)=-S_{xq}(x,q)/S_{xx}(x,q)<0.
+\]
+Since $F$ is increasing on the real diameter, the planar claim follows.
+
+\section{Perturbing the ball in higher dimensions}\label{sec:domains}
+\subsection{Prescribing the torsion function}
+Fix $d\ge3$ and denote the area of the unit sphere by $\sigma$.
+We will use the scaled Green function $\G=\sigma G_\Om$ and maximize
+\[
+   J_q(x)=\frac1\sigma\int_\Om\G(x,y)^q\dd y.
+\]
+All constants below may depend on the dimension. Define the homogeneous
+harmonic polynomials
+\[
+ P_2(x)=x_1^2-\frac{|x|^2}{d},\qquad
+ P_3(x)=x_1^3-\frac{3x_1|x|^2}{d+2},\qquad P=P_2+P_3 .
+\]
+Let $\Om_\eps$ be the component about zero of
+\[
+                 1-|x|^2+2\eps P(x)>0 . \tag{2}
+\]
+For small $\eps$ this component lies inside $B_2$ since the left side is
+negative on $\p B_2$. Its Hessian there and throughout $B_2$ is uniformly
+negative. The zero surface is analytic and close to the sphere in every
+fixed smooth norm by the implicit function theorem. These domains are
+strictly convex. Their torsion function is the left side of (2) divided by $2d$.
+In particular $x=0$ is exactly the maximizing pole for $q=1$.
+
+For each sufficiently small fixed $\eps>0$ we will show that the maximizer is
+on the first coordinate axis and its first coordinate is strictly decreasing
+in $q$ on the entire interval $[1,q_c)$. The proof uses only Green functions
+near the center and a comparison with balls. We give details of uniformity
+near $q_c$ because the unmodified integral $J_q$ diverges at that endpoint.
+
+\subsection{Uniform localization of the maximizers}\label{sec:local}
+Write $J_{q,R}$ for the ball of radius $R$ centered at zero.
+In a ball, every superlevel volume of the Green function with an arbitrary
+pole is bounded above by the corresponding volume for the central pole.
+The comparison follows from \cite[Lemma 4.2]{AST}. We recall the level set
+argument in the spirit of Talenti \cite{Talenti} to exhibit the uniform
+gap we need. For a fixed pole
+put $V(t)=|\{\G>t\}|$. At regular levels the flux is $\sigma$. Coarea,
+Cauchy--Schwarz and the isoperimetric inequality give
+\[
+   -V'(t)\ \ge\ \frac{\operatorname{area}(\p\{\G>t\})^2}{\sigma}
+              \ \ge\ \sigma(dV(t)/\sigma)^{2-2/d}.
+\]
+Since $V(0)=\sigma R^d/d$, integration gives
+\[
+ V(t)\le \frac{\sigma}{d}\big(R^{2-d}+(d-2)t\big)^{-d/(d-2)},
+\]
+with equality for the central pole.
+The formula holds at almost every level by Sard's theorem. Coarea applies
+without a missing volume term since the critical set of the nonconstant
+analytic kernel off the pole has measure zero.
+
+If $|x|\ge b>0$, then $J_{1,R}(0)-J_{1,R}(x)=|x|^2/(2d)$.
+The layer integral for $J_{q,R}(x)$ is
+$\sigma^{-1}\int_0^\infty qt^{q-1} V(t)\dd t$. In the difference of the
+two layer integrals at $q=1$, discard
+$0<t<t_0$ for a fixed $t_0$ so small that at least $b^2/(4d)$ remains after
+division by $\sigma$, uniformly for $R$ near one. On $t\ge t_0$ the factor
+$q t^{q-1}$ has a uniform positive lower bound. Thus
+$J_{q,R}(0)-J_{q,R}(x)\ge c_b>0$ for all $1\le q<q_c$.
+
+Now $B_{R_-}\subset\Om_\eps\subset B_{R_+}$ for $R_\pm=1\pm C|\eps|$.
+Scaling gives $J_{q,R}(0)=R^\lambda J_{q,1}(0)$,
+$\lambda=d-(d-2)q$, and $\lambda J_{q,1}(0)$ is uniformly bounded by
+integrating $(r^{2-d}/(d-2))^q r^{d-1}$. The two central ball values differ
+by $O(|\eps|)$ uniformly. Domain monotonicity therefore excludes $|x|\ge b$
+for small enough $|\eps|$. Indeed, the value in $\Om_\eps$ at zero is at least $J_{q,R_-}(0)$,
+whereas at any pole with $|x|\ge b$ it is at most $J_{q,R_+}(0)-c_b$.
+
+\section{The gradient at the critical exponent}\label{sec:gradient}
+Write $g(r)=(r^{2-d}-1)/(d-2)$, $r(t)=g^{-1}(t)$, and
+\[
+ \G_\eps(x,y)=g(|x-y|)-H_\eps(x,y),\quad
+ K_\eps(x,r)=\frac1\sigma\int_{\G_\eps(x,y)>g(r)}
+                              \nabla_x\G_\eps(x,y)\dd y .
+\]
+The regular part $H_\eps$ is symmetric and harmonic in each variable. For
+small $x,\eps$ it depends smoothly on the parameters up to the moving boundary
+in $y$. To justify this, pull back the harmonic Dirichlet problem for $H_\eps$
+by a radial diffeomorphism equal to the identity on $B_{1/2}$ and matching
+the analytic radial boundary near $S^{d-1}$. The coefficients and boundary
+data depend smoothly on $(x,\eps)$. On $C^{k,\gamma}(\overline B_1)$, $k\ge2$ and $0<\gamma<1$, the map
+assigning the transformed equation and the boundary trace takes values in
+$C^{k-2,\gamma}(\overline B_1)\times C^{k,\gamma}(\p B_1)$. At $\eps=0$
+it is invertible by Schauder theory \cite[Chapter 6]{GT}. The operator
+inverse depends smoothly on $\eps$ by the Neumann series. One may take any fixed number of derivatives. At the
+boundary a finite-order smooth extension in the collar suffices.
+
+Write $\avg{\,\cdot\,}$ for uniform spherical average. At level $g(r)$ the
+boundary is $y=x+\rho\omega$, $\rho=r l$, with $l$ close to $1$ satisfying
+\[
+ g(l)=r^{d-2}H_\eps(x,x+rl\omega).
+\]
+At $x=\eps=0$ the derivative in $l$ is $-1$ for every $0\le r\le1$.
+The implicit function theorem is therefore uniform on that compact interval.
+These graphs give the full level sets. Indeed, the radial derivative of $\G_\eps$
+is negative since $g'(\rho)=-\rho^{1-d}$ and $\nabla_y H_\eps$ is uniformly
+small near the base parameters. By polar integration
+\[
+ K_\eps(x,r)=\avg{\rho\omega-
+ \int_0^\rho\nabla_1H_\eps(x,x+v\omega)v^{d-1}\dd v}. \tag{3}
+\]
+Here $\nabla_1$ differentiates the first argument before evaluation.
+The quotient $K_\eps/r^d$ extends smoothly to $r=0$. To see this, let
+$l_0$ solve $g(l_0)=r^{d-2}H_\eps(x,x)$. Subtraction gives
+\[
+ (l-l_0)\int_0^1g'(l_0+u(l-l_0))\dd u
+ =r^{d-1} l\int_0^1\nabla_2H_\eps(x,x+url\omega)\cdot\omega\dd u .
+\]
+The coefficient on the left is bounded away from zero. Hence
+$l-l_0$ is $r^{d-1}$ times a smooth function. The average of
+$rl_0\omega$ vanishes, and substituting $v=\rho u$ in the integral in (3)
+gives the same factor $r^d$ for the second term.
+
+For a smooth function $f(r)=O(r^d)$ set
+\[
+ \Aq f=(q-1)\int_0^\infty t^{q-2} f(r(t))\dd t\quad(q>1),\qquad
+ \mathcal A_1 f=f(1).
+\]
+This operation has a smooth extension in $q$ to a neighborhood of
+$[1,q_c]$. On $[0,1]$ in the variable $t$, subtract
+$f(1)$ before integrating and add it back after multiplication. At infinity
+$f(r(t))=O(t^{-q_c})$. The same bounds hold for parameter derivatives of $K$.
+For $1\le q<q_c$ one has
+\[
+             q^{-1}\nabla J_q(x)=\Aq K_\eps(x,\cdot). \tag{4}
+\]
+Indeed, for $V(t,x)=|\{\G_\eps(x,\cdot)>t\}|/\sigma$ and $t>0$,
+the boundary variation formula and coarea give
+\[
+ \nabla_x V(t,x)=\frac1\sigma\int_{\{\G_\eps=t\}}
+    \frac{\nabla_x\G_\eps}{|\nabla_y\G_\eps|}\dd S_y
+ =-\partial_t K_\eps(x,r(t)).
+\]
+The pole remains in the interior of the superlevel set under small
+variations of $x$, so the volume derivative only uses the regular boundary.
+By (3) and $r'(t)=-r(t)^{d-1}$, the derivative is $O(t^{-q_c-1})$ at
+infinity, uniformly for small $x,\eps$. We may differentiate
+$J_q=q\int_0^\infty t^{q-1}V(t,x)\dd t$ and integrate by parts. At $q=1$ the boundary
+term gives exactly $K_\eps(x,1)$. This proves (4), including a smooth extension
+of its right-hand side to the critical exponent.
+
+\section{Expansion of the stationary equation}\label{sec:expansion}
+\subsection{The ball and the first variations}
+First, $K_0(0,r)=0$ and
+\[
+        D_xK_0(0,r)=-\dee(r)I,\qquad \dee(r)=r^d(2-r^d)/d . \tag{5}
+\]
+Indeed the regular part for the ball equals
+$((1-2x\cdot y+|x|^2|y|^2)^{(2-d)/2}-1)/(d-2)$.
+So $\nabla_1 H_0(0,y)=y$, $\nabla_1 H_0(x,x)=x(1-|x|^2)^{1-d}$, and
+$\nabla_x\rho|_{x=0}=-r^d\omega$. In (3) the first surface contribution
+is $-r^d I/d$ and the second is $r^{2d}I/d$. At fixed radius the interior
+contribution is $-r^d I/d$ by the mean value property in the second argument.
+
+Define $Q$ and $W$ to be the harmonic polynomial extensions to the unit ball
+of $P(\omega)^2$ and $\omega P(\omega)$, respectively. Put
+\[
+ A=\avg{\omega P(\omega)^2}
+   =2\avg{P_3(\omega)^2}\eone\ne0 .
+\]
+Reflections in the transverse coordinates force $A$ to be parallel to
+$e_1$. In its first component, parity leaves only the cross term
+$2\avg{\omega_1P_2P_3}$. The difference $\omega_1P_2-P_3$ has
+degree one on the sphere, hence is orthogonal to $P_3$.
+On the boundary of (2), $R=|y|$ satisfies
+$R^2=1+2\eps P(y)$. Taylor expansion gives
+$g(R)=-\eps P(y)+(d/2)\eps^2P(y)^2+O(\eps^3)$. Thus
+\[
+ \begin{aligned}
+ \G_\eps(0,y)&=g(|y|)+\eps P(y)-(d/2)\eps^2 Q(y)+O(\eps^3),\\
+ \nabla_x\G_\eps(0,v\omega)
+   &=(v^{1-d}-v)\omega+\eps d W(v\omega)+\eps^2 Z(v\omega)+O(\eps^3).
+ \end{aligned} \tag{6}
+\]
+For the first line $Q(y)=P(y)^2+O(\eps)$ on that boundary. In the second,
+the first variation cancels $(R^{1-d}-R)\omega=-d\eps P(\omega)\omega+O(\eps^2)$.
+To justify these expansions on the entire level surface, evaluate the
+proposed harmonic polynomials on the moving boundary. The residual boundary
+data in the first line are $O(\eps^3)$, and those after the linear term in
+the second line are $O(\eps^2)$. Their harmonic extensions obey the same
+estimates by the maximum principle. Smooth dependence in a boundary collar
+then identifies the Taylor coefficients up to the sphere, and a smooth
+extension gives the expansions also at the moving evaluation points.
+The second-order regular coefficient $Z$ is harmonic with
+$Z(0)=-(d/2)\nabla Q(0)=-d^2 A/2$ by symmetry of $H_\eps$ and the
+degree-one projection $\nabla Q(0)=d\avg{\omega Q(\omega)}$. All expansions
+here are for the smooth parts after the singular terms are removed.
+
+\subsection{The quadratic contribution}
+Use $P_r=P(r\omega)$ and $D P_r=r\partial_r P_r$. The radial level at $x=0$
+is $\rho=r+\eps u+\eps^2 v_2+O(\eps^3)$, with
+\[
+ u=r^{d-1}P_r,\qquad
+ v_2=r^{2d-3}\left(\frac{d-1}{2}P_r^2+P_r D P_r\right)
+                  -\frac d2 r^{d-1}Q(r\omega).
+\]
+This follows by setting the first line of (6) equal to $g(r)$. The coefficient
+of $\eps$ in $K_\eps(0,r)$ vanishes since $\avg{\omega P_r}=W(0)=0$.
+By orthogonality of different degrees,
+\[
+ \begin{aligned}
+ \avg{\omega P_r^2}&=r^5 A,&
+ \avg{\omega P_r D P_r}&=(5/2)r^5 A,\\
+ \avg{\omega Q(r\omega)}&=r A,&
+ \avg{P_r W(r\omega)}&=(r^4+r^6)A/2 .
+ \end{aligned}
+\]
+For the last identity keep degrees two and three of $W$ separately. Each
+inner product on the unit sphere is $A/2$.
+
+Integrating the second line of (6) up to the perturbed radius, the second
+coefficient of $K_\eps(0,r)$ is
+\[
+ (1-r^d)\avg{\omega v_2}
+ -\tfrac d2 r^{d-1}\avg{\omega u^2}
+ +d r^{d-1}\avg{uW(r\omega)}+\frac{r^d}{d}Z(0).
+\]
+The contribution of $Z$ follows from its mean value property.
+Using $\avg{\omega v_2}=((d+4)r^{2d+2}-dr^d)A/2$ gives
+\[
+ \begin{aligned}
+ K_\eps(0,r)&=\eps^2 A r^d b(r)+O(\eps^3 r^d),\\
+ b(r)&=(d+2)r^{d+2}(1-r^d)-d+\tfrac d2r^d(1+r^4).
+ \end{aligned}\tag{7}
+\]
+The remainder in (7) divided by $r^d$ is $O(\eps^3)$ in any fixed
+finite smooth norm in $r$ by Section~\ref{sec:gradient}.
+
+\section{Strict motion for all exponents}
+Set $\RR(r)=-r^d b(r)/\dee(r)$, with the limiting value at $r=0$. It decreases strictly from $d^2/2$ to $0$.
+To verify this put $z=r^d$, $a=2/d\in(0,1)$ and write
+\[
+ \RR=\tfrac{d^2}{2}(1-U(z)),\qquad
+ U(z)=\frac{z^{1+a}\big(2(1+a)(1-z)+z^a\big)}{2-z}.
+\]
+For $0<z<1$, direct differentiation and $z^a\ge z$ give
+\[
+\begin{aligned}
+ \frac{(2-z)^2U'(z)}{2z^a}
+ &= (1+a)\big((1+a)(1-z)(2-z)-z\big)+z^a(1+2a-az)\\
+ &\ge(1-z)\big((1+a)^2(2-z)+az\big)>0 .
+\end{aligned}
+\]
+
+By (4)--(5) the Jacobian in $x$ of $q^{-1}\nabla J_q$ at the unperturbed
+center is $-(\Aq\dee)I$, uniformly negative definite on $[1,q_c]$.
+It stays negative definite on a fixed small neighborhood for small $\eps$.
+Every maximizer lies in this neighborhood by Section~\ref{sec:local},
+so the critical point there is the unique global maximizer
+for $q<q_c$. Orthogonal symmetries fixing $\eone$ put it on the first axis.
+The implicit function theorem over the compact parameter interval gives a
+smooth branch through $x=0$ at $\eps=0$. By (7) its first variation
+vanishes. Inserting $r^d b=-\dee\RR$ in (4) gives
+\[
+   x_\eps(q)=-\eps^2 A\,B(q)+O_{C^1([1,q_c])}(\eps^3),\qquad
+   B(q)=\frac{\Aq(\dee\RR)}{\Aq\dee}. \tag{8}
+\]
+Here the point at $q_c$ denotes only the continuation of the stationary
+equation. We have $B(1)=0$. For $q>1$, $B$ is the mean of
+$\RR(r(t))$ against density proportional to $t^{q-2}\dee(r(t))$.
+Its derivative is the covariance of $\RR(r(t))$ and $\log t$, strictly
+positive since both increase strictly. Indeed if $T,T'$ are independent
+with this density, twice the covariance is the expectation of
+\[
+  (\RR(r(T))-\RR(r(T')))(\log T-\log T'),
+\]
+which is positive almost surely. The integrability at infinity established
+in Section~\ref{sec:gradient} also permits the logarithmic factor at $q=q_c$. At $q=1$,
+\[
+ B'(1)=\dee(1)^{-1}\int_0^\infty \dee(r(t))\RR(r(t))\frac{\dd t}{t}>0 .
+\]
+The integral converges since $\RR(1)=0$. Hence $\min_{[1,q_c]} B'>0$.
+The first coordinate in (8) has strictly negative derivative for all
+sufficiently small fixed $\eps>0$. This proves Theorem \ref{main}. \hfill$\square$
+
+\Needspace{13\baselineskip}
+\section*{Acknowledgment}
+{\small This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par}
+
+\section*{Declaration on the Use of Generative AI}
+{\small\hyphenpenalty=10000 This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par}
+
+\begin{thebibliography}{9}
+\bibitem{AST}
+N. Abatangelo, A. Salda\~na and H. Tavares,
+\link{https://doi.org/10.2422/2036-2145.202401_009}{An asymptotic relationship between Lane--Emden systems and the 1-bilaplacian equation},
+\emph{Ann. Sc. Norm. Super. Pisa Cl. Sci.} (5), published online in 2025.
+\link{https://journals.sns.it/index.php/annaliscienze/article/download/6825/2271}{Journal manuscript}.
+
+\bibitem{GT}
+D. Gilbarg and N. S. Trudinger,
+\link{https://doi.org/10.1007/978-3-642-61798-0}{\emph{Elliptic Partial Differential Equations of Second Order}},
+Classics in Mathematics, Springer, Berlin, 2001.
+
+\bibitem{PRT}
+E. Parini, B. Ruf and C. Tarsi,
+\link{https://doi.org/10.2422/2036-2145.201106_013}{The eigenvalue problem for the 1-biharmonic operator},
+\emph{Ann. Sc. Norm. Super. Pisa Cl. Sci.} (5) \textbf{13} (2014), 307--332.
+
+\bibitem{Talenti}
+G. Talenti,
+\link{https://www.numdam.org/article/ASNSP_1976_4_3_4_697_0.pdf}{Elliptic equations and rearrangements},
+\emph{Ann. Scuola Norm. Sup. Pisa Cl. Sci.} (4) \textbf{3} (1976), 697--718.
+\end{thebibliography}
+\end{document}

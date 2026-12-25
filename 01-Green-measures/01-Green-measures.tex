@@ -1,0 +1,327 @@
+% Self-contained manuscript. Compile with pdfLaTeX three times.
+% The shared first-author note and affiliation are set in the authorinfo command.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,booktabs,etoolbox}
+\usepackage[a4paper,top=28mm,bottom=27mm,left=27mm,right=27mm,headheight=16pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage{xcolor,fancyhdr,titlesec,needspace}
+\definecolor{deep}{HTML}{162E43}
+\definecolor{pine}{HTML}{065E57}
+\definecolor{quiet}{HTML}{455D6A}
+\usepackage[colorlinks=true,allcolors=pine,bookmarksnumbered=true,pdfencoding=auto,psdextra]{hyperref}
+\urlstyle{same}
+\newcommand{\shortname}{}
+\newcommand{\authorinfo}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par
+  \footnotetext{\normalcolor Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\small\itshape\color{quiet}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{quiet}\shortname}
+\fancyhead[R]{\small\color{deep}\thepage}
+\fancyfoot[C]{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small\thepage}}
+\newcommand{\paperhead}[5]{%
+\renewcommand{\shortname}{#2}%
+\hypersetup{pdftitle={#1},pdfsubject={#2},pdfkeywords={#4},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+\thispagestyle{opening}
+\begingroup
+\centering\color{deep}\fontsize{20}{23.5}\selectfont\bfseries #1\par
+\ifx\authorinfo\empty\else\vspace{9pt}\normalfont\large\authorinfo\par\fi
+\endgroup
+\vspace{14pt}
+\begingroup
+\leftskip=12pt\rightskip=12pt\parindent=0pt\small
+{\color{deep}\bfseries Abstract.}\enspace #3\par
+\vspace{5pt}
+{\itshape Keywords.}\enspace #4.\par
+{\itshape 2020 Mathematics Subject Classification.}\enspace #5.\par
+\endgroup
+\vspace{3pt}}
+\titleformat{\section}{\normalfont\large\bfseries\color{deep}}{\thesection.}{.58em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{deep}}{\thesubsection.}{.5em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{3pt}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.2pt plus .4pt minus .2pt}
+\linespread{1.065}
+\AtBeginDocument{\setlength{\abovedisplayskip}{6.5pt plus 1.5pt minus 1pt}\setlength{\belowdisplayskip}{6.5pt plus 1.5pt minus 1pt}\setlength{\abovedisplayshortskip}{4pt plus 1pt}\setlength{\belowdisplayshortskip}{4pt plus 1pt}}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheoremstyle{mt}{6pt}{5pt}{\itshape}{}{\bfseries\color{deep}}{.}{.5em}{}
+\theoremstyle{mt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{claim}{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathbb D}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\widetilde}
+\newcommand{\p}{\partial}
+\newcommand{\link}[2]{\href{#1}{#2}}
+\AtBeginEnvironment{thebibliography}{\small}
+\newcommand{\sph}{\widehat{\C}}
+\begin{document}
+\paperhead{Unit mass for farthest-point Green measures}
+{Farthest-point Green measures}
+{We characterize the planar domains and compact pole sets for which the
+Riesz measure of the lower envelope of Green functions has mass one. Equality
+requires two reflected poles. Up to a polar set the complement must lie on
+their circle of reflection and have zero arclength there. The complement
+of the middle-thirds Cantor set with poles at $i$ and $-i$ gives a counterexample
+to a strict inequality conjectured by Pritsker. For a domain contained in a
+disk we obtain a sharp lower bound for the mass deficit in terms of the
+Euclidean diameter of the pole set.}
+{Green potential, farthest-point distance, logarithmic capacity, harmonic measure}
+{31A15, 31A05, 30C85}
+
+\section{Introduction}
+Let $G\subset\C$ be Greenian. Normalize its positive Green function by
+$-\Delta_z g_G(z,a)=2\pi\delta_a$. Given a compact $E\subset G$ with at least two points, put
+\[
+ u_E(z)=\inf_{a\in E}g_G(z,a)=\int_G g_G(z,w)\dd\sigma_E(w).
+\]
+Here and below $\sigma_E$ depends on the ambient domain. The quantity
+$\exp(-u_E)$ is the largest of the distances $\exp(-g_G(z,a))$ from
+$z$ to points $a$ of $E$. In the disk this is the farthest-point distance in
+the pseudohyperbolic metric. Pritsker proved the representation above,
+showed that the positive measure $\sigma_E$ has mass at most one, and
+obtained strict inequality when $G$ is simply connected
+\cite[Theorem 1.1]{P}. He asked whether it is strict in every Greenian domain.
+The mass also enters his inequality for sums of Green potentials
+\cite[Theorem 1.2]{P}.
+
+A generalized circle means a circle or a straight line completed by infinity.
+Reflection in it is conjugate under a M\"obius transformation to complex conjugation.
+Length zero on such a circle may equivalently be measured in the spherical metric.
+
+\begin{theorem}\label{criterion}
+For a planar Greenian domain $G$ and a compact $E\subset G$ with at least two
+points, $\sigma_E(G)=1$ if and only if there is a generalized circle $L$ such that
+\begin{enumerate}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}\setlength{\topsep}{2pt}
+\item $E$ consists of exactly two points exchanged by reflection in $L$,
+\item for $F=\sph\setminus G$, the set $F\setminus L$ is polar and $F\cap L$ has length zero.
+\end{enumerate}
+In particular, the strict inequality holds for every $E$ with at least three
+points, and for every nonsingleton $E$ if $G$ is bounded.
+\end{theorem}
+
+In particular, positive logarithmic capacity of $E$ suffices for strict
+inequality. The distinction between the two capacity hypotheses in
+\cite[Theorems 1.1 and 1.2]{P} matters here. A pole set of positive capacity is required in the second theorem. The
+first theorem allows two-point sets. We use the standard energy and removability criteria for polar
+sets and the Riesz decomposition theorem as in \cite{R}.
+
+\section{A reflection formula}
+Let $K\subset\R$ be closed, nonpolar, and different from $\R$. Write $D=\C\setminus K$ and
+$a=s+it$ with $t>0$. The upper half-plane is denoted by $\HH$.
+\begin{prop}\label{reflection}
+For $E=\{a,\bar a\}$ in $D$ one has
+\[
+ \dd\sigma_E(x)=\boldsymbol{1}_{\R\setminus K}(x)\,
+     \frac{t}{\pi((x-s)^2+t^2)}\dd x,
+ \qquad
+ \sigma_E(D)=1-\frac1\pi\int_K\frac{t\dd x}{(x-s)^2+t^2}.
+ \tag{1}
+\]
+\end{prop}
+\begin{proof}
+In $\HH$ the method of images gives
+\[
+ g_D(z,a)-g_D(z,\bar a)
+ =g_{\HH}(z,a)=\log\left|\frac{z-\bar a}{z-a}\right|.
+ \tag{2}
+\]
+To justify this for an arbitrary $K$, take an increasing exhaustion of $D$ by regular,
+bounded subdomains invariant under reflection. For instance, use regular sublevel
+sets of a smooth proper symmetric exhaustion function, retaining the component
+of a fixed real point of $D$. The two poles eventually lie in that component.
+In its upper half, the difference of the two Green functions vanishes on the
+boundary and has just the required pole. On any component without the pole
+the difference is zero. The increasing-domain limit gives (2). In particular,
+no regularity assertion on $K$ is needed.
+
+Extend $g_{\HH}(\cdot,a)$ by zero to the lower half-plane and the real axis, denoting
+this extension by $v$. Symmetry and (2) give $u_E=g_D(\cdot,a)-v$ on $D$, with
+the removable value understood at the pole. On the open real gaps the inward
+derivative of $g_{\HH}$ is $2t/((x-s)^2+t^2)$. Integration by parts against any
+test function compactly supported in $D$ yields
+\[
+ -\Delta v=2\pi\delta_a-\frac{2t}{(x-s)^2+t^2}\,
+                       \dd x\big|_{\R\setminus K}.
+\]
+Subtracting from $-\Delta g_D(\cdot,a)$ gives (1).
+\end{proof}
+
+\section{A concrete counterexample}
+Let $K$ be the middle-thirds Cantor set in $[0,1]$, and $E=\{i,-i\}$. The standard
+Cantor probability has finite logarithmic energy. Indeed, if two independent
+Cantor points first differ at ternary digit $j\ge1$, their distance is at least
+$3^{-j}$, and the event has probability $2^{-j}$. Thus the energy is at most
+$\log 3\sum_{j\ge1}j2^{-j}<\infty$. Hence $K$ is nonpolar and $D$ is a connected
+Greenian domain. Since $K$ has length zero, (1) gives $\boxed{\sigma_E(D)=1}$.
+The whole missing real set has positive logarithmic capacity, yet it removes
+no mass from the absolutely continuous density in (1).
+
+\section{Separation of the poles by harmonic functions}
+\begin{lemma}\label{test}
+For every bounded nonnegative harmonic function $h$ on $G$ and every $a\in E$,
+one has $\int_G h\dd\sigma_E\le h(a)$.
+\end{lemma}
+\begin{proof}
+Let $h$ be bounded, nonnegative and harmonic on $G$. For fixed $o\in G$
+the functions $v_j=\min(h,jg_G(\cdot,o))$ increase to $h$. Each is a Green potential
+$G\lambda_j$ since it is nonnegative and superharmonic, and its greatest harmonic
+minorant is zero by domination by a Green potential. For every $a\in E$, Tonelli's
+theorem and symmetry give
+\[
+ \int_G v_j\dd\sigma_E=\int_G u_E\dd\lambda_j
+ \le \int_G g_G(z,a)\dd\lambda_j(z)=v_j(a).
+\]
+Monotone convergence proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{criterion}]
+If $\sigma_E(G)=1$, applying the lemma
+to $\|h\|_\infty-h$ gives equality. On adding constants, we conclude that
+\[
+                 h(a)=h(b) \qquad(a,b\in E)
+ \tag{3}
+\]
+for every bounded real harmonic function on $G$.
+
+Fix distinct $a,b\in E$. The continuous function
+$\ell(w)=\log|(w-a)/(w-b)|$ on $F$, with $\ell(\infty)=0$, must be constant
+outside a polar subset of $F$. Indeed, if it were not, there would be two
+nonpolar compact subsets $A,B$ of $F\setminus\{\infty\}$ with
+$\sup_A\ell<\inf_B\ell$. To see this, discard the union of all members of a
+countable relative base of $F$ that are polar. The discarded union is polar.
+Every relative neighborhood of a remaining point is nonpolar, so separated
+values give such compact sets by taking closed neighborhoods and truncating
+at large finite radii.
+
+On each of $A,B$ choose a probability measure $\mu_A,\mu_B$ whose logarithmic
+potential is bounded on bounded subsets of the plane. For completeness, start
+with a finite-energy probability on the compact set and restrict it to a compact
+subset of positive mass where its $\log^+(1/|\cdot|)$ potential is bounded.
+Such a subset exists by integrability and inner regularity. Normalize the
+restriction. The bound on its support extends to the whole plane up to $\log 2$. Indeed, if $x$ is a nearest support point to $z$, then $|x-w|\le2|z-w|$ for all support
+points $w$. Now
+\[
+ h(z)=\int\log|z-w|\dd(\mu_A-\mu_B)(w)
+\]
+is bounded and harmonic on $G$. The logarithmic terms at infinity cancel since
+the masses agree. But $h(a)-h(b)=\int\ell\dd(\mu_A-\mu_B)\ne0$, contrary to (3).
+
+The level set $|w-a|=c|w-b|$, $c>0$, is a generalized circle $L$ exchanging $a$
+and $b$ by reflection. In the case $c=1$ it is the perpendicular bisector.
+Thus $F\setminus L$ is polar. If a third point of $E$ existed, pairing it with
+$a$ would give a second such circle. Two distinct generalized circles intersect
+in at most two points, while $F$ is nonpolar. Hence the circles agree. Since
+reflection in a fixed circle sends $a$ to a unique point, this is impossible.
+
+It remains to test length. Send a point of $F\cap L$ to infinity by a M\"obius
+map $T$ taking $L$ to the extended real axis. The transformed domain is
+$(\C\setminus K)\setminus P$, where $K=T(F)\cap\R$ is closed and nonpolar, and
+$P=T(F)\setminus(\R\cup\{\infty\})$ is relatively closed and polar in $\C\setminus K$. The transformed poles are a
+conjugate pair. Connectedness and the presence of both poles force a gap in $K$.
+Adding the polar set $P$ back leaves the Green functions unchanged at all
+original points. In (1) the Riesz measure is supported on the real gaps,
+which are disjoint from $P$. Thus its mass on the original domain is exactly
+the right-hand side of (1). Conformal invariance of the Green function and
+uniqueness of the representing measure preserve this mass under the coordinate
+change. The Poisson density is strictly positive, so the mass is one precisely
+when $K$ has length zero. The transformation preserves length-null sets away
+from its single pole. This proves necessity and sufficiency.
+\end{proof}
+
+\clearpage
+\section{A sharp bound in a containing disk}
+For $0\le h\le1$ harmonic on $G$, apply Lemma~\ref{test} to $h$ and $1-h$.
+Taking the two infima separately gives
+\begin{equation}\tag{4}
+ 1-\sigma_E(G)\ge \sup_E h-\inf_E h .
+\end{equation}
+We can optimize over explicit harmonic functions coming from a larger disk.
+
+\begin{theorem}
+If $G\subseteq B(c,R)$ and $d=\operatorname{diam} E$, then
+\[
+  1-\sigma_E(G)\ \ge\ \frac4\pi\arctan\frac{d}{2R}.
+\]
+For every $0<d<2R$ equality holds for the full disk and a pair of poles
+symmetric about its center at distance $d$ from each other.
+\end{theorem}
+\begin{proof}
+By a similarity take $c=0$, $R=1$ and choose $a,b\in E$ with $|a-b|=d$.
+An automorphism of $\D$ takes this pair to $it,-it$ for some $0<t<1$.
+Indeed one can first move $a$ to zero, rotate the diameter through the image
+of $b$, and apply a disk translation along it. Invariance of the
+pseudohyperbolic distance gives
+\[
+ \frac{2t}{1+t^2}=\frac{d}{|1-\bar b a|}\ge\frac{d}{1+d^2/4}.
+\]
+For the inequality, use $|1-\bar b a|^2=d^2+(1-|a|^2)(1-|b|^2)$ and
+\[
+ (1-|a|^2)(1-|b|^2)\le \big(1-(|a|^2+|b|^2)/2\big)^2\le (1-d^2/4)^2 .
+\]
+Since $2t/(1+t^2)$ increases on $(0,1)$, it follows that $t\ge d/2$.
+Pull back the harmonic function
+\[
+ h(z)=\frac12+\frac1\pi\arg\frac{1+z}{1-z}
+\]
+by the automorphism. Its values lie between zero and one, and the difference
+at the two poles is $4\arctan(t)/\pi$. Now apply (4).
+
+For sharpness take $G=\D$ and $E=\{it,-it\}$. In the upper half-disk
+the smaller Green function has pole $-it$, by reflection and the maximum
+principle. The roles reverse below the diameter. Differentiating
+$g_{\D}(z,it)=\log|(1+itz)/(z-it)|$ and taking the jump as in
+Proposition~\ref{reflection} yields
+\[
+ \dd\sigma_E(x)=\frac1\pi\left(\frac{t}{x^2+t^2}
+                -\frac{t}{1+t^2x^2}\right)\dd x,\qquad -1<x<1.
+\]
+Its integral is $2(\arctan(1/t)-\arctan t)/\pi=1-4\arctan(t)/\pi$.
+\end{proof}
+
+\Needspace{13\baselineskip}
+\section*{Acknowledgment}
+{\small This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par}
+
+\section*{Declaration on the Use of Generative AI}
+{\small\hyphenpenalty=10000 This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par}
+
+\begin{thebibliography}{9}
+\bibitem{P} I.~E. Pritsker, \link{https://doi.org/10.1112/blms/bdq122}{Inequalities for sums of Green potentials and Blaschke products},
+\emph{Bull. Lond. Math. Soc.} \textbf{43} (2011), 561--575.
+\link{https://arxiv.org/pdf/1307.6196\#page=2}{The conjecture following (1.5)}.
+\bibitem{R} T. Ransford, \emph{Potential Theory in the Complex Plane},
+London Mathematical Society Student Texts 28, Cambridge University Press, 1995.
+\end{thebibliography}
+\end{document}

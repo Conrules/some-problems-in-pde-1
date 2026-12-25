@@ -1,0 +1,854 @@
+% Self-contained manuscript. Compile with pdfLaTeX three times.
+% The shared first-author note and affiliation are set in the authorinfo command.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,booktabs,etoolbox}
+\usepackage[a4paper,top=28mm,bottom=27mm,left=27mm,right=27mm,headheight=16pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage{xcolor,fancyhdr,titlesec,needspace}
+\definecolor{deep}{HTML}{162E43}
+\definecolor{pine}{HTML}{065E57}
+\definecolor{quiet}{HTML}{455D6A}
+\usepackage[colorlinks=true,allcolors=pine,bookmarksnumbered=true,pdfencoding=auto,psdextra]{hyperref}
+\urlstyle{same}
+\newcommand{\shortname}{}
+\newcommand{\authorinfo}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par
+  \footnotetext{\normalcolor Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\small\itshape\color{quiet}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{quiet}\shortname}
+\fancyhead[R]{\small\color{deep}\thepage}
+\fancyfoot[C]{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small\thepage}}
+\newcommand{\paperhead}[5]{%
+\renewcommand{\shortname}{#2}%
+\hypersetup{pdftitle={#1},pdfsubject={#2},pdfkeywords={#4},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+\thispagestyle{opening}
+\begingroup
+\centering\color{deep}\fontsize{20}{23.5}\selectfont\bfseries #1\par
+\ifx\authorinfo\empty\else\vspace{9pt}\normalfont\large\authorinfo\par\fi
+\endgroup
+\vspace{14pt}
+\begingroup
+\leftskip=12pt\rightskip=12pt\parindent=0pt\small
+{\color{deep}\bfseries Abstract.}\enspace #3\par
+\vspace{5pt}
+{\itshape Keywords.}\enspace #4.\par
+{\itshape 2020 Mathematics Subject Classification.}\enspace #5.\par
+\endgroup
+\vspace{3pt}}
+\titleformat{\section}{\normalfont\large\bfseries\color{deep}}{\thesection.}{.58em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{deep}}{\thesubsection.}{.5em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{3pt}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.2pt plus .4pt minus .2pt}
+\linespread{1.065}
+\AtBeginDocument{\setlength{\abovedisplayskip}{6.5pt plus 1.5pt minus 1pt}\setlength{\belowdisplayskip}{6.5pt plus 1.5pt minus 1pt}\setlength{\abovedisplayshortskip}{4pt plus 1pt}\setlength{\belowdisplayshortskip}{4pt plus 1pt}}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheoremstyle{mt}{6pt}{5pt}{\itshape}{}{\bfseries\color{deep}}{.}{.5em}{}
+\theoremstyle{mt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{claim}{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathbb D}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\widetilde}
+\newcommand{\p}{\partial}
+\newcommand{\link}[2]{\href{#1}{#2}}
+\AtBeginEnvironment{thebibliography}{\small}
+
+\newcommand{\err}{E_p}
+\newcommand{\prox}{\widetilde a_p}
+\newcommand{\tall}{\widehat a_p}
+\newcommand{\rnear}{\rho_p}
+\newcommand{\rhigh}{r_p}
+\newcommand{\sinc}{\operatorname{sinc}}
+
+\begin{document}
+\paperhead{Nearest and highest Gibbs peaks in\texorpdfstring{\\}{ }Jacobi projections of truncated powers}
+{Gibbs peaks in Jacobi projections}
+{We study the locations of the interior local maxima of the absolute error in a degree-$p$ Jacobi projection, with the singular point excluded. For a step, a linear ramp and every even positive power, the nearest peak lies at distance $u_\mu\sqrt{1-a^2}/p+o(p^{-1})$ from the knot $a$. We characterize $u_\mu$ by a Fourier integral and prove that the successive lobes decrease in height. For odd powers at least three, a phase formula gives the displacement of the central peak on the scale $p^{-2}$. When symmetry fixes that peak at the knot, the first admissible peak is again on the scale $p^{-1}$. This gives counterexamples to two conjectures of von Essen, already for Legendre projections. We also show how an endpoint can attract the highest interior peak while the nearest one stays close to the knot. At a critical Jacobi weight the location alternates between these two regimes according to $p$ modulo three.}
+{Gibbs phenomenon, Jacobi expansions, truncated powers, Legendre polynomials, local extrema}
+{42C10, 41A25, 33C45}
+
+\section{Introduction}
+
+Where does the largest oscillation of a polynomial projection error occur?
+At a jump the familiar Gibbs constant measures the height of the first overshoot.
+Its location is a separate question, especially when the weight is small near
+an endpoint. Even for a continuous function the choice of which extrema to
+count can change the scale of their distance from the singularity.
+
+Fix $\alpha,\beta>-1$, $0\le a<1$ and an integer $\mu\ge0$. Put
+\[
+ w(x)=(1-x)^\alpha(1+x)^\beta,\qquad
+ f_\mu(x)=
+ \begin{cases}
+ 0,&-1\le x\le a,\\
+ (x-a)^\mu,&a<x\le1 .
+ \end{cases}
+\]
+Thus $f_0$ is a unit step. Let $\mathcal J_p$ be orthogonal projection onto the
+polynomials of degree at most $p$ in $L^2((-1,1),w(x)\dd x)$, and set
+$\err^\mu=f_\mu-\mathcal J_p f_\mu$. We suppress $\mu$ in $\err$ when it is fixed.
+
+A \emph{peak} is a local maximum of $|\err|$ in $(-1,a)\cup(a,1)$.
+In particular, the knot and both endpoints are excluded.
+Let $\prox$ be a peak closest to $a$, and let $\tall$ be a peak of greatest
+height. We study the distances
+\[
+ \rnear=|\prox-a|,\qquad \rhigh=|\tall-a|.
+\]
+All assertions hold for every choice in a tie. The proofs below give existence
+for all sufficiently large $p$. The error is polynomial on each side of the
+knot, and the local limits will show that neither piece is constant for large $p$.
+
+The quantity $\rhigh$ occurs in von Essen's numerical study
+\cite[Definition 4.2 and Hypothesis 4.3]{Essen}. In the normalization
+$0<\limsup_{p\to\infty}p^\gamma\rhigh=C(a,\mu)<\infty$,
+Conjecture 5.1 of \cite{Essen} proposes $\gamma=1$ for $\mu=1$ or even
+$\mu$, and $\gamma=2$ for odd $\mu\ge3$. For the Legendre weight,
+Conjecture 5.2 proposes $C(a,\mu)=h(\mu)\pi\sqrt{1-a^2}$ in the first case
+and an affine function of $a$ in the second.
+
+Two features of the problem are relevant to these predictions. A local limit
+can determine the tallest lobe near $a$, yet leave open whether a taller
+maximum occurs near $1$ or $-1$. Also, a limiting profile with a maximum at
+the origin cannot distinguish a small displacement from exact coincidence
+with the excluded knot. We resolve the first issue by estimates up to the
+endpoints and the second by retaining one further term in the slope at $a$.
+
+Davis and Hagelstein \cite{DH} studied Gibbs constants for several classical
+orthogonal expansions, including Jacobi expansions. Xiang, Kong, Liu and
+Wang \cite{XKLW} obtained pointwise estimates and local superconvergence
+results for Jacobi projections of functions with singularities. Here we compare
+the actual local maxima. This requires estimates on derivatives as well as
+values, and a comparison of different spatial scales.
+
+\section{Peak locations and the Legendre conjectures}\label{sec:results}
+
+Write $\theta=\arccos a$ and $s=\sin\theta=\sqrt{1-a^2}$. Set $u_0=\pi$.
+For $\mu\ge1$ define $u_\mu$ by the following equations and intervals.
+\begin{equation}\label{eq:roots}
+\begin{array}{lll}
+ \displaystyle\int_1^\infty v^{-\mu}\cos(uv)\dd v=0,
+    &0<u<\pi/2,&\mu\ \text{even},\\[5pt]
+ \displaystyle\int_1^\infty v^{-\mu}\sin(uv)\dd v=0,
+    &\pi/2<u<\pi,&\mu\ \text{odd}.
+\end{array}
+\end{equation}
+Lemma~\ref{lem:lobes} proves existence and uniqueness, including the
+conditionally convergent case $\mu=1$. Put $\lambda=\max(\alpha,\beta)$.
+
+\begin{theorem}[Peaks near the knot]\label{thm:knot}
+For $\mu=1$ or even $\mu\ge0$,
+\begin{equation}\label{eq:lobe}
+ p\rnear\longrightarrow s u_\mu .
+\end{equation}
+For odd $\mu\ge3$, temporarily allow the knot and let $x_p$ denote the
+closest local maximum of $|\err|$ to $a$ under this convention.
+It is unique for large $p$ and satisfies
+\begin{equation}\label{eq:phase}
+\begin{aligned}
+ p^2(x_p-a)&=\frac{\mu-2}{2}\bigl(\sin\Psi_p-B\bigr)+o(1),\\
+ \Psi_p&=(2p+\alpha+\beta+2)\theta-\alpha\pi,\\
+ B&=\alpha-\beta+(\alpha+\beta+\mu+2)a .
+\end{aligned}
+\end{equation}
+When $x_p\ne a$, one has $\prox=x_p$. Along any infinite subsequence
+with $x_p=a$, the admissible peaks satisfy \eqref{eq:lobe}.
+
+If $\lambda<1/2$, all these conclusions also hold with $\prox,\rnear$
+replaced by $\tall,\rhigh$, respectively.
+\end{theorem}
+
+The term $o(1)$ in \eqref{eq:phase} is additive. In particular, cancellation
+of the two displayed terms does not by itself imply $x_p=a$.
+
+\begin{theorem}[Competition from the endpoints]\label{thm:escape}
+For every integer $\mu\ge0$, if $\lambda>1/2$ then $|\tall|\to1$
+along an infinite subsequence. If $\min(\alpha,\beta)>1/2$ this convergence
+holds along the full sequence.
+
+For $\alpha=\beta=1/2$, $a=1/2$ and $\mu=0$, let $z_1$ be the unique
+root of $\tan z=z$ in $(\pi,3\pi/2)$. Then
+\begin{equation}\label{eq:switch}
+\begin{aligned}
+ p^2(1-\tall)&\longrightarrow z_1^2/2 &&(p\equiv0\pmod 3),\\
+ p\rhigh&\longrightarrow \pi\sqrt{3}/2 &&(p\equiv1,2\pmod 3).
+\end{aligned}
+\end{equation}
+The nearest peak satisfies $p\rnear\to\pi\sqrt{3}/2$ along the full sequence.
+\end{theorem}
+
+For example, with $\alpha=\beta=3/2$ and $a=0$, Theorem~\ref{thm:escape}
+gives $\rhigh\to1$ even for a step. No positive exponent then gives a finite
+upper limit in \cite[Hypothesis 4.3]{Essen}. The competing peaks are strictly
+interior. The critical example shows why estimates that compare only powers
+of $p$ cannot decide the issue at $\lambda=1/2$.
+
+\subsection{Consequences for the Legendre weight}
+
+For $\alpha=\beta=0$ and $\mu=1$ or even $\mu$, Theorem~\ref{thm:knot}
+proves the first branches of both conjectures with $h(\mu)=u_\mu/\pi$.
+In particular $h(0)=1$, and the upper limit is a limit.
+The other branches fail for different reasons.
+
+\begin{corollary}\label{cor:legendre}
+Let $\alpha=\beta=0$ and let $\mu\ge3$ be odd.
+At $a=0$ one has $p\rhigh\to u_\mu$ and $p\rnear\to u_\mu$.
+If $1/(\mu+2)<a<1$, then for every sufficiently large $p$ the
+highest peak is unique and equals the nearest one. Moreover,
+\begin{align}
+ p^2(\tall-a)
+ &=\frac{\mu-2}{2}\left(\sin(2(p+1)\theta)-(\mu+2)a\right)+o(1),
+   \label{eq:leg}\\
+ \limsup_{p\to\infty}p^2\rhigh
+ &=\frac{\mu-2}{2}\left((\mu+2)a+
+              \sup_{k\ge1}|\sin(2k\theta)|\right).\label{eq:limsup}
+\end{align}
+The same positive-knot conclusions hold for $0<a<1$ whenever $a$ is
+transcendental or $\theta/\pi$ is rational.
+\end{corollary}
+
+\begin{proof}
+At the origin $f_\mu(x)=(x^\mu+|x|^\mu)/2$. For $p\ge\mu$ the first term
+is reproduced exactly and the projection of the second is even.
+The unique central maximum in Theorem~\ref{thm:knot} must therefore be at
+zero. Its exclusion gives both limits. The same argument applies to
+$\alpha=\beta$ for the nearest peak, and to $\alpha=\beta<1/2$ for the highest.
+
+For $a>1/(\mu+2)$ the bracket in \eqref{eq:leg} stays away from zero,
+so \eqref{eq:phase} gives $x_p\ne a$ eventually. Whenever this last condition
+holds, \eqref{eq:leg} follows. The phases $2k\theta$ modulo $2\pi$ either
+run periodically through a finite subgroup or are dense in the circle.
+Their closure on any tail is invariant under sign reversal, giving
+\eqref{eq:limsup}.
+
+To see why a transcendental knot also works, consider $\err'(a)$ as a
+function of the knot $a$. For each fixed $p\ge1$ it is a polynomial in $a$
+with rational coefficients. Indeed, writing $L_n$ for the Legendre polynomial
+with $L_n(1)=1$, we have
+\[
+ \err'(a)=-\int_a^1 (x-a)^\mu
+   \sum_{n=1}^p(n+1/2)L_n'(a)L_n(x)\dd x .
+\]
+This polynomial is nonzero since the sum is positive for $a$ sufficiently
+close to $1$ and $a\le x\le1$, by $L_n'(1)=n(n+1)/2$. Hence $\err'(a)\ne0$
+for every transcendental $a$.
+
+Finally, if $\theta/\pi$ is rational and $a>0$, the root of unity
+$e^{i\theta}$ has order $N\ge5$. An equality
+$\sin(2k\theta)=(\mu+2)\cos\theta$ would persist under a cyclotomic
+automorphism sending $e^{i\theta}$ to $e^{2\pi i/N}$, extended to include $i$.
+The image of the left side has modulus at most one because $i$ maps to
+$\pm i$. The right side has modulus at least $5\cos(2\pi/5)>1$.
+The finite set of phases thus stays away from cancellation.
+\end{proof}
+
+The case $\mu=3$, $a=0$ already contradicts the proposed exponent $2$.
+For the proposed affine dependence one can keep $a$ strictly positive.
+At $\theta=\pi/4,\pi/8,\pi/3$ the supremum in \eqref{eq:limsup} equals
+$1,1,\sqrt3/2$, respectively. The first two knots fix the affine function
+uniquely, and the third lies below its prediction by
+$(\mu-2)(2-\sqrt3)/4$. All three knots exceed $1/(\mu+2)$.
+For any other algebraic $0<a\le1/(\mu+2)$, Theorem~\ref{thm:knot}
+still applies with its explicit distinction between $x_p=a$ and $x_p\ne a$.
+
+\section{From Jacobi coefficients to a local Fourier integral}\label{sec:local}
+
+Use orthonormal Jacobi polynomials $P_n$ with positive leading coefficients.
+Write $q_n^\mu=\langle f_\mu,P_n\rangle_w$ and abbreviate $q_n^\mu$ to $q_n$.
+The parameters and phases used below are
+\[
+ \sigma=\frac{\alpha+\beta+1}{2},\qquad
+ \nu=n+\sigma,\qquad
+ \phi_t=\nu t-\frac{(2\alpha+1)\pi}{4},\qquad
+ A_t=\sqrt{\frac{2}{\pi w(\cos t)\sin t}}.
+\]
+The dependence of $\nu$ and $\phi_t$ on $n$ is understood inside sums.
+Set $d=\mu+1$, $\epsilon=(-1)^{\lfloor d/2\rfloor}$ and
+\[
+ T(y)=
+ \begin{cases}
+ \sin y,&\mu\ \text{even},\\
+ \cos y,&\mu\ \text{odd},
+ \end{cases}
+ \qquad C=\epsilon\mu!s^d w(a)A_\theta,\qquad
+ K=\frac{CA_\theta}{2}=\frac{\epsilon\mu!s^\mu}{\pi}.
+\]
+
+\begin{lemma}[Coefficient identity]\label{lem:coeff}
+For $n\ge d$ one has
+\begin{equation}\label{eq:coeff}
+ q_n=\frac{\mu!s^{2d}w(a)}
+ {\prod_{j=0}^{d-1}\bigl(\nu^2-(\sigma+j)^2\bigr)}
+ P_n^{(d)}(a)
+ =C\nu^{-d}\bigl(T(\phi_\theta)+O(n^{-1})\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $w_j(x)=(1-x^2)^jw(x)$ the differentiated Jacobi equation gives
+\[
+ -(w_{j+1}P_n^{(j+1)})'=(n-j)(n+2\sigma+j)w_jP_n^{(j)} .
+\]
+Integrate against $(x-a)^{\mu-j}$ on $(a,1)$ successively for $j=0,\ldots,\mu$.
+The flux at $1$ vanishes at every step. Only the last integration leaves a
+boundary term at $a$. Since $(n-j)(n+2\sigma+j)=\nu^2-(\sigma+j)^2$,
+this proves the identity.
+
+For fixed $j$ the Darboux asymptotic and the Jacobi derivative formula
+\cite[\S\S18.3, 18.9, 18.15(i)]{DLMF} give, uniformly on compact subsets
+of $0<t<\pi$,
+\begin{equation}\label{eq:Y}
+ Y_j(t):=\frac{(\sin t/\nu)^j}{A_t}P_n^{(j)}(\cos t)
+       =\cos(\phi_t-j\pi/2)+O(n^{-1}).
+\end{equation}
+Here the squared norm in the classical normalization is
+$2^{\alpha+\beta}n^{-1}(1+O(n^{-1}))$, which accounts for the factor $A_t$.
+Now $\cos(\phi_\theta-d\pi/2)=\epsilon T(\phi_\theta)$, and the product
+in \eqref{eq:coeff} is $\nu^{2d}(1+O(\nu^{-2}))$.
+\end{proof}
+
+Introduce a coordinate $u$ at the knot and a rescaled signed error by
+\begin{equation}\label{eq:scaled}
+ x=a+su/p=\cos t,\qquad
+ F_p(u)=\frac{p^\mu}{K}\err(a+su/p),\qquad
+ F(u)=\int_1^\infty v^{-\mu-1}T(uv)\dd v .
+\end{equation}
+For the step, $F$ is defined on the two open half-lines, with separate
+one-sided limits at zero.
+
+\begin{lemma}[Local convergence and decay]\label{lem:local}
+On bounded $u$-intervals, $F_p\to F$ in $C^2$ if $\mu\ge3$ and in $C^1$
+if $\mu=2$. For $\mu=0,1$ the convergence of values and first derivatives
+is uniform on each side up to zero, using one-sided limits. There is
+$\delta>0$ such that for $R\ge1$,
+\begin{equation}\label{eq:annulus}
+ p^\mu|\err(x)|\le \frac{C_1}{R}+\frac{C_2}{p},
+ \qquad Rs/p\le |x-a|\le\delta ,
+\end{equation}
+where the constants are independent of $p$ and $R$. In particular
+$\err=O(p^{-\mu})$ on every compact subinterval of $(-1,1)$.
+\end{lemma}
+
+\begin{proof}
+For $\eta>0$ summation by parts gives
+\begin{equation}\label{eq:abel}
+ \left|\sum_{n>p}\nu^{-\eta}e^{inb}\right|
+ \le \frac{C_\eta p^{-\eta}}{|1-e^{ib}|},
+ \qquad b\notin2\pi\mathbb Z.
+\end{equation}
+Multiplying \eqref{eq:coeff} by \eqref{eq:Y} with $j=0$ and taking the tail,
+we obtain on interior compact intervals away from the knot
+\begin{equation}\label{eq:tail}
+ \err(\cos t)=K\frac{A_t}{A_\theta}\sum_{n>p}\nu^{-d}
+ \bigl(T(\nu(\theta-t))+T(\phi_\theta+\phi_t)\bigr)+O(p^{-d}).
+\end{equation}
+The series converges locally uniformly there by \eqref{eq:abel}, even for the
+step. Completeness identifies its sum, including the lower order terms,
+with the error. For $\mu>0$ the convergence is absolute through the knot.
+The remainder estimate is uniform on interior compact intervals, including
+arbitrarily close to the knot. Since $\theta+t$ stays away from $2\pi\mathbb Z$
+and $|\theta-t|\asymp|x-a|$ near $a$, \eqref{eq:abel} proves
+\eqref{eq:annulus} and gives $\err=O_\delta(p^{-d})$ on compact subsets
+separated from $a$.
+
+For $0\le j<\mu$ differentiate the polynomial terms of the error series,
+using \eqref{eq:Y}. The series of $j$th derivatives is absolutely convergent
+on interior compact intervals. After scaling, the contribution from the
+difference of the phases is
+\[
+ \frac{A_t}{A_\theta}\left(\frac{s}{\sin t}\right)^j
+ p^{\mu-j}\sum_{n>p}\nu^{j-d}
+       T^{(j)}(\nu(\theta-t)).
+\]
+The contribution from the sum of the phases is $O(p^{-1})$ by \eqref{eq:abel}.
+The remaining terms are $O(p^{\mu-j}\sum_{n>p}\nu^{j-d-1})=O(p^{-1})$.
+For bounded $u$ we have $\theta-t=u/p+O(p^{-2})$. Truncation at $n\le Mp$
+gives a Riemann sum converging uniformly to the integral for $F^{(j)}$
+over $[1,M]$. The neglected part is $O(M^{j-\mu})$. This proves all the
+assertions on derivatives of order strictly less than $\mu$.
+
+For $\mu=0$ and for the first derivative when $\mu=1$, the remaining
+sum, up to sign and a factor tending uniformly to one, is
+\[
+ \sum_{n>p}\frac{\sin((n+\sigma)b)}{n+\sigma},
+ \qquad b=\theta-t,\qquad 0<|b|\le C_0/p.
+\]
+In the derivative case we may differentiate locally away from $a$
+by \eqref{eq:abel}. Replacing the denominator by $n+1/2$ costs $O(p^{-1})$.
+Replacing the phase shift $\sigma$ by $1/2$ costs
+$O(|b|/(p|1-e^{ib}|))=O(p^{-1})$, again by \eqref{eq:abel}.
+The odd harmonics of the square wave give
+\[
+ \sum_{n=0}^\infty\frac{\sin((n+1/2)b)}{n+1/2}
+       =\frac{\pi}{2}\operatorname{sgn}b,\qquad 0<|b|<2\pi.
+\]
+Subtracting the terms through $p$, whose sum converges uniformly to
+$\int_0^1\sin(uv)\dd v/v$, gives the required sine integral tail by the
+Dirichlet integral. This also proves uniformity as $u$ approaches zero
+from either side.
+
+For the slope of the step error differentiate the finite projection.
+By \eqref{eq:coeff} and \eqref{eq:Y}, on each side of zero,
+\[
+ F_p'(u)=-\frac{sA_t}{\sin t\,A_\theta}
+      \frac1p\sum_{n=1}^p\cos(\nu(\theta-t))
+      +O\left(\frac{1+\log p}{p}\right)
+ \longrightarrow -\frac{\sin u}{u}.
+\]
+The finite sum from the other phase is bounded before division by $p$.
+The limit at zero is understood by continuity. Together with
+\eqref{eq:annulus}, the bounded local limits imply the final assertion.
+At the step itself the chosen value of $f_0$ agrees with its left limit.
+\end{proof}
+
+\section{Comparison of the lobes}\label{sec:lobes}
+
+We first compare the values of the profile in \eqref{eq:scaled} at
+its positive critical points.
+Parity then gives the comparison on the other side of the knot.
+
+\begin{lemma}\label{lem:lobes}
+The first positive critical point of $F$ is $u_\mu$. All positive critical
+points are simple zeros of $F'$. The corresponding values of $F$ alternate
+in sign and strictly decrease in absolute value.
+\end{lemma}
+
+\begin{proof}
+For $u>0$ and $\eta\ge1$ put
+\[
+ D_\eta(u)=\int_0^\infty \frac{t^{\eta-1}e^{-ut}}{1+t^2}\dd t,\qquad
+ R_\eta(u)=\frac{D_{\eta+1}(u)}{D_\eta(u)}.
+\]
+The ratio is the mean of $t$ under the probability density proportional
+to the integrand of $D_\eta$. Its derivative is minus the variance, hence
+is strictly negative. The gamma integral gives
+\begin{equation}\label{eq:laplace}
+ \int_1^\infty v^{-\eta}e^{iuv}\dd v
+ =\frac{u^{\eta-1}e^{iu}}{\Gamma(\eta)}
+ D_\eta(u)\bigl(R_\eta(u)+i\bigr).
+\end{equation}
+Indeed, insert the gamma integral for $v^{-\eta}$, first integrating in $v$
+from $1$ to $A$. The boundary term at $A$ has modulus at most
+$1/(u A^\eta)$ after gamma integration. Let $A\to\infty$ and substitute
+$ut$ for the gamma variable.
+
+For even $\mu\ge2$, $F'$ is the real part of \eqref{eq:laplace} with
+$\eta=\mu$. Its zeros satisfy $\tan u=R_\mu(u)$, one in each
+$(j\pi,j\pi+\pi/2)$ for $j\ge0$. For odd $\mu\ge1$, $F'$ is minus
+the imaginary part. Its zeros satisfy $\tan u=-1/R_\mu(u)$, one in each
+$(j\pi+\pi/2,(j+1)\pi)$. In both cases the two sides have derivatives
+of opposite signs, and there are no other positive zeros.
+
+Substituting $w=uv$ in \eqref{eq:scaled} gives
+$uF'(u)=\mu F(u)-T(u)$. At each positive critical point,
+\[
+ F(u)=\frac{T(u)}{\mu},\qquad
+ |F(u)|=\frac{R_\mu(u)}{\mu\sqrt{1+R_\mu(u)^2}}.
+\]
+This proves the sign and height assertions. For $\mu=0$ we have
+$F(u)=\int_u^\infty\sin w\dd w/w$ and $F'(u)=-\sin u/u$.
+By \eqref{eq:laplace} with $\eta=1$,
+$F(j\pi)=(-1)^jD_1(j\pi)$ for $j\ge1$, which gives the same conclusions.
+\end{proof}
+
+\subsection{Transfer to the finite projection}\label{sec:transfer}
+
+Each of the critical points in Lemma~\ref{lem:lobes} is a strict local
+maximum of $|F|$. Indeed, the alternating signs and the absence of an
+intervening critical point determine on which side the derivative is
+positive. In a sufficiently small closed interval around $u_\mu$, the
+interior value $|F(u_\mu)|$ exceeds both boundary values. Uniform convergence
+there produces a local maximum of $|F_p|$ of height at least
+$|F(u_\mu)|-o(1)$ and with argument tending to $u_\mu$.
+The same argument applies on the negative side.
+
+For $\mu=0,1$ the one-sided limits of $F'$ at zero are nonzero. For even
+$\mu\ge2$ we have $F'(0)=1/(\mu-1)$. Lemma~\ref{lem:local} therefore
+excludes any peak with $0<|u|\le c$ for some fixed $c>0$ and all large $p$.
+Every limit point of bounded sequences of peak arguments outside this
+neighborhood must be a critical point of $F$, by the convergence of slopes.
+The closest peaks must consequently satisfy $p\rnear/s\to u_\mu$.
+
+For odd $\mu\ge3$, we have
+\begin{equation}\label{eq:curvature}
+ F(0)=1/\mu,\qquad F''(0)=-1/(\mu-2),\qquad
+ |F(u)|<F(0)\quad(u\ne0).
+\end{equation}
+Strictness follows from the integral of the cosine against a positive
+density. On $[-c,c]$ with $c>0$ sufficiently small, $F_p$ is positive
+and strictly concave for large $p$. Its slopes have opposite signs at the
+two ends. Thus it has a unique critical point $u_p\to0$ there, giving
+$x_p=a+su_p/p$. Whenever $x_p=a$, the punctured neighborhood has no
+peaks, and the preceding argument gives $p\rnear/s\to u_\mu$ along such
+indices. Otherwise $x_p$ is the unique nearest peak.
+
+The same comparison identifies the highest peak in a fixed small
+neighborhood of $a$. Indeed \eqref{eq:annulus} bounds the scaled arguments
+of all peaks that can compete with the first lobe. If the central peak
+is admissible, its strict height advantage follows from \eqref{eq:curvature}
+and uniqueness in $[-c,c]$. In all other cases the only possible limiting
+arguments for the highest peaks in this neighborhood are $\pm u_\mu$ by
+Lemma~\ref{lem:lobes}. To extend this comparison to the whole interval,
+it remains to control the endpoints.
+
+\section{The displacement of the central peak}\label{sec:slope}
+
+Suppose $\mu\ge3$ is odd, so that $d$ is even. The leading profile alone
+locates the central peak only to within $o(p^{-1})$ of $a$.
+To improve this estimate, put
+\[
+ D_t^*=\frac{\alpha-\beta+2\sigma\cos t}{\sin t},\qquad c_t=\cot t.
+\]
+The two-term Darboux expansion \cite[Eq.~18.15.1]{DLMF}, after normalization
+and expansion of the gamma factors, gives smooth functions $\ell_t,b_t$
+such that on interior compact intervals
+\begin{equation}\label{eq:darboux}
+ Y_0(t)=(1+\ell_t/\nu)\cos\phi_t+(b_t/\nu)\sin\phi_t+O(\nu^{-2}).
+\end{equation}
+We will only need that the coefficient $b_t$ cancels from the constant
+part of a product.
+
+To control differentiation of the remainder, the Jacobi equation gives
+\begin{equation}\label{eq:liouville}
+ Y_0''+(\nu^2+Q(t))Y_0=0,\qquad
+ Q(t)=\frac{1/4-\alpha^2}{4\sin^2(t/2)}
+      +\frac{1/4-\beta^2}{4\cos^2(t/2)} .
+\end{equation}
+The explicit part of \eqref{eq:darboux} has bounded residual in this
+equation. The remainder thus has bounded second derivative on a slightly
+larger compact interval. A difference quotient with increment $1/\nu$
+bounds its first derivative by $O(\nu^{-1})$.
+Since $A_t'/A_t=-D_t^*/2$, we obtain
+\[
+ Y_1=-Y_0'/\nu+D_t^*Y_0/(2\nu)
+ =(1+\ell_t/\nu)\sin\phi_t+
+       (D_t^*/2-b_t)\nu^{-1}\cos\phi_t+O(\nu^{-2}).
+\]
+Differentiating the Jacobi equation in $x$ gives
+\[
+ Y_{j+2}=\frac{D_t^*+(2j+1)c_t}{\nu}Y_{j+1}
+          -\left(1-\frac{(\sigma+j)^2}{\nu^2}\right)Y_j .
+\]
+At each even $j$ the leading odd term from \eqref{eq:Y} subtracts
+$D_t^*+(2j+1)c_t$ from the sine coefficient after the alternating sign
+is removed. Summing from $j=0$ to $d-2$ in steps of two yields
+\[
+ \frac{Y_d}{\epsilon}=(1+\ell_t/\nu)\cos\phi_t+
+ \frac{b_t-d(D_t^*+(d-1)c_t)/2}{\nu}\sin\phi_t+O(\nu^{-2}).
+\]
+Consequently $Y_1Y_d/\epsilon$ has leading term
+$-\cos(2\nu t-\alpha\pi)/2$. Its term of order $\nu^{-1}$ is a linear
+combination of $\cos(2\phi_t)$ and $\sin(2\phi_t)$ together with the
+constant coefficient
+\[
+ \frac12\left(D_t^*/2-b_t+b_t-d(D_t^*+(d-1)c_t)/2\right)
+ =-\frac{(d-1)(D_t^*+dc_t)}4.
+\]
+
+By \eqref{eq:coeff} the derivative of the error at $a$ is
+\[
+ \err'(a)=\frac{2K}{s}\sum_{n>p}\nu^{-\mu}
+       \left(\frac{Y_1(\theta)Y_d(\theta)}{\epsilon}+O(\nu^{-2})\right).
+\]
+For the leading oscillation two summations by parts give
+\[
+ \sum_{n>p}\nu^{-\mu}e^{i(2\nu\theta-\alpha\pi)}
+ =p^{-\mu}\frac{e^{i(2(p+1+\sigma)\theta-\alpha\pi)}}{1-e^{2i\theta}}
+      +O(p^{-\mu-1}).
+\]
+Indeed the first differences of $\nu^{-\mu}$ have magnitude
+$O(\nu^{-\mu-1})$ and decrease in magnitude, so their oscillatory
+sum is $O(p^{-\mu-1})$. The real part of the main term is
+$-p^{-\mu}\sin\Psi_p/(2s)$. All oscillations of the next order
+are $O(p^{-\mu-1})$ after summation by \eqref{eq:abel}.
+The constant part contributes via
+$\sum_{n>p}\nu^{-\mu-1}=p^{-\mu}/\mu+O(p^{-\mu-1})$.
+As $s(D_\theta^*+dc_\theta)=B$, we conclude that
+\begin{equation}\label{eq:slope}
+ \err'(a)=\frac{Kp^{-\mu}}{2s^2}\bigl(\sin\Psi_p-B\bigr)+O(p^{-\mu-1}).
+\end{equation}
+Throughout the segment from $a$ to $x_p$, Lemma~\ref{lem:local} and
+\eqref{eq:curvature} give
+$\err''=-Kp^{2-\mu}(1+o(1))/(s^2(\mu-2))$.
+Using $\err'(x_p)=0$ in the mean value theorem now proves
+\eqref{eq:phase}. If $x_p=a$, the same conclusion follows directly
+from \eqref{eq:slope}.
+
+\section{Endpoint estimates and the threshold}\label{sec:ends}
+
+Let $b_{p+1}^{\rm rec}$ be the coefficient of $P_{p+1}$ in $xP_p$ in the
+orthonormal three-term recurrence. It tends to $1/2$
+\cite[\S\S18.3, 18.9]{DLMF}. Commuting multiplication by $x-a$ past the
+projection gives the exact identity
+\begin{equation}\label{eq:comm}
+ (x-a)\err^\mu(x)=\err^{\mu+1}(x)+b_{p+1}^{\rm rec}
+    \big(q_{p+1}^\mu P_p(x)-q_p^\mu P_{p+1}(x)\big).
+\end{equation}
+Indeed $f_{\mu+1}=(x-a)f_\mu$, and only the two degrees straddling the
+cutoff survive in the difference of the two expansions.
+
+\begin{lemma}\label{lem:half}
+Write $m_\gamma=\max(0,\gamma+1/2)$. On $0\le x\le1$ one has
+$P_n(x)=O(n^{m_\alpha})$, and uniformly there for $|x-a|\ge\delta>0$,
+\begin{equation}\label{eq:half}
+ \err^\mu(x)=O_\delta(p^{m_\alpha-d}),\qquad
+ \err^{\mu+1}(x)=O_\delta(p^{m_\alpha-d-1}).
+\end{equation}
+On the left half the same bounds hold with $m_\beta$.
+\end{lemma}
+
+\begin{proof}
+For $0\le t\le1/n$ use the Mehler--Heine formula
+\cite[Eq.~18.11.5]{DLMF}, which in our normalization reads
+\begin{equation}\label{eq:bessel}
+ n^{-\alpha-1/2}P_n(\cos(v/n))
+ \longrightarrow B_\alpha(v):=
+ 2^{-(\alpha+\beta)/2}(2/v)^\alpha J_\alpha(v)
+\end{equation}
+uniformly on bounded nonnegative $v$-intervals, with the continuous
+value at zero. Here $J_\alpha$ is the Bessel function of the first kind.
+On $1/n\le t\le\pi/2$, \eqref{eq:liouville} has $Q(t)=O(1+t^{-2})$.
+At $\pi/2$ the data $Y_0,Y_0'/\nu$ are bounded by \eqref{eq:Y} and the
+formula for $Y_1$. Variation of constants gives
+\[
+ |Y_0(t)|\le C_3+\nu^{-1}\int_t^{\pi/2}|Q(v)Y_0(v)|\dd v .
+\]
+The integral of $|Q|/\nu$ is bounded down to $1/n$, so Gronwall's
+inequality gives $Y_0=O(1)$. The bound follows from $A_t=O(t^{-\alpha-1/2})$.
+Reflection exchanges $\alpha$ and $\beta$.
+
+Choose an integer $J\ge2$ so large that the tail for power $\mu+J$
+converges absolutely and uniformly on both halves by \eqref{eq:coeff}
+and the polynomial bounds just proved. On the right its sum is
+$O(p^{m_\alpha-d-J+1})$. Descend through \eqref{eq:comm}, dividing by
+$x-a$ away from the knot. At the first step the boundary terms have the
+same order as this sum. At each later step they dominate the preceding
+bound by a factor $p$. This proves \eqref{eq:half} and its reflected version.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:knot}]
+If $\lambda<1/2$, the bounds in \eqref{eq:half} are $o(p^{-\mu})$ for
+$\err^\mu$ on either side away from the knot. The comparison in
+Section~\ref{sec:transfer} gives peaks of height at least a fixed positive
+multiple of $p^{-\mu}$ near the knot. Hence the highest peak obeys the
+same local alternatives as the nearest one. Section~\ref{sec:slope}
+supplies its displacement when the central peak is admissible.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:escape} above the threshold]
+Suppose $\alpha>1/2$. For fixed $v>0$ the two polynomials $P_p,P_{p+1}$
+at $\cos(v/p)$ have the same limit after division by $p^{\alpha+1/2}$,
+by \eqref{eq:bessel}. Put $\phi=(p+\sigma)\theta-(2\alpha+1)\pi/4$.
+Equations \eqref{eq:coeff}, \eqref{eq:comm} and \eqref{eq:half} give
+\begin{equation}\label{eq:edge}
+ p^{d-\alpha-1/2}\err(\cos(v/p))
+ =\frac{C}{2(1-a)}
+  \bigl(T(\phi+\theta)-T(\phi)\bigr)B_\alpha(v)+o(1).
+\end{equation}
+By geometric summation the mean square of the phase difference over $p$
+tends to $2\sin^2(\theta/2)>0$. Thus its absolute value is bounded below
+on an infinite subsequence. Choose three increasing positive arguments
+where $J_\alpha$ has alternating signs \cite[\S10.21]{DLMF}. Two zeros
+of the error then enclose a local absolute maximum of height at least
+$c_1p^{\alpha+1/2-d}$ on that subsequence. This dominates the bound
+$O(p^{-\mu})$ on every compact interior interval from Lemma~\ref{lem:local}.
+Every choice of the highest peak therefore approaches the endpoint set.
+
+If $\beta>1/2$ the reflected calculation uses the sum
+$T(\phi+\theta)+T(\phi)$, up to sign, since $P_p$ and $P_{p+1}$ pick up
+opposite signs on reflection. Its mean square tends to $2\cos^2(\theta/2)$.
+The sum and difference cannot both be arbitrarily small since
+$T(\phi+\theta)$ and $T(\phi)$ have no common zero as functions of $\phi$.
+By compactness one of the two factors is uniformly separated from zero
+at every degree. If both parameters exceed $1/2$, one endpoint or the
+other thus gives the required competing peak for every large $p$.
+\end{proof}
+
+\section{A change of location at the critical weight}\label{sec:critical}
+
+\begin{proof}[Proof of \eqref{eq:switch}]
+For $\alpha=\beta=1/2$ and $\mu=0$ the orthonormal polynomials are
+multiples of the Chebyshev polynomials $U_n$ of the second kind. Keep
+$\theta$ general for the moment. We have $b_{p+1}^{\rm rec}=1/2$ and
+\[
+\begin{aligned}
+ P_n(\cos t)&=\sqrt{2/\pi}\,\frac{\sin((n+1)t)}{\sin t},\\
+ q_n&=\sqrt{2/\pi}\int_0^\theta\sin((n+1)t)\sin t\dd t
+     =-\sqrt{2/\pi}\,s\frac{\cos((n+1)\theta)}{n+1}+O(n^{-2}).
+\end{aligned}
+\]
+Let $\psi=(p+3/2)\theta$ and $\sinc v=\sin v/v$, extended by one at zero.
+Substitution into \eqref{eq:comm} gives
+\begin{equation}\label{eq:sinc}
+\begin{aligned}
+ \err(\cos(v/p))
+ &=\frac{2\cos(\theta/2)}{\pi}\sin\psi\,\sinc v+O(p^{-1}),\\
+ \err(-\cos(v/p))
+ &=(-1)^p\frac{2\sin(\theta/2)}{\pi}\cos\psi\,\sinc v+O(p^{-1}).
+\end{aligned}
+\end{equation}
+These estimates hold in $C^2$ on every bounded $v$-interval.
+For the sine quotients this follows by factoring out $v/p$ and expanding
+the smooth quotients at zero. The remaining error $\err^1$ is polynomial
+of degree at most $p$ on each fixed endpoint neighborhood separated from $a$.
+Its norm there is $O(p^{-1})$ by Lemma~\ref{lem:half}. Markov's inequality
+on that interval bounds its first two $x$-derivatives by $O(p)$ and $O(p^3)$.
+Both derivatives of $\cos(v/p)$ up to order two are $O(p^{-2})$ on bounded
+$v$-intervals, which proves the claim by the chain rule. If $t\to0$ or
+$t\to\pi$ with $p\sin t\to\infty$, the explicit formula for $P_n$ and
+\eqref{eq:comm} give $\err(\cos t)=O(1/(p\sin t))=o(1)$.
+
+For any fixed residue class considered below, each coefficient in
+\eqref{eq:sinc} has constant magnitude. If this magnitude is nonzero,
+no interior peak can have $v\to0$. Indeed the absolute error in the
+$v$-coordinate is even and strictly concave near zero by $C^2$ convergence
+up to sign. Any finite positive limit of peak arguments is a critical
+point of $\sinc v$. Its positive critical points $z_j$ solve $\tan z=z$,
+one in each interval $(j\pi,j\pi+\pi/2)$ for $j\ge1$, since
+$(\tan z-z)'=\tan^2 z$. Their heights
+$|\sinc z_j|=(1+z_j^2)^{-1/2}$ decrease strictly. A peak tending to $z_1$
+exists by uniform convergence on a small closed interval about $z_1$.
+If a coefficient vanishes, all peaks on that endpoint scale have height
+$o(1)$.
+
+The highest peak in a fixed small neighborhood of $a$ has limiting height
+\[
+ H=\frac1\pi\int_0^\pi\frac{\sin u}{u}\dd u-\frac12,
+ \qquad 0.089<H<0.090 ,
+\]
+by Section~\ref{sec:transfer}. The bounds follow by truncating the
+alternating series $\sum_{k\ge0}(-1)^k\pi^{2k}/((2k+1)(2k+1)!)-1/2$
+at $k=5$ and $k=6$. On interior compact sets away from the knot the
+error tends uniformly to zero by \eqref{eq:tail}. This leaves only the
+two endpoint profiles for comparison.
+
+Now set $\theta=\pi/3$. For $3\mid p$ the coefficient on the right has
+magnitude $\sqrt3/\pi$ and the left one vanishes. The first right-hand
+lobe has limiting height at least
+$\sqrt3|\sinc(3\pi/2)|/\pi=2\sqrt3/(3\pi^2)>H$.
+The strict ordering of the lobe heights forces $p\arccos\tall\to z_1$
+on this residue class. Taylor expansion gives the first limit of
+\eqref{eq:switch}. For the other two classes both magnitudes are
+$\sqrt3/(2\pi)$. Every positive critical argument exceeds $\pi$, so the
+limiting endpoint peak heights are at most $\sqrt3/(2\pi^2)<H$.
+The highest peak must therefore lie in a first lobe near the knot.
+Section~\ref{sec:transfer} gives the remaining limit of \eqref{eq:switch},
+and Theorem~\ref{thm:knot} gives the assertion for the nearest peak.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\subsection{A finite-degree comparison}
+
+Table~\ref{tab:switch} illustrates the change of location in two groups of
+three consecutive degrees. The integrals for $q_n$ above can be evaluated by
+the product-to-sum identity. We converted the resulting polynomial to the
+Chebyshev basis of the first kind and computed the real interior roots of
+its derivative using a colleague matrix. We remove endpoint roots before
+testing for interior peaks. For $h=\pm1$, the identity
+$U_n'(h)=h^{n-1}n(n+1)(n+2)/3$ reduces this endpoint test to integer
+arithmetic after a common factor is removed. Away from $a$ the step is constant,
+so at a simple critical point the test for an absolute peak is
+$\err(x)(\mathcal J_p f_0)''(x)>0$. The table reports rounded floating-point
+values. The proof of \eqref{eq:switch} uses only the analytic comparison.
+
+\begin{table}[htbp]
+\centering
+\caption{Peak locations and heights for the step at $a=1/2$ with $\alpha=\beta=1/2$.}
+\label{tab:switch}
+\begin{tabular}{@{}r r r r r r@{}}
+\toprule
+$p$ & $\tall$ & $|\err(\tall)|$ & $\prox$ & $|\err(\prox)|$ & $p\rnear$ \\
+\midrule
+120 & 0.999316 & 0.119950 & 0.522226 & 0.092611 & 2.667116\\
+121 & 0.522135 & 0.090288 & 0.522135 & 0.090288 & 2.678389\\
+122 & 0.521778 & 0.090287 & 0.521778 & 0.090287 & 2.656972\\
+\addlinespace
+360 & 0.999923 & 0.119788 & 0.507507 & 0.090517 & 2.702620\\
+361 & 0.507497 & 0.089749 & 0.507497 & 0.089749 & 2.706392\\
+362 & 0.507456 & 0.089749 & 0.507456 & 0.089749 & 2.698977\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two multiples of three illustrate the scale in \eqref{eq:switch}.
+Tripling the degree reduces $1-\tall$ by a factor close to nine, while
+$\rnear$ falls by a factor close to three. At the four other degrees the
+two selection rules pick the same peak. The common limit of $p\rnear$
+over all three residue classes is $\pi\sqrt3/2\approx2.72070$.
+
+The critical example depends on two comparisons. The phase in
+\eqref{eq:sinc} determines the amplitudes at the two endpoints, and the
+restriction to interior maxima replaces the central value of $\sinc$ by
+its first side lobe. For other critical weights, classifying ties between
+the largest endpoint lobe and the largest admissible lobe near the knot
+would require information beyond their leading heights.
+
+\Needspace{13\baselineskip}
+\section*{Acknowledgment}
+{\small This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par}
+
+\section*{Declaration on the Use of Generative AI}
+{\small\hyphenpenalty=10000 This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par}
+
+\begin{thebibliography}{99}
+
+\bibitem{DH}
+J.~M. Davis and P. Hagelstein,
+\link{https://doi.org/10.1016/j.jmaa.2021.125574}{Gibbs phenomena for some classical orthogonal polynomials},
+\emph{Journal of Mathematical Analysis and Applications} \textbf{505} (2022),
+no.~1, Article 125574.
+
+\bibitem{Essen}
+M. von Essen,
+\link{https://aaltodoc.aalto.fi/bitstreams/ea38276d-d1d3-49df-a180-b5ab841544a6/download}{\emph{Jacobi Expansions: Gibbs Phenomenon as Dynamical System}},
+bachelor's thesis, Aalto University, School of Science, 2025.
+
+\bibitem{DLMF}
+F.~W.~J. Olver et al., eds.,
+\link{https://dlmf.nist.gov/}{\emph{NIST Digital Library of Mathematical Functions}},
+National Institute of Standards and Technology,
+\link{https://dlmf.nist.gov/10.21}{\S10.21},
+\link{https://dlmf.nist.gov/18.3}{\S18.3},
+\link{https://dlmf.nist.gov/18.9}{\S18.9},
+\link{https://dlmf.nist.gov/18.11}{\S18.11} and
+\link{https://dlmf.nist.gov/18.15}{\S18.15}.
+
+\bibitem{XKLW}
+S. Xiang, D. Kong, G. Liu and L.-L. Wang,
+\link{https://arxiv.org/abs/2302.05824}{Pointwise error estimates and local superconvergence of Jacobi expansions},
+arXiv:2302.05824 [math.NA], 2023.
+
+\end{thebibliography}
+\end{document}

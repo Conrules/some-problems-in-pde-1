@@ -1,0 +1,288 @@
+% Self-contained manuscript. Compile with pdfLaTeX three times.
+% The shared first-author note and affiliation are set in the authorinfo command.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,booktabs,etoolbox}
+\usepackage[a4paper,top=28mm,bottom=27mm,left=27mm,right=27mm,headheight=16pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage{xcolor,fancyhdr,titlesec,needspace}
+\definecolor{deep}{HTML}{162E43}
+\definecolor{pine}{HTML}{065E57}
+\definecolor{quiet}{HTML}{455D6A}
+\usepackage[colorlinks=true,allcolors=pine,bookmarksnumbered=true,pdfencoding=auto,psdextra]{hyperref}
+\urlstyle{same}
+\newcommand{\shortname}{}
+\newcommand{\authorinfo}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par
+  \footnotetext{\normalcolor Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\small\itshape\color{quiet}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{quiet}\shortname}
+\fancyhead[R]{\small\color{deep}\thepage}
+\fancyfoot[C]{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small\thepage}}
+\newcommand{\paperhead}[5]{%
+\renewcommand{\shortname}{#2}%
+\hypersetup{pdftitle={#1},pdfsubject={#2},pdfkeywords={#4},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+\thispagestyle{opening}
+\begingroup
+\centering\color{deep}\fontsize{20}{23.5}\selectfont\bfseries #1\par
+\ifx\authorinfo\empty\else\vspace{9pt}\normalfont\large\authorinfo\par\fi
+\endgroup
+\vspace{14pt}
+\begingroup
+\leftskip=12pt\rightskip=12pt\parindent=0pt\small
+{\color{deep}\bfseries Abstract.}\enspace #3\par
+\vspace{5pt}
+{\itshape Keywords.}\enspace #4.\par
+{\itshape 2020 Mathematics Subject Classification.}\enspace #5.\par
+\endgroup
+\vspace{3pt}}
+\titleformat{\section}{\normalfont\large\bfseries\color{deep}}{\thesection.}{.58em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{deep}}{\thesubsection.}{.5em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{3pt}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.2pt plus .4pt minus .2pt}
+\linespread{1.065}
+\AtBeginDocument{\setlength{\abovedisplayskip}{6.5pt plus 1.5pt minus 1pt}\setlength{\belowdisplayskip}{6.5pt plus 1.5pt minus 1pt}\setlength{\abovedisplayshortskip}{4pt plus 1pt}\setlength{\belowdisplayshortskip}{4pt plus 1pt}}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheoremstyle{mt}{6pt}{5pt}{\itshape}{}{\bfseries\color{deep}}{.}{.5em}{}
+\theoremstyle{mt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{claim}{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathbb D}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\widetilde}
+\newcommand{\p}{\partial}
+\newcommand{\link}[2]{\href{#1}{#2}}
+\AtBeginEnvironment{thebibliography}{\small}
+\begin{document}
+\paperhead{Nonuniqueness of planar permeability\texorpdfstring{\\}{ }from two pumping responses}
+{Permeability from two pumping responses}
+{For any prescribed pair of interior points in a smooth simply connected
+planar domain, we construct two distinct smooth isotropic permeabilities
+with identical conormal Green data at both poles. The coefficients are one
+near the boundary and near the poles, and can be taken arbitrarily close to
+one in every fixed smooth norm. More generally the data agree for all poles
+on any prescribed compact hyperbolic geodesic segment. The construction uses
+reversal and reciprocation of a radial profile on an annulus, followed by
+a branched holomorphic map onto an ellipse.}
+{Inverse conductivity problem, elliptic growth, Green function, transfer matrix}
+{35R30, 35J08, 30C20}
+
+\section{What does a pumping experiment measure?}
+Let $D\subset\C$ be a bounded domain with smooth boundary. For a positive
+$\lambda\in C^\infty(\overline D)$ and $p\in D$, define $g_p$ by
+\[
+ \nabla\cdot(\lambda\nabla g_p)=\delta_p\quad\text{in }D,\qquad
+ g_p=0\quad\text{on }\partial D.
+\]
+A unit source at $p$ produces the boundary response
+\[
+ V_\lambda(p,\zeta)=\lambda(\zeta)\partial_\nu g_p(\zeta),
+ \qquad \zeta\in\partial D,
+\]
+where $\nu$ is the outward unit normal. Martin \cite[Conjecture 4.7]{M}
+asks whether knowledge of these functions at two distinct source points
+determines the permeability. The response at a single source at the center
+of a disk is independent of the radial profile, since symmetry makes it
+constant and its integral is one.
+
+Multiplying $\lambda$ by a positive constant leaves every response unchanged,
+since $g_p$ is then divided by that constant. We remove this simple ambiguity
+by prescribing $\lambda=1$ near the boundary.
+
+\begin{theorem}\label{two}
+Given any two distinct points in the unit disk, there are two different smooth
+positive isotropic permeabilities, both identically one near the boundary and
+near both points, with identical pumping responses at both points. In fact one
+may prescribe any compact subarc of a hyperbolic geodesic and obtain equality
+at every point of the arc. Both conclusions hold on every smooth bounded simply connected planar domain.
+\end{theorem}
+
+We use the hyperbolic metric transported from the disk. For smooth
+Dirichlet data $f$ let $u^\lambda_f$ denote the solution of
+$\nabla\cdot(\lambda\nabla u)=0$ with boundary values $f$. Green's identity gives
+\begin{equation}\label{duality}
+ u^\lambda_f(p)=\int_{\partial D} f(\zeta)V_\lambda(p,\zeta)\dd s(\zeta).
+\end{equation}
+Thus a pumping experiment determines one interior evaluation of the entire
+solution operator. The full Dirichlet-to-Neumann map determines an isotropic
+planar conductivity under much weaker regularity hypotheses \cite{AP}.
+Here we will preserve all evaluations on a curve by arranging for one entry
+of a matrix to agree for every angular frequency.
+
+\section{An identity on the middle circle}
+On $e^{-L}<|z|<e^L$, $L>0$, use $t=\log|z|$ and angle $\theta$. Fix a nonzero
+nonnegative $b\in C_c^\infty(0,L)$. For $0\le t\le L$ take
+\[
+          k_1(t)=e^{b(t)},\qquad k_2(t)=e^{-b(L-t)}.
+\]
+Extend evenly to $[-L,L]$ and use $\lambda_j(z)=k_j(\log|z|)$.
+The profiles are smooth, agree with one near both boundary components
+and the circle $|z|=1$, and are different even modulo constant multiplication.
+
+\begin{lemma}\label{mid}
+Give the two annular equations the same continuous Dirichlet data, with
+the inner and outer traces allowed to differ. Their solutions agree at
+every point of $|z|=1$.
+\end{lemma}
+\begin{proof}
+In log-polar
+coordinates the equation is
+$\partial_t(k\partial_t u)+k\partial_\theta^2u=0$.
+An odd part with respect to $t$ vanishes at zero, so only the even solution
+for the averaged boundary traces matters. For a mode of nonzero frequency
+$n$ in absolute value, put $Y=(v,kv'/n)^{\mathsf T}$. The radial equation is
+\[
+  (kv')'=n^2kv,\qquad
+  Y'=nA_k(t)Y,\qquad A_k(t)=\begin{pmatrix}0&1/k(t)\\ k(t)&0\end{pmatrix}.
+\]
+Let $T_j$ be the transfer matrix from $0$ to $L$ for $k_j$. Then
+\[
+    A_{k_2}(t)=A_{k_1}(L-t)^{\mathsf T}
+       \quad\Longrightarrow\quad T_2=T_1^{\mathsf T}. \tag{2}
+\]
+Indeed a piecewise constant coefficient gives an ordered product of matrix
+exponentials. Reversing the intervals and transposing every factor transposes
+the product. Uniform approximation and continuous dependence of linear ODEs
+give (2) for the smooth profiles.
+
+Evenness means $v'(0)=0$. Thus $v(L)=(T_j)_{11}v(0)$, and the two transfer
+factors are equal. This entry is positive, as follows from the nonnegative
+ordered products or the integral equation with initial value $(1,0)$.
+The constant mode is constant for the even solution. Fourier approximation
+and the maximum principle prove the claim for all continuous boundary data.
+\end{proof}
+
+\begin{remark}
+In fact the matrix identity can also be seen without approximation.
+If $U(t,s)$ propagates the first system from $s$ to $t$, then
+$\partial_s U(L,s)=-U(L,s)nA_{k_1}(s)$. Consequently $U(L,L-t)^{\mathsf T}$
+solves the second system with identity initial matrix. The equality of the
+diagonal entries is independent of the frequency.
+\end{remark}
+
+\section{Descent through a branched map}
+\begin{proof}[Proof of Theorem~\ref{two}]
+The holomorphic map
+\[
+       \Phi(z)=\tfrac12(z+z^{-1}),\qquad
+       \Phi(e^{t+i\theta})=\cosh t\cos\theta+i\sinh t\sin\theta
+\]
+maps the annulus onto the interior $E_L$ of the ellipse
+\[
+       (\Re w)^2/\cosh^2 L+(\Im w)^2/\sinh^2 L=1 .
+\]
+The two preimages are interchanged by $z\mapsto1/z$ except at the branch
+points $\pm1$. The unit circle maps onto the segment $[-1,1]$.
+The even radial coefficients therefore define single-valued functions
+$\ell_j$ on the ellipse by $\ell_j(\Phi(z))=\lambda_j(z)$. They are smooth. Away from the branch values this follows from local inversion, and on a whole
+neighborhood of the segment they are identically one. The latter follows
+also by considering the smaller ellipse corresponding to a band $|t|<c$
+where both profiles are one. They equal one near the outer ellipse as well.
+
+For a boundary datum $f$ on the ellipse, let $u_j$ solve
+$\nabla\cdot(\ell_j\nabla u_j)=0$ with trace $f$. By planar conformal
+invariance, $u_j\circ\Phi$ solves the corresponding annular equation with
+the common trace $f\circ\Phi$. At the branch points these compositions
+are harmonic by the chain rule, since the conductivities there are constant.
+The identity in Lemma~\ref{mid} therefore implies
+\[
+                    u_1(w)=u_2(w),\qquad -1\le w\le1 .\tag{3}
+\]
+By \eqref{duality}, $u_j(p)=\int_{\p E_L} f(\zeta)V_{\ell_j}(p,\zeta)
+\dd s(\zeta)$. Arbitrariness of $f$ implies equality of the response densities
+pointwise on the entire boundary for every pole on the segment.
+
+\smallskip
+\noindent\textit{Prescribing the source set.}
+Let $F_L:E_L\to\D$ be the Riemann map normalized by $F_L(0)=0$ and
+$F_L'(0)>0$. By symmetry, $F_L([-1,1])=[-a_L,a_L]$, where $a_L=F_L(1)>0$.
+Since $E_L$ lies in $|\Im w|<\sinh L$, Schwarz's lemma applied to the map
+\[
+              z\longmapsto
+       \tanh\!\left(\frac{\pi F_L^{-1}(z)}{4\sinh L}\right)
+\]
+gives $a_L\ge\tanh(\pi/(4\sinh L))\to1$ as $L\downarrow0$.
+A disk automorphism sends any given pair to $0$ and a positive real number
+less than one. Choose $L$ so that the resulting pair is covered by
+$[-a_L,a_L]$. The same argument works for a compact subarc on a hyperbolic
+geodesic after mapping the geodesic to the real diameter.
+
+Transport the two conductivities by composition with the inverse conformal
+map. They are smooth everywhere in the target and equal one off a compact
+subset. The equality for all Dirichlet data is preserved by composition,
+hence so is equality of the boundary response densities at the designated
+poles. A Riemann map gives the version on any smooth bounded simply connected
+domain. All the domains here have Jordan boundaries, so the maps extend
+homeomorphically for the argument with continuous data. Hyperbolic geodesics are preserved by these conformal changes of domain.
+\end{proof}
+
+\section{Size and location of the ambiguity}
+Fix the source segment and the conformal maps in the proof. Taking
+$b=\eps b_0$ with $b_0\ge0$ smooth, nonzero and compactly supported in
+$(0,L)$, we obtain two families converging to one in $C^m(\overline D)$
+for every $m$ as $\eps\downarrow0$. Indeed the profiles vary on a fixed
+compact subset away from the branch values and the boundary. All the
+coordinate changes there are smooth and independent of $\eps$.
+
+For the two resulting coefficients $\lambda_1,\lambda_2$ one can also
+compute the distance after allowing a rescaling. On half of the annulus
+the logarithmic difference is $\eps B(t)$, where
+$B(t)=b_0(t)+b_0(L-t)$. Every value in this range occurs in the target
+domain. Since $B$ vanishes near the endpoints, the best constant
+approximation gives
+\[
+ \inf_{C>0}\|\log\lambda_1-\log(C\lambda_2)\|_{L^\infty(D)}
+     =\frac{\eps}{2}\max_{0\le t\le L} B(t)>0 .
+\]
+Thus the obstruction persists after normalization. It covers any finite set
+on one hyperbolic geodesic. The argument leaves open what happens for
+arbitrary noncollinear triples.
+
+\Needspace{13\baselineskip}
+\section*{Acknowledgment}
+{\small This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par}
+
+\section*{Declaration on the Use of Generative AI}
+{\small\hyphenpenalty=10000 This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par}
+
+\begin{thebibliography}{9}
+\bibitem{AP} K. Astala and L. P\"aiv\"arinta,
+\link{https://doi.org/10.4007/annals.2006.163.265}{Calder\'on's inverse conductivity problem in the plane},
+\emph{Ann. of Math.} (2) \textbf{163} (2006), 265--299.
+\bibitem{M} C.~Z. Martin,
+\link{https://arxiv.org/abs/1310.5267}{Variational methods and planar elliptic growth},
+arXiv:1310.5267 (2013),
+\link{https://arxiv.org/pdf/1310.5267\#page=18}{Conjecture 4.7}.
+\end{thebibliography}
+\end{document}
