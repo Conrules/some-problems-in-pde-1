@@ -1,69 +1,60 @@
-% Self-contained manuscript. Compile with pdfLaTeX three times.
-% The shared first-author note and affiliation are set in the authorinfo command.
-\documentclass[11pt]{article}
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
 \usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage[english]{babel}
-\usepackage{amsmath,amsthm,mathtools}
-\usepackage{newtxtext,newtxmath}
-\usepackage{microtype,booktabs,etoolbox}
-\usepackage[a4paper,top=28mm,bottom=27mm,left=27mm,right=27mm,headheight=16pt,headsep=9mm,footskip=13mm]{geometry}
-\usepackage{xcolor,fancyhdr,titlesec,needspace}
-\definecolor{deep}{HTML}{162E43}
-\definecolor{pine}{HTML}{065E57}
-\definecolor{quiet}{HTML}{455D6A}
-\usepackage[colorlinks=true,allcolors=pine,bookmarksnumbered=true,pdfencoding=auto,psdextra]{hyperref}
-\urlstyle{same}
-\newcommand{\shortname}{}
-\newcommand{\authorinfo}{%
-  \begingroup
-  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
-  Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par
-  \footnotetext{\normalcolor Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
-  \vspace{2pt}%
-  {\small\itshape\color{quiet}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
-  \endgroup
-}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\itshape\color{quiet}\shortname}
-\fancyhead[R]{\small\color{deep}\thepage}
-\fancyfoot[C]{}
-\renewcommand{\headrulewidth}{.35pt}
-\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small\thepage}}
-\newcommand{\paperhead}[5]{%
-\renewcommand{\shortname}{#2}%
-\hypersetup{pdftitle={#1},pdfsubject={#2},pdfkeywords={#4},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
-\thispagestyle{opening}
-\begingroup
-\centering\color{deep}\fontsize{20}{23.5}\selectfont\bfseries #1\par
-\ifx\authorinfo\empty\else\vspace{9pt}\normalfont\large\authorinfo\par\fi
-\endgroup
-\vspace{14pt}
-\begingroup
-\leftskip=12pt\rightskip=12pt\parindent=0pt\small
-{\color{deep}\bfseries Abstract.}\enspace #3\par
-\vspace{5pt}
-{\itshape Keywords.}\enspace #4.\par
-{\itshape 2020 Mathematics Subject Classification.}\enspace #5.\par
-\endgroup
-\vspace{3pt}}
-\titleformat{\section}{\normalfont\large\bfseries\color{deep}}{\thesection.}{.58em}{}
-\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{deep}}{\thesubsection.}{.5em}{}
-\titlespacing*{\section}{0pt}{13pt plus 3pt minus 2pt}{6pt}
-\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{3pt}
-\setlength{\parindent}{1.25em}
-\setlength{\parskip}{1.2pt plus .4pt minus .2pt}
-\linespread{1.065}
-\AtBeginDocument{\setlength{\abovedisplayskip}{6.5pt plus 1.5pt minus 1pt}\setlength{\belowdisplayskip}{6.5pt plus 1.5pt minus 1pt}\setlength{\abovedisplayshortskip}{4pt plus 1pt}\setlength{\belowdisplayshortskip}{4pt plus 1pt}}
-\setlength{\emergencystretch}{1.8em}
-\raggedbottom
-\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
-\allowdisplaybreaks[1]
-\newtheoremstyle{mt}{6pt}{5pt}{\itshape}{}{\bfseries\color{deep}}{.}{.5em}{}
-\theoremstyle{mt}
-\newtheorem{theorem}{Theorem}
+\usepackage{xcolor,booktabs,etoolbox}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered,pdfencoding=auto,psdextra]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Gibbs peaks in Jacobi projections},pdfkeywords={Gibbs phenomenon, Jacobi expansions, truncated powers, Legendre polynomials, local extrema}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[3]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par\smallskip
+  \noindent\textbf{2020 Mathematics Subject Classification.}\quad #3.\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{prop}[theorem]{Proposition}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -83,7 +74,6 @@
 \newcommand{\wt}{\widetilde}
 \newcommand{\p}{\partial}
 \newcommand{\link}[2]{\href{#1}{#2}}
-\AtBeginEnvironment{thebibliography}{\small}
 
 \newcommand{\err}{E_p}
 \newcommand{\prox}{\widetilde a_p}
@@ -92,16 +82,17 @@
 \newcommand{\rhigh}{r_p}
 \newcommand{\sinc}{\operatorname{sinc}}
 
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
 \begin{document}
-\paperhead{Nearest and highest Gibbs peaks in\texorpdfstring{\\}{ }Jacobi projections of truncated powers}
-{Gibbs peaks in Jacobi projections}
-{We study the locations of the interior local maxima of the absolute error in a degree-$p$ Jacobi projection, with the singular point excluded. For a step, a linear ramp and every even positive power, the nearest peak lies at distance $u_\mu\sqrt{1-a^2}/p+o(p^{-1})$ from the knot $a$. We characterize $u_\mu$ by a Fourier integral and prove that the successive lobes decrease in height. For odd powers at least three, a phase formula gives the displacement of the central peak on the scale $p^{-2}$. When symmetry fixes that peak at the knot, the first admissible peak is again on the scale $p^{-1}$. This gives counterexamples to two conjectures of von Essen, already for Legendre projections. We also show how an endpoint can attract the highest interior peak while the nearest one stays close to the knot. At a critical Jacobi weight the location alternates between these two regimes according to $p$ modulo three.}
-{Gibbs phenomenon, Jacobi expansions, truncated powers, Legendre polynomials, local extrema}
-{42C10, 41A25, 33C45}
+
+\paperheading{The Nearest and Highest Gibbs Peaks in Jacobi Projections of Truncated Powers}{The Nearest and Highest Gibbs Peaks in Jacobi Projections of Truncated Powers}
+
+\paperabstract{We determine the distance from a knot $a$ to the nearest interior peak of the absolute error of a Jacobi projection of degree $p$, excluding the knot itself. For a step, a linear ramp and every positive even power, this distance is asymptotic to $u_\mu\sqrt{1-a^2}/p$, where a Fourier integral determines $u_\mu$. For odd powers $\mu\ge3$ we give a phase formula for the displacement of the central peak and determine the finite limit points of the rescaled distances for irrational knot angles. We disprove two conjectures of von Essen already for the Legendre weight. At a critical Jacobi weight the highest peak alternates between a neighborhood of the knot and a neighborhood of an endpoint according to $p$ modulo three.}{Gibbs phenomenon, Jacobi expansions, truncated powers, Legendre polynomials, local extrema}{42C10, 41A25, 33C45}
 
 \section{Introduction}
 
-Where does the largest oscillation of a polynomial projection error occur?
+We study the location of the largest oscillation in the error of a Jacobi projection.
 At a jump the familiar Gibbs constant measures the height of the first overshoot.
 Its location is a separate question, especially when the weight is small near
 an endpoint. Even for a continuous function the choice of which extrema to
@@ -153,7 +144,7 @@ results for Jacobi projections of functions with singularities. Here we compare
 the actual local maxima. This requires estimates on derivatives as well as
 values, and a comparison of different spatial scales.
 
-\section{Peak locations and the Legendre conjectures}\label{sec:results}
+\section{Peak Locations and the Legendre Conjectures}\label{sec:results}
 
 Write $\theta=\arccos a$ and $s=\sin\theta=\sqrt{1-a^2}$. Set $u_0=\pi$.
 For $\mu\ge1$ define $u_\mu$ by the following equations and intervals.
@@ -173,8 +164,7 @@ For $\mu=1$ or even $\mu\ge0$,
 \begin{equation}\label{eq:lobe}
  p\rnear\longrightarrow s u_\mu .
 \end{equation}
-For odd $\mu\ge3$, temporarily allow the knot and let $x_p$ denote the
-closest local maximum of $|\err|$ to $a$ under this convention.
+For odd $\mu\ge3$, let $x_p$ denote the local maximum of $|\err|$ closest to $a$ when the knot itself is allowed.
 It is unique for large $p$ and satisfies
 \begin{equation}\label{eq:phase}
 \begin{aligned}
@@ -192,6 +182,33 @@ replaced by $\tall,\rhigh$, respectively.
 
 The term $o(1)$ in \eqref{eq:phase} is additive. In particular, cancellation
 of the two displayed terms does not by itself imply $x_p=a$.
+
+When $\theta/\pi$ is irrational, the phase formula gives every finite
+subsequential limit of the scaled distances. This also covers knots for
+which one does not know whether the central peak coincides with the knot
+infinitely often.
+
+\begin{corollary}\label{cor:limit-set}
+Let $\mu\ge3$ be odd and let $\theta/\pi$ be irrational. The set of
+finite subsequential limits of $p^2\rnear$ is
+\[
+ \frac{\mu-2}{2}\left[\max\{|B|-1,0\},\,|B|+1\right].
+\]
+The same assertion holds for $p^2\rhigh$ if $\lambda<1/2$.
+\end{corollary}
+\begin{proof}
+Along indices with $x_p=a$, \eqref{eq:lobe} implies $p^2\rnear\to\infty$.
+At all other sufficiently large indices,
+$p^2\rnear=\frac{\mu-2}{2}|\sin\Psi_p-B|+o(1)$.
+Since $\Psi_{p+1}-\Psi_p=2\theta$ and $\theta/\pi$ is irrational, the
+phases are dense modulo $2\pi$ on every tail. For any $v\in[-1,1]$
+different from $B$, choose a subsequence with $\sin\Psi_p\to v$.
+By \eqref{eq:phase}, $x_p\ne a$ eventually along it. We thus obtain
+every positive number in the stated interval. If zero belongs to the
+interval, it is also a subsequential limit by a diagonal choice.
+The assertion for $\rhigh$ follows in the same way from
+Theorem~\ref{thm:knot}.
+\end{proof}
 
 \begin{theorem}[Competition from the endpoints]\label{thm:escape}
 For every integer $\mu\ge0$, if $\lambda>1/2$ then $|\tall|\to1$
@@ -215,7 +232,7 @@ upper limit in \cite[Hypothesis 4.3]{Essen}. The competing peaks are strictly
 interior. The critical example shows why estimates that compare only powers
 of $p$ cannot decide the issue at $\lambda=1/2$.
 
-\subsection{Consequences for the Legendre weight}
+\subsection{Consequences for the Legendre Weight}
 
 For $\alpha=\beta=0$ and $\mu=1$ or even $\mu$, Theorem~\ref{thm:knot}
 proves the first branches of both conjectures with $h(\mu)=u_\mu/\pi$.
@@ -274,7 +291,7 @@ $\pm i$. The right side has modulus at least $5\cos(2\pi/5)>1$.
 The finite set of phases thus stays away from cancellation.
 \end{proof}
 
-The case $\mu=3$, $a=0$ already contradicts the proposed exponent $2$.
+Taking $\mu=3$ and $a=0$ disproves the proposed exponent $2$.
 For the proposed affine dependence one can keep $a$ strictly positive.
 At $\theta=\pi/4,\pi/8,\pi/3$ the supremum in \eqref{eq:limsup} equals
 $1,1,\sqrt3/2$, respectively. The first two knots fix the affine function
@@ -283,7 +300,7 @@ $(\mu-2)(2-\sqrt3)/4$. All three knots exceed $1/(\mu+2)$.
 For any other algebraic $0<a\le1/(\mu+2)$, Theorem~\ref{thm:knot}
 still applies with its explicit distinction between $x_p=a$ and $x_p\ne a$.
 
-\section{From Jacobi coefficients to a local Fourier integral}\label{sec:local}
+\section{From Jacobi Coefficients to a Local Fourier Integral}\label{sec:local}
 
 Use orthonormal Jacobi polynomials $P_n$ with positive leading coefficients.
 Write $q_n^\mu=\langle f_\mu,P_n\rangle_w$ and abbreviate $q_n^\mu$ to $q_n$.
@@ -433,7 +450,7 @@ The limit at zero is understood by continuity. Together with
 At the step itself the chosen value of $f_0$ agrees with its left limit.
 \end{proof}
 
-\section{Comparison of the lobes}\label{sec:lobes}
+\section{Comparison of the Lobes}\label{sec:lobes}
 
 We first compare the values of the profile in \eqref{eq:scaled} at
 its positive critical points.
@@ -451,9 +468,15 @@ For $u>0$ and $\eta\ge1$ put
  D_\eta(u)=\int_0^\infty \frac{t^{\eta-1}e^{-ut}}{1+t^2}\dd t,\qquad
  R_\eta(u)=\frac{D_{\eta+1}(u)}{D_\eta(u)}.
 \]
-The ratio is the mean of $t$ under the probability density proportional
-to the integrand of $D_\eta$. Its derivative is minus the variance, hence
-is strictly negative. The gamma integral gives
+Differentiation under the integral is justified by exponential decay
+for $u>0$. Since $D_\eta'=-D_{\eta+1}$, we have
+\[
+ R_\eta'(u)=\frac{D_{\eta+1}(u)^2-D_\eta(u)D_{\eta+2}(u)}{D_\eta(u)^2}<0
+\]
+by the strict Cauchy--Schwarz inequality. Strictness holds because the
+functions $1$ and $t$ are linearly independent for the measure with
+density $t^{\eta-1}e^{-ut}/(1+t^2)$.
+The gamma integral gives
 \begin{equation}\label{eq:laplace}
  \int_1^\infty v^{-\eta}e^{iuv}\dd v
  =\frac{u^{\eta-1}e^{iu}}{\Gamma(\eta)}
@@ -483,7 +506,7 @@ By \eqref{eq:laplace} with $\eta=1$,
 $F(j\pi)=(-1)^jD_1(j\pi)$ for $j\ge1$, which gives the same conclusions.
 \end{proof}
 
-\subsection{Transfer to the finite projection}\label{sec:transfer}
+\subsection{Transfer to the Finite Projection}\label{sec:transfer}
 
 Each of the critical points in Lemma~\ref{lem:lobes} is a strict local
 maximum of $|F|$. Indeed, the alternating signs and the absence of an
@@ -523,7 +546,7 @@ arguments for the highest peaks in this neighborhood are $\pm u_\mu$ by
 Lemma~\ref{lem:lobes}. To extend this comparison to the whole interval,
 it remains to control the endpoints.
 
-\section{The displacement of the central peak}\label{sec:slope}
+\section{The Displacement of the Central Peak}\label{sec:slope}
 
 Suppose $\mu\ge3$ is odd, so that $d$ is even. The leading profile alone
 locates the central peak only to within $o(p^{-1})$ of $a$.
@@ -573,7 +596,7 @@ $-\cos(2\nu t-\alpha\pi)/2$. Its term of order $\nu^{-1}$ is a linear
 combination of $\cos(2\phi_t)$ and $\sin(2\phi_t)$ together with the
 constant coefficient
 \[
- \frac12\left(D_t^*/2-b_t+b_t-d(D_t^*+(d-1)c_t)/2\right)
+ \frac{1}{2}\left(D_t^*/2-b_t+b_t-d(D_t^*+(d-1)c_t)/2\right)
  =-\frac{(d-1)(D_t^*+dc_t)}4.
 \]
 
@@ -606,7 +629,7 @@ Using $\err'(x_p)=0$ in the mean value theorem now proves
 \eqref{eq:phase}. If $x_p=a$, the same conclusion follows directly
 from \eqref{eq:slope}.
 
-\section{Endpoint estimates and the threshold}\label{sec:ends}
+\section{Endpoint Estimates and the Threshold}\label{sec:ends}
 
 Let $b_{p+1}^{\rm rec}$ be the coefficient of $P_{p+1}$ in $xP_p$ in the
 orthonormal three-term recurrence. It tends to $1/2$
@@ -661,7 +684,7 @@ bound by a factor $p$. This proves \eqref{eq:half} and its reflected version.
 \begin{proof}[Completion of the proof of Theorem~\ref{thm:knot}]
 If $\lambda<1/2$, the bounds in \eqref{eq:half} are $o(p^{-\mu})$ for
 $\err^\mu$ on either side away from the knot. The comparison in
-Section~\ref{sec:transfer} gives peaks of height at least a fixed positive
+Subsection~\ref{sec:transfer} gives peaks of height at least a fixed positive
 multiple of $p^{-\mu}$ near the knot. Hence the highest peak obeys the
 same local alternatives as the nearest one. Section~\ref{sec:slope}
 supplies its displacement when the central peak is admissible.
@@ -696,7 +719,7 @@ at every degree. If both parameters exceed $1/2$, one endpoint or the
 other thus gives the required competing peak for every large $p$.
 \end{proof}
 
-\section{A change of location at the critical weight}\label{sec:critical}
+\section{A Change of Location at the Critical Weight}\label{sec:critical}
 
 \begin{proof}[Proof of \eqref{eq:switch}]
 For $\alpha=\beta=1/2$ and $\mu=0$ the orthonormal polynomials are
@@ -745,10 +768,10 @@ $o(1)$.
 
 The highest peak in a fixed small neighborhood of $a$ has limiting height
 \[
- H=\frac1\pi\int_0^\pi\frac{\sin u}{u}\dd u-\frac12,
+ H=\frac{1}{\pi}\int_0^\pi\frac{\sin u}{u}\dd u-\frac{1}{2},
  \qquad 0.089<H<0.090 ,
 \]
-by Section~\ref{sec:transfer}. The bounds follow by truncating the
+by Subsection~\ref{sec:transfer}. The bounds follow by truncating the
 alternating series $\sum_{k\ge0}(-1)^k\pi^{2k}/((2k+1)(2k+1)!)-1/2$
 at $k=5$ and $k=6$. On interior compact sets away from the knot the
 error tends uniformly to zero by \eqref{eq:tail}. This leaves only the
@@ -764,12 +787,12 @@ on this residue class. Taylor expansion gives the first limit of
 $\sqrt3/(2\pi)$. Every positive critical argument exceeds $\pi$, so the
 limiting endpoint peak heights are at most $\sqrt3/(2\pi^2)<H$.
 The highest peak must therefore lie in a first lobe near the knot.
-Section~\ref{sec:transfer} gives the remaining limit of \eqref{eq:switch},
+Subsection~\ref{sec:transfer} gives the remaining limit of \eqref{eq:switch},
 and Theorem~\ref{thm:knot} gives the assertion for the nearest peak.
 \end{proof}
 
 \Needspace{10\baselineskip}
-\subsection{A finite-degree comparison}
+\subsection{A Finite-degree Comparison}
 
 Table~\ref{tab:switch} illustrates the change of location in two groups of
 three consecutive degrees. The integrals for $q_n$ above can be evaluated by
@@ -815,12 +838,14 @@ its first side lobe. For other critical weights, classifying ties between
 the largest endpoint lobe and the largest admissible lobe near the knot
 would require information beyond their leading heights.
 
-\Needspace{13\baselineskip}
-\section*{Acknowledgment}
-{\small This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par}
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
 
-\section*{Declaration on the Use of Generative AI}
-{\small\hyphenpenalty=10000 This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
 
 \begin{thebibliography}{99}
 

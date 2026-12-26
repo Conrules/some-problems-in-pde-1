@@ -1,69 +1,60 @@
-% Self-contained manuscript. Compile with pdfLaTeX three times.
-% The shared first-author note and affiliation are set in the authorinfo command.
-\documentclass[11pt]{article}
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
 \usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage[english]{babel}
-\usepackage{amsmath,amsthm,mathtools}
-\usepackage{newtxtext,newtxmath}
-\usepackage{microtype,booktabs,etoolbox}
-\usepackage[a4paper,top=28mm,bottom=27mm,left=27mm,right=27mm,headheight=16pt,headsep=9mm,footskip=13mm]{geometry}
-\usepackage{xcolor,fancyhdr,titlesec,needspace}
-\definecolor{deep}{HTML}{162E43}
-\definecolor{pine}{HTML}{065E57}
-\definecolor{quiet}{HTML}{455D6A}
-\usepackage[colorlinks=true,allcolors=pine,bookmarksnumbered=true,pdfencoding=auto,psdextra]{hyperref}
-\urlstyle{same}
-\newcommand{\shortname}{}
-\newcommand{\authorinfo}{%
-  \begingroup
-  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
-  Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par
-  \footnotetext{\normalcolor Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
-  \vspace{2pt}%
-  {\small\itshape\color{quiet}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
-  \endgroup
-}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\itshape\color{quiet}\shortname}
-\fancyhead[R]{\small\color{deep}\thepage}
-\fancyfoot[C]{}
-\renewcommand{\headrulewidth}{.35pt}
-\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small\thepage}}
-\newcommand{\paperhead}[5]{%
-\renewcommand{\shortname}{#2}%
-\hypersetup{pdftitle={#1},pdfsubject={#2},pdfkeywords={#4},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
-\thispagestyle{opening}
-\begingroup
-\centering\color{deep}\fontsize{20}{23.5}\selectfont\bfseries #1\par
-\ifx\authorinfo\empty\else\vspace{9pt}\normalfont\large\authorinfo\par\fi
-\endgroup
-\vspace{14pt}
-\begingroup
-\leftskip=12pt\rightskip=12pt\parindent=0pt\small
-{\color{deep}\bfseries Abstract.}\enspace #3\par
-\vspace{5pt}
-{\itshape Keywords.}\enspace #4.\par
-{\itshape 2020 Mathematics Subject Classification.}\enspace #5.\par
-\endgroup
-\vspace{3pt}}
-\titleformat{\section}{\normalfont\large\bfseries\color{deep}}{\thesection.}{.58em}{}
-\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{deep}}{\thesubsection.}{.5em}{}
-\titlespacing*{\section}{0pt}{13pt plus 3pt minus 2pt}{6pt}
-\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{3pt}
-\setlength{\parindent}{1.25em}
-\setlength{\parskip}{1.2pt plus .4pt minus .2pt}
-\linespread{1.065}
-\AtBeginDocument{\setlength{\abovedisplayskip}{6.5pt plus 1.5pt minus 1pt}\setlength{\belowdisplayskip}{6.5pt plus 1.5pt minus 1pt}\setlength{\abovedisplayshortskip}{4pt plus 1pt}\setlength{\belowdisplayshortskip}{4pt plus 1pt}}
-\setlength{\emergencystretch}{1.8em}
-\raggedbottom
-\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
-\allowdisplaybreaks[1]
-\newtheoremstyle{mt}{6pt}{5pt}{\itshape}{}{\bfseries\color{deep}}{.}{.5em}{}
-\theoremstyle{mt}
-\newtheorem{theorem}{Theorem}
+\usepackage{xcolor,booktabs,etoolbox}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered,pdfencoding=auto,psdextra]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Green functions and Lane--Emden systems},pdfkeywords={Dirichlet Green function, maximizing pole, Lane--Emden system, concentration, domain perturbation}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[3]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par\smallskip
+  \noindent\textbf{2020 Mathematics Subject Classification.}\quad #3.\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{prop}[theorem]{Proposition}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -83,7 +74,7 @@
 \newcommand{\wt}{\widetilde}
 \newcommand{\p}{\partial}
 \newcommand{\link}[2]{\href{#1}{#2}}
-\AtBeginEnvironment{thebibliography}{\small}
+
 \newcommand{\Om}{\Omega}
 \newcommand{\G}{\mathcal G}
 \newcommand{\avg}[1]{\left\langle #1\right\rangle}
@@ -91,41 +82,38 @@
 \newcommand{\eone}{e_1}
 \newcommand{\dee}{\mathcal D}
 \newcommand{\RR}{\mathcal R}
+\newcommand{\Ma}{\mathcal M}
+\newcommand{\GG}{\mathcal T}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
 \begin{document}
-\paperhead{Monotone motion of the maximizing pole\texorpdfstring{\\}{ }of a Dirichlet Green function}
-{Monotone motion of the maximizing pole}
-{We construct strictly convex domains with analytic boundary in every
-dimension $d\ge2$ on which the pole maximizing the $L^q$ norm of the
-Dirichlet Green function is unique and moves strictly monotonically along
-a line as $q$ increases through its entire admissible range starting at one.
-The domains can be chosen arbitrarily close to the unit ball. This answers
-a question of Abatangelo, Salda\~na and Tavares. In the plane a polynomial
-conformal map gives a direct proof. In higher dimensions a level set
-representation extends the stationarity equation to the critical exponent.
-Two consecutive spherical harmonics then produce a displacement of order
-two in the perturbation parameter, with a sign determined by a covariance.}
-{Dirichlet Green function, maximizing pole, torsion function, domain perturbation}
-{35J08, 31B05, 35J25}
+
+\paperheading{Maximizing Poles of the Green Function and Concentration in a Lane--Emden System}{Maximizing Poles of the Green Function and Concentration in a Lane--Emden System}
+
+\paperabstract{Let $G_y$ be the Dirichlet Green function with pole at $y$. We construct strictly convex domains with analytic boundary on which the unique maximizer of $\|G_y\|_q$ moves strictly monotonically along a line as $q$ varies over the full admissible range starting at one. For a Lane--Emden system on a general smooth bounded domain we show that each limiting source of positive least-energy solutions is a point mass at a maximizing pole. We determine the order of the concentration radius and the asymptotics of the variational constant and the source mass. On the constructed domains the full family concentrates at the moving pole, and we bound the second moment about that pole. These results answer two questions of Abatangelo, Salda\~na and Tavares.}{Dirichlet Green function, maximizing pole, Lane--Emden system, concentration, domain perturbation}{35J08, 35J47, 35B44, 31B05}
 
 \section{Introduction}
-Let $\Omega$ be a bounded smooth domain in $\R^d$ and let $G_\Om(x,y)$
-be the positive Dirichlet Green function normalized by
-$-\Delta_yG_\Om(x,y)=\delta_x$. We consider the function
+Let $\Om\subset\R^d$ be a bounded connected domain of class $C^{2,\gamma}$,
+where $0<\gamma<1$. Write $G_y(x)=G_\Om(x,y)$ for the positive Dirichlet
+Green function normalized by $-\Delta G_y=\delta_y$. Put
 \[
-  h_q(x)=\|G_\Om(x,\cdot)\|_{L^q(\Om)},\qquad
-  1\le q<q_c,\qquad q_c=
-  \begin{cases}
-   \infty & d=2,\\
-   d/(d-2)& d\ge3.
-  \end{cases}
+ q_c=\begin{cases}
+ \infty& d=1,2,\\
+ d/(d-2)&d\ge3,
+ \end{cases}
+ \qquad h_q(y)=\|G_y\|_{L^q(\Om)},\qquad 1\le q<q_c .
 \]
-The upper endpoint is dictated by the singularity at the pole. For each
-admissible $q$ the kernel depends continuously on $x$ as an $L^q$ function,
-with zero boundary values. Indeed, the fundamental solution bounds the
-kernel from above, up to an additive constant in the plane. These bounds
-give a uniform $L^{q'}$ estimate for any fixed $q<q'<q_c$, so pointwise
-convergence away from the limiting pole implies convergence in $L^q$.
-In particular $h_q$ attains a positive maximum in $\Om$.
+We set $G_y=0$ for $y\in\p\Om$. The map $y\mapsto G_y$ is continuous
+from $\overline\Om$ to $L^q(\Om)$. Indeed, choose $q<q'<q_c$.
+The fundamental solution, up to an additive constant in dimension two,
+gives a uniform $L^{q'}$ bound. Pointwise convergence away from the
+limiting pole then gives convergence in $L^q$. In dimension one continuity
+follows from the explicit Green function of an interval. Thus
+\[
+ M=\max_{y\in\Om} h_q(y),\qquad \Ma=\{y\in\Om:h_q(y)=M\}
+\]
+are well defined, and $\Ma$ is a compact subset of $\Om$. Both $M$ and
+$\Ma$ depend on $q$.
 
 At $q=1$, $h_1$ is the torsion function, the solution of $-\Delta h_1=1$
 with zero boundary data. Its maximum enters the eigenvalue problem for the
@@ -143,6 +131,10 @@ depend on $q$ and give a heuristic based on a fundamental solution integrated
 over a three-dimensional domain. The following result establishes the
 dependence for Dirichlet Green functions on a family of smooth domains.
 
+Our first result answers this question. We include the nondegeneracy of
+the maximizer, which will give a quantitative estimate for the location
+of the concentrating source in the Lane--Emden system.
+
 \begin{theorem}\label{main}
 For each $d\ge2$ there are bounded strictly convex domains with real analytic
 boundary, arbitrarily close to the unit ball in $C^\infty$, with the following
@@ -150,6 +142,7 @@ property. For every $1\le q<q_c$ the function $h_q$ has a unique maximizing
 pole $x(q)$. In suitable coordinates $x(q)=\xi(q)e_1$, where $\xi$ is
 continuously differentiable and $\xi'(q)<0$ throughout this interval,
 with the right derivative at $q=1$.
+Moreover, the Hessian of $h_q^q$ at $x(q)$ is negative definite.
 \end{theorem}
 
 The choice of domain is independent of $q$. The planar argument uses a
@@ -160,7 +153,423 @@ uniformity issue is that $h_q^q$ diverges at $q_c$. We control differences
 of values by comparison with balls and derivatives by integration over
 superlevel sets.
 
-\section{A conformal construction in the plane}
+We now explain the relation between these poles and the Lane--Emden
+system. Fix $1<q<q_c$ and set $\alpha=q-1$. For sufficiently large
+$\beta$ let $(U_\beta,V_\beta)$ be a positive least-energy solution of
+\begin{equation}\label{eq:system}
+ \begin{cases}
+ -\Delta U_\beta=V_\beta^\beta,\qquad
+ -\Delta V_\beta=U_\beta^\alpha &\text{in }\Om,\\
+ U_\beta=V_\beta=0 &\text{on }\partial\Om.
+ \end{cases}
+\end{equation}
+A least-energy solution minimizes
+\[
+ \mathcal E_\beta(U,V)=\int_\Om \nabla U\cdot\nabla V\dd x
+  -\frac1q\int_\Om |U|^q\dd x
+  -\frac1{\beta+1}\int_\Om |V|^{\beta+1}\dd x
+\]
+among all nonzero solutions, with the powers $t^a$ extended to $|t|^{a-1}t$
+for signed functions. For a finite measure $\mu$ write
+$\GG\mu=\int G_y\dd\mu(y)$ and, for a density $f$, write
+$\GG f=\GG(f\dd x)$. Put $C_*=M^{-q/(q-1)}$.
+
+Abatangelo, Salda\~na and Tavares \cite[Theorems 1.1 and 1.2]{AST}
+obtained subsequential compactness for \eqref{eq:system} and identified
+the limiting profile on a ball. Their argument reduces the general case to
+a variational problem with a measure as the Laplacian. At $q=1$ this problem
+was studied by Parini, Ruf and Tarsi \cite{PRT}. For $q>1$ the results
+of \cite[Propositions 2.14--2.16]{AST} give a minimizer proportional to
+$G_a$ for any $a\in\Ma$ and uniqueness up to sign after normalization if
+$\Ma$ is a singleton. The issue is whether a limiting source can distribute
+its mass among several maximizing poles.
+
+We prove that strict convexity excludes every such distribution. This
+yields the profiles proposed in \cite[Remark 4.7]{AST} along a subsequence
+on a general domain. It also separates the question of concentration at a
+single pole from the question of selecting the same pole for every $\beta$.
+
+\begin{theorem}\label{concentration}
+For every sequence $\beta\to\infty$ there are a subsequence and $a\in\Ma$
+such that
+\begin{equation}\label{eq:profiles}
+ \begin{aligned}
+ V_\beta^\beta\dd x&\rightharpoonup C_*\delta_a
+   &&\text{as measures on }\overline\Om,\\
+ U_\beta&\longrightarrow C_*G_a &&\text{in }L^q(\Om),\\
+ V_\beta&\longrightarrow C_*^\alpha\GG(G_a^\alpha)
+   &&\text{in }C(\overline\Om).
+ \end{aligned}
+\end{equation}
+If $\Ma$ is a singleton, the full family converges. On an annulus in
+$d\ge2$ one can choose positive least-energy solutions for which the source
+has two distinct subsequential limits.
+\end{theorem}
+
+We next estimate the radius of concentration. No finiteness or
+nondegeneracy assumption on the set of maximizing poles is needed. Put
+\[
+ p=1+1/\beta,\qquad s=1-1/p=1/(\beta+1),\qquad
+ m_\beta=\int_\Om V_\beta^\beta\dd x,\qquad f_\beta=V_\beta^\beta/m_\beta .
+\]
+For $1<p<q$ the relevant variational constant is
+\begin{equation}\label{eq:quotient}
+ \Lambda_{p,q}=\inf_{\substack{f\ge0,\ \int_\Om f=1\\ f\in L^p(\Om)}}
+                  \frac{\|f\|_p}{\|\GG f\|_q}.
+\end{equation}
+For a probability density $f$ and fixed $0<\theta<1$ let $r_\theta(f)$
+be the infimum of radii of balls containing at least $\theta$ of its mass,
+with $f$ extended by zero outside $\Om$. For $d\ge2$ set
+$\eta=d-(d-2)q>0$ and
+\[
+ R_s=\begin{cases}
+       s^{1/\eta}, & d\ge3,\\
+       s^{1/2}(\log(1/s))^{-(q-1)/2},&d=2 .
+     \end{cases}
+\]
+
+\begin{theorem}\label{scale}
+Suppose $d\ge2$. As $s\downarrow0$, uniformly over the choice of positive
+least-energy solution,
+\begin{equation}\label{eq:rates}
+ \begin{aligned}
+ r_\theta(f_\beta)&\asymp R_s,\qquad
+ M^q-\|\GG f_\beta\|_q^q\asymp s,\\
+ \log(M\Lambda_{p,q})&=d s\log(1/R_s)+O(s),\\
+ \log(m_\beta/C_*)&=\frac{d}{q-1}s\log(1/R_s)+O(s).
+ \end{aligned}
+\end{equation}
+The constants depend only on $\Om$ and $q$, and for the first estimate
+also on $\theta$.
+\end{theorem}
+
+In particular, in dimension two the leading terms of
+$\log(M\Lambda_{p,q})$ are $s\log(1/s)+(q-1)s\log\log(1/s)$.
+The extra logarithm arises from averaging the convexity gap over an
+annular sector around two nearby logarithmic poles. To obtain the radius
+estimate we compare the resulting moment bound with the entropy cost of
+concentrating the source.
+
+The following consequence relates the location of the source to the
+geometry of the domain.
+
+\begin{corollary}\label{cor:motion}
+In every dimension $d\ge2$ there is a fixed strictly convex domain with
+real analytic boundary, arbitrarily close to the unit ball in $C^\infty$,
+such that for every fixed $1<q<q_c$ the full family in
+\eqref{eq:profiles} converges with $a=x(q)=\xi(q)e_1$, where $\xi'(q)<0$.
+Moreover,
+\[
+ \int_\Om |y-x(q)|^2 f_\beta(y)\dd y=O\big((\beta+1)^{-1}\big)
+\]
+uniformly over positive least-energy solutions for this $q$.
+\end{corollary}
+\begin{proof}
+Choose the domain in Theorem~\ref{main}. Uniqueness of the maximizing
+pole gives full convergence by Theorem~\ref{concentration}.
+The negative definite Hessian and Taylor's theorem give
+$M^q-h_q(y)^q\ge c|y-x(q)|^2$ in a neighborhood of $x(q)$.
+On its complement in $\overline\Om$ the same inequality holds after
+decreasing $c>0$, by compactness and uniqueness. Jensen's inequality
+for the probability density $f_\beta$ gives
+\[
+ c\int_\Om |y-x(q)|^2 f_\beta(y)\dd y
+ \le M^q-\int_\Om h_q(y)^q f_\beta(y)\dd y
+ \le M^q-\|\GG f_\beta\|_q^q.
+\]
+The last term is $O(s)$ by Theorem~\ref{scale}.
+\end{proof}
+
+We first prove Theorems~\ref{concentration} and~\ref{scale} for a general
+domain. We then construct the domains in Theorem~\ref{main}.
+
+\section{The Green Operator and the Limiting Source}
+\subsection{Equality for the Green Operator}
+Throughout this section $1<q<q_c$.
+\begin{lemma}\label{strict}
+For a probability $\nu$ on $\overline\Om$ one has
+$\|\GG\nu\|_q\le M$, where $\GG\nu=\int G_y\dd\nu(y)$.
+Equality holds exactly for $\nu=\delta_a$, $a\in\Ma$.
+\end{lemma}
+\begin{proof}
+Write $\GG\nu$ as the mean of $(G_y+G_z)/2$ under $\nu\otimes\nu$.
+By convexity,
+\[
+ \|\GG\nu\|_q^q\le\iint\|(G_y+G_z)/2\|_q^q\dd\nu(y)\dd\nu(z)\le M^q.
+\]
+Equality forces $y,z\in\Ma$ and $G_y=G_z$ for almost every pair by strict
+convexity of the $q$-th power. Taking distributional Laplacians forces $y=z$.
+Two independent draws agree almost surely only for a point mass.
+\end{proof}
+
+This argument gives the equality cases in the relaxed problem of
+\cite[Theorem 1.6(b)]{AST}. Write $BL_0(\Om)$ for the space of
+$u\in W^{1,1}_0(\Om)$ whose distributional Laplacian is a finite Radon
+measure. For $u$ in this space and $\mu=-\Delta u$ the representation
+$u=\GG\mu$ holds by \cite[Remark A.8]{AST}.
+
+\begin{corollary}\label{cor:classify}
+The minimizers of $|\Delta u|(\Om)$ over $u\in BL_0(\Om)$ with
+$\|u\|_q=1$ are precisely $\pm G_a/M$, $a\in\Ma$.
+\end{corollary}
+\begin{proof}
+The inequalities $|u|\le\GG|\mu|$ and
+$\|\GG|\mu|\|_q\le M|\mu|(\Om)$ give the lower bound $1/M$.
+It is attained by $G_a/M$ for each $a\in\Ma$. In the equality case
+Lemma~\ref{strict} applied to the probability $M|\mu|$ gives a single
+point mass, so $\mu=\pm\delta_a/M$.
+\end{proof}
+
+This is where $q>1$ enters. For $q=1$ every probability supported on
+the set of maximizing poles gives equality by linearity on positive
+functions.
+
+\subsection{The Least-energy Quotient}
+For completeness we verify the relation to \eqref{eq:quotient} used in
+\cite[Theorem 3.1]{AST}. We work with $\beta$ large enough that $p<q$.
+The function $f_\beta$ minimizes \eqref{eq:quotient}, and
+\begin{equation}\label{eq:mass}
+ m_\beta^{q-p}=\frac{\|f_\beta\|_p^p}{\|\GG f_\beta\|_q^q}.
+\end{equation}
+Indeed, testing each equation against the other component gives
+\[
+ \int_\Om\nabla U_\beta\cdot\nabla V_\beta\dd x
+ =\int_\Om U_\beta^q\dd x=\int_\Om V_\beta^{\beta+1}\dd x=:E.
+\]
+Since $U_\beta=m_\beta\GG f_\beta$ and $\beta p=\beta+1$,
+this proves \eqref{eq:mass}. The quotient at $f_\beta$ is $E^{1/p-1/q}$,
+whereas the energy is $(1/p-1/q)E$.
+
+To see that the infimum produces a solution, first allow arbitrary nonzero
+real $f$ in the quotient. Positivity gives $|\GG f|\le\GG|f|$, and
+homogeneity recovers \eqref{eq:quotient}. The operator $\GG$ is compact
+from $L^p$ to $L^q$. Indeed, the continuous map $y\mapsto G_y\in L^q$
+can be approximated uniformly on $\overline\Om$ by finite sums
+$\sum_j\chi_j(y)G_{y_j}$ using a continuous partition of unity. Each gives
+a finite-rank operator and the error in the image of $f$ is bounded by
+the uniform approximation error times $\|f\|_1$. Maximizing $\|\GG f\|_q$
+on the weakly compact unit ball of $L^p$ thus gives a nonnegative
+extremizer $f$. Write $w=\GG f$. Differentiating the unrestricted
+quotient and using symmetry of the kernel yields
+\[
+ f^{p-1}=\kappa\GG(w^{q-1}),\qquad
+ \kappa=\frac{\|f\|_p^p}{\|w\|_q^q}.
+\]
+For $t=\kappa^{1/(q-p)}$, set $U=tw$ and $V=(tf)^{p-1}$. Then
+$V=\GG(U^\alpha)$ and $U=\GG(V^\beta)$. Both components are positive
+in $\Om$. In fact $\GG$ maps $L^{q/(q-1)}$ continuously to
+$C(\overline\Om)$ by continuity of the kernel-valued map, so $V$ and
+then $U$ are bounded. Dirichlet regularity gives a classical solution
+\cite[Chapters 6 and 9]{GT}. This solution attains the infimum of the
+quotient. The same energy identity holds for signed solutions with
+$E=\int_\Om |U|^q\dd x=\int_\Om |V|^{\beta+1}\dd x$ and source
+$|V|^{\beta-1}V$. Since energy and quotient increase strictly with $E$,
+the constructed solution has least energy, and every positive
+least-energy solution satisfies
+\[
+ \Lambda_{p,q}=\|f_\beta\|_p/\|\GG f_\beta\|_q .
+\]
+
+\subsection{Concentration and the Annulus}
+\begin{proof}[Proof of Theorem~\ref{concentration}]
+By H\"older and Lemma~\ref{strict},
+$\Lambda_{p,q}\ge|\Om|^{1/p-1}/M$.
+Use a fixed probability density uniform on a small ball about any $a\in\Ma$
+in \eqref{eq:quotient}. First let $p\downarrow1$, then shrink that ball. The $L^q$ continuity
+of the kernel gives $\Lambda_{p,q}\to1/M$. It follows that
+$\|\GG f_\beta\|_q\to M$ and $\|f_\beta\|_p\to1$.
+
+By compactness of the probabilities on $\overline\Om$ there is a subsequence
+along which $f_\beta\dd x$ converges weakly to a probability $\nu$.
+Then $\GG f_\beta\to\GG\nu$ in $L^q$ by the same finite-rank
+approximation, since weak convergence suffices for each coefficient
+$\int\chi_j f_\beta\dd x$. Lemma~\ref{strict} gives $\nu=\delta_a$ for some $a\in\Ma$.
+By \eqref{eq:mass},
+\[
+       m_\beta^{q-p}=\frac{\|f_\beta\|_p^p}{\|\GG f_\beta\|_q^q}
+        \ \longrightarrow\ M^{-q}.
+\]
+Thus $m_\beta\to C_*$. The first two conclusions of \eqref{eq:profiles} follow.
+The power map sends nonnegative $L^q$ data continuously to $L^{q/\alpha}$
+under $u\mapsto u^\alpha$. Since $q/\alpha$ is conjugate to $q$,
+$\|\GG h\|_\infty\le M\|h\|_{q/\alpha}$ proves the last conclusion.
+If $\Ma$ is a singleton, compactness and the unique possible limit prove full
+convergence.
+
+For the final assertion take the smooth connected annulus $1<|x|<2$ in $d\ge2$.
+Choose positive least-energy solutions along a strictly increasing sequence
+of exponents tending to infinity and extract a subsequence
+as above. Its pole $a$ is nonzero. On alternating terms replace the solution
+by its composition with $x\mapsto-x$, an isometry preserving the equations
+and the energy. The two resulting subsequences concentrate at $a$ and $-a$.
+This selection has no single limit, even in distributions.
+\end{proof}
+
+The annulus example uses the freedom to choose different least-energy
+solutions at different exponents. It leaves open the behavior of any
+particular branch selected by additional conditions.
+
+\section{The Concentration Scale}
+\subsection{A Quantitative Convexity Estimate}
+We assume $d\ge2$ and $1<q<q_c$ in this section.
+With $D=\operatorname{diam}\Om$, for $0<r\le D$ put
+\[
+ L(r)=q+2+\log(D/r),\qquad
+ W(r)=\begin{cases}r^\eta,&d\ge3,\\ r^2L(r)^{q-1},&d=2.\end{cases}
+ \quad W(0)=0.
+\]
+The weight $W$ is increasing. In fact
+\begin{equation}\label{eq:growth}
+ \frac{\eta}{2}\le\frac{r W'(r)}{W(r)}\le\eta,\qquad 0<r\le D.
+\end{equation}
+In the plane the middle expression is $2-(q-1)/L(r)$ and $\eta=2$.
+
+\begin{lemma}\label{lem:modulus}
+Every probability density $f$ on $\Om$ satisfies
+\begin{equation}\label{eq:moment}
+ \iint_{\Om\times\Om} W(|y-z|) f(y)f(z)\dd y\dd z\le C\delta(f),
+ \qquad \delta(f)=M^q-\|\GG f\|_q^q .
+\end{equation}
+\end{lemma}
+\begin{proof}
+By the proof of Lemma~\ref{strict} it suffices to bound
+$M^q-\|(G_y+G_z)/2\|_q^q$ below by $c W(|y-z|)$.
+The gap is continuous on $\overline\Om\times\overline\Om$ and its
+zero set consists precisely of $(a,a)$ with $a\in\Ma$. By compactness
+we need only treat $y,z$ in a fixed compact
+interior neighborhood of $\Ma$ at small separation $h=|y-z|$. There the
+regular part of the kernel and its first derivatives are bounded uniformly
+for observation points in a slightly larger compact neighborhood.
+
+Set
+\[
+ H_q(a,b)=\frac{a^q+b^q}{2}-\left(\frac{a+b}{2}\right)^q,
+ \qquad a,b\ge0 .
+\]
+The gap in question is at least $\int_\Om H_q(G_y(x),G_z(x))\dd x$.
+For $d\ge3$ take $|x-y|<c_0 h$ with $c_0>0$ small.
+Then $G_y(x)\ge2G_z(x)$ and $G_y(x)\ge c h^{2-d}$.
+Indeed the leading terms are positive multiples of $|x-y|^{2-d}$ and
+$|x-z|^{2-d}$ with $|x-z|\ge(1-c_0)h$, while the regular parts are bounded.
+As $\min_{0\le t\le1/2}H_q(1,t)>0$, the gap on this ball is at least
+$c_qG_y(x)^q$. Integration gives $c h^\eta$.
+
+For $d=2$, use $x=y+r\omega$ with $|\omega|=1$, $2h\le r\le r_0$ and
+$\omega\cdot(z-y)\le-h/2$. Both kernel values are comparable with $L(r)$.
+The difference in their logarithmic singularities is at least $c h/r$
+since $|x-z|^2\ge r^2+rh$. The regular parts differ by $O(h)$, absorbed
+by taking $r_0$ small. The second derivative of $t^q$ on the intervening range
+is bounded below by $c_q L(r)^{q-2}$. Hence the integrated gap is at least
+\[
+     c h^2\int_{2h}^{r_0} L(r)^{q-2}\frac{\dd r}{r}
+           \ \gtrsim\ h^2 L(h)^{q-1}.
+\]
+For the last step the integral equals
+$(L(2h)^{q-1}-L(r_0)^{q-1})/(q-1)$. This proves \eqref{eq:moment}.
+\end{proof}
+
+\subsection{Comparison with a Uniform Source}
+Take $a\in\Ma$ and let $f$ be uniform on $B_R(a)$, $R=R_s$. Then
+$\GG f=G_a$ outside the ball by the mean value theorem in the pole.
+For $d\ge3$, integrating $G_a^q$ on this ball gives $O(R^\eta)$.
+In the plane, for $r=|x-a|<R$ we have
+\[
+  G_a(x)\le(2\pi)^{-1}\log(1/r)+C,\qquad
+  \GG f(x)\ge(2\pi)^{-1}\log(1/R)-C.
+\]
+The latter bound uses $|x-y|\le2R$ for all poles averaged. The positive
+difference of the $q$-th powers is bounded by
+$C(1+\log(R/r))(L(R)+\log(R/r))^{q-1}$.
+Integrating, or putting $r=R e^{-u}$, gives $O(R^2 L(R)^{q-1})$.
+In either case $\delta(f)\le C W(R)=O(s)$. Indeed, $W(R)=s$ in
+higher dimensions and $L(R)\sim\frac{1}{2}\log(1/s)$ in dimension two,
+so $W(R)\asymp s$ in both cases. Since
+$\log\|f\|_p=-s\log |B_R|=d s\log(1/R)+O(s)$,
+\eqref{eq:quotient} gives
+\begin{equation}\label{eq:upper}
+       \log(M\Lambda_{p,q})\le d s\log(1/R)+C s.
+\end{equation}
+
+\subsection{An Entropy Bound}
+Now take $f=f_\beta$ and write $\delta=\delta(f)$ and $R=R_s$.
+By averaging in \eqref{eq:moment}, choose $b\in\Om$ with
+$\int W(|y-b|) f(y)\dd y\le C_0\delta$. For fixed $\kappa>0$ define the
+probability density on $B_D(b)$ given by
+\[
+  g(y)=Z^{-1}e^{-\kappa W(|y-b|)/s},\qquad
+  Z=\int_{B_D(b)} e^{-\kappa W(|y-b|)/s}\dd y .
+\]
+Then $c_\kappa R^d\le Z\le C_\kappa R^d$. Indeed, $W(R)\asymp s$ and
+$W(Rt)\ge W(R)t^{\eta/2}$ for $1\le t\le D/R$ by \eqref{eq:growth}. The part $r\le R$
+gives the lower bound and the tail after scaling is dominated by
+$C\,t^{d-1}\exp(-c_\kappa t^{\eta/2})$.
+
+Extend $f$ by zero to $B_D(b)$ and write
+$\mathcal H(f\mid g)=\int f\log(f/g)$ for relative entropy. It is
+nonnegative by convexity of $u\log u$ under the probability $g\dd x$.
+Applying Jensen's inequality to $\log\int f^{p-1}f\dd x$ gives
+\[
+ \begin{aligned}
+ \log\|f\|_p&\ge s\int f\log f
+   =s\mathcal H(f\mid g)-s\log Z-\kappa\int W(|y-b|)f(y)\dd y,\\
+ \log(M\Lambda_{p,q})
+ &\ge d s\log(1/R)-C_\kappa s+s\mathcal H(f\mid g)
+     +\left(\frac1{qM^q}-\kappa C_0\right)\delta .
+ \end{aligned}
+\]
+The last line uses $-\log(1-\delta/M^q)\ge\delta/M^q$.
+Fix $\kappa$ small. Comparison with \eqref{eq:upper} yields $\delta=O(s)$,
+$\mathcal H(f\mid g)=O(1)$ and the asserted logarithmic estimate.
+Since $\log\|\GG f\|_q=\log M+O(s)$, it follows that
+$\log\|f\|_p=d s\log(1/R)+O(s)$. Taking logarithms in
+\eqref{eq:mass} gives
+\[
+ \log m_\beta=\frac{p\log\|f\|_p-q\log\|\GG f\|_q}{q-p}
+ =-\frac{q\log M}{q-1}+\frac{d}{q-1}s\log(1/R)+O(s),
+\]
+where $p=1+O(s)$ and $s^2\log(1/R)=o(s)$.
+
+\subsection{The Radius and the Matching Lower Bound}
+\begin{proof}[Completion of the proof of Theorem~\ref{scale}]
+Fix $0<\theta<1$. The moment about $b$ is $O(s)$ by \eqref{eq:moment} and the choice of $b$.
+For $T\ge1$ with $TR\le D$, Markov's inequality and \eqref{eq:growth}
+therefore give
+\[
+ \int_{\Om\setminus B_{TR}(b)} f(y)\dd y
+ \le \frac{C s}{W(TR)}
+ \le \frac{C s}{T^{\eta/2}W(R)}\le C' T^{-\eta/2}.
+\]
+Choosing $T$ so that the last expression is below $1-\theta$ gives
+$r_\theta(f)\le T R$ for all sufficiently small $s$.
+
+Conversely, if a ball $A$ carries mass at least $\theta$,
+Jensen's inequality applied separately on $A$ and $A^c$ gives
+the binary entropy bound
+\[
+ \mathcal H(f\mid g)\ge
+ u\log\frac{u}{v}+(1-u)\log\frac{1-u}{1-v}
+ \ge \theta\log(1/v)-\log 2,
+ \qquad u=\int_A f,\quad v=\int_A g .
+\]
+In the second inequality we used $u\ge\theta$ and
+$u\log u+(1-u)\log(1-u)\ge-\log 2$, with the usual limiting conventions
+at zero and one. Since the relative entropy is bounded, $v\ge c_\theta>0$.
+But $g\le C R^{-d}$, so the radius of $A$ is at least $c'_\theta R$.
+This proves $r_\theta(f)\asymp R$ and hence the first estimate
+of \eqref{eq:rates}.
+
+For any fixed $0<c_1<\min\{1,c'_{1/2}\}$, every ball of radius $c_1R$
+therefore carries less than half the mass. Integrating over the complement
+of each such ball in \eqref{eq:moment} gives
+\[
+ C\delta\ge \frac{1}{2} W(c_1R)\ge \frac{1}{2} c_1^\eta W(R)\gtrsim s ,
+\]
+where the second inequality follows from \eqref{eq:growth}. This proves
+the matching lower bound on the deficit and completes the proof.
+\end{proof}
+
+\section{A Conformal Construction in the Plane}
+We now prove Theorem~\ref{main}, allowing $q=1$ as well.
 Let $\D$ denote the unit disk in $\C$. For small $\eps>0$, set
 \[
  F(z)=z+\eps(z^3+z^4),\qquad \Om=F(\D).
@@ -176,7 +585,7 @@ $(\log(1/|w|))^q$ in polar coordinates, gives
 \[
  \int_\Om (2\pi G_\Om(F(a),y))^q\dd y
    =\frac{\pi\Gamma(q+1)}{2^q}S(a,q),\qquad
- S(a,q)=\sum_{n\ge1} n^{1-q}|c_n(a)|^2. \tag{1}
+ S(a,q)=\sum_{n\ge1} n^{1-q}|c_n(a)|^2.
 \]
 Here the radial integral is
 $\int_0^1 r^{2n-1}(\log(1/r))^q\dd r=\Gamma(q+1)/(2n)^{q+1}$.
@@ -206,10 +615,14 @@ is positive. At this point
  S_{xq}(x,q)=S_{xq}(0,q)+\int_0^x S_{xxq}(u,q)\dd u<0,\qquad
  x'(q)=-S_{xq}(x,q)/S_{xx}(x,q)<0.
 \]
-Since $F$ is increasing on the real diameter, the planar claim follows.
+Since $F$ is increasing on the real diameter, the maximizing pole
+$F(x(q))$ has strictly negative derivative in $q$. At a stationary
+point the Hessian under a smooth change of coordinates transforms by
+congruence. As $F'$ is nonzero, the negative definiteness proved for $S$
+therefore also holds for $h_q^q$.
 
-\section{Perturbing the ball in higher dimensions}\label{sec:domains}
-\subsection{Prescribing the torsion function}
+\section{Perturbing the Ball in Higher Dimensions}\label{sec:domains}
+\subsection{Prescribing the Torsion Function}
 Fix $d\ge3$ and denote the area of the unit sphere by $\sigma$.
 We will use the scaled Green function $\G=\sigma G_\Om$ and maximize
 \[
@@ -222,14 +635,14 @@ harmonic polynomials
  P_3(x)=x_1^3-\frac{3x_1|x|^2}{d+2},\qquad P=P_2+P_3 .
 \]
 Let $\Om_\eps$ be the component about zero of
-\[
-                 1-|x|^2+2\eps P(x)>0 . \tag{2}
-\]
+\begin{equation}\label{gr:2}
+                 1-|x|^2+2\eps P(x)>0 .
+\end{equation}
 For small $\eps$ this component lies inside $B_2$ since the left side is
 negative on $\p B_2$. Its Hessian there and throughout $B_2$ is uniformly
 negative. The zero surface is analytic and close to the sphere in every
 fixed smooth norm by the implicit function theorem. These domains are
-strictly convex. Their torsion function is the left side of (2) divided by $2d$.
+strictly convex. Their torsion function is the left side of \eqref{gr:2} divided by $2d$.
 In particular $x=0$ is exactly the maximizing pole for $q=1$.
 
 For each sufficiently small fixed $\eps>0$ we will show that the maximizer is
@@ -238,8 +651,8 @@ in $q$ on the entire interval $[1,q_c)$. The proof uses only Green functions
 near the center and a comparison with balls. We give details of uniformity
 near $q_c$ because the unmodified integral $J_q$ diverges at that endpoint.
 
-\subsection{Uniform localization of the maximizers}\label{sec:local}
-Write $J_{q,R}$ for the ball of radius $R$ centered at zero.
+\subsection{Uniform Localization of the Maximizers}\label{sec:local}
+Write $J_{q,R}$ for the functional $J_q$ on the ball of radius $R$ centered at zero.
 In a ball, every superlevel volume of the Green function with an arbitrary
 pole is bounded above by the corresponding volume for the central pole.
 The comparison follows from \cite[Lemma 4.2]{AST}. We recall the level set
@@ -277,7 +690,7 @@ by $O(|\eps|)$ uniformly. Domain monotonicity therefore excludes $|x|\ge b$
 for small enough $|\eps|$. Indeed, the value in $\Om_\eps$ at zero is at least $J_{q,R_-}(0)$,
 whereas at any pole with $|x|\ge b$ it is at most $J_{q,R_+}(0)-c_b$.
 
-\section{The gradient at the critical exponent}\label{sec:gradient}
+\section{The Gradient at the Critical Exponent}\label{sec:gradient}
 Write $g(r)=(r^{2-d}-1)/(d-2)$, $r(t)=g^{-1}(t)$, and
 \[
  \G_\eps(x,y)=g(|x-y|)-H_\eps(x,y),\quad
@@ -306,10 +719,10 @@ The implicit function theorem is therefore uniform on that compact interval.
 These graphs give the full level sets. Indeed, the radial derivative of $\G_\eps$
 is negative since $g'(\rho)=-\rho^{1-d}$ and $\nabla_y H_\eps$ is uniformly
 small near the base parameters. By polar integration
-\[
+\begin{equation}\label{gr:3}
  K_\eps(x,r)=\avg{\rho\omega-
- \int_0^\rho\nabla_1H_\eps(x,x+v\omega)v^{d-1}\dd v}. \tag{3}
-\]
+ \int_0^\rho\nabla_1H_\eps(x,x+v\omega)v^{d-1}\dd v}.
+\end{equation}
 Here $\nabla_1$ differentiates the first argument before evaluation.
 The quotient $K_\eps/r^d$ extends smoothly to $r=0$. To see this, let
 $l_0$ solve $g(l_0)=r^{d-2}H_\eps(x,x)$. Subtraction gives
@@ -319,7 +732,7 @@ $l_0$ solve $g(l_0)=r^{d-2}H_\eps(x,x)$. Subtraction gives
 \]
 The coefficient on the left is bounded away from zero. Hence
 $l-l_0$ is $r^{d-1}$ times a smooth function. The average of
-$rl_0\omega$ vanishes, and substituting $v=\rho u$ in the integral in (3)
+$rl_0\omega$ vanishes, and substituting $v=\rho u$ in the integral in \eqref{gr:3}
 gives the same factor $r^d$ for the second term.
 
 For a smooth function $f(r)=O(r^d)$ set
@@ -332,9 +745,9 @@ $[1,q_c]$. On $[0,1]$ in the variable $t$, subtract
 $f(1)$ before integrating and add it back after multiplication. At infinity
 $f(r(t))=O(t^{-q_c})$. The same bounds hold for parameter derivatives of $K$.
 For $1\le q<q_c$ one has
-\[
-             q^{-1}\nabla J_q(x)=\Aq K_\eps(x,\cdot). \tag{4}
-\]
+\begin{equation}\label{gr:4}
+             q^{-1}\nabla J_q(x)=\Aq K_\eps(x,\cdot).
+\end{equation}
 Indeed, for $V(t,x)=|\{\G_\eps(x,\cdot)>t\}|/\sigma$ and $t>0$,
 the boundary variation formula and coarea give
 \[
@@ -344,22 +757,22 @@ the boundary variation formula and coarea give
 \]
 The pole remains in the interior of the superlevel set under small
 variations of $x$, so the volume derivative only uses the regular boundary.
-By (3) and $r'(t)=-r(t)^{d-1}$, the derivative is $O(t^{-q_c-1})$ at
+By \eqref{gr:3} and $r'(t)=-r(t)^{d-1}$, the derivative is $O(t^{-q_c-1})$ at
 infinity, uniformly for small $x,\eps$. We may differentiate
 $J_q=q\int_0^\infty t^{q-1}V(t,x)\dd t$ and integrate by parts. At $q=1$ the boundary
-term gives exactly $K_\eps(x,1)$. This proves (4), including a smooth extension
+term gives exactly $K_\eps(x,1)$. This proves \eqref{gr:4}, including a smooth extension
 of its right-hand side to the critical exponent.
 
-\section{Expansion of the stationary equation}\label{sec:expansion}
-\subsection{The ball and the first variations}
+\section{Expansion of the Stationary Equation}\label{sec:expansion}
+\subsection{The Ball and the First Variations}
 First, $K_0(0,r)=0$ and
-\[
-        D_xK_0(0,r)=-\dee(r)I,\qquad \dee(r)=r^d(2-r^d)/d . \tag{5}
-\]
+\begin{equation}\label{gr:5}
+        D_xK_0(0,r)=-\dee(r)I,\qquad \dee(r)=r^d(2-r^d)/d .
+\end{equation}
 Indeed the regular part for the ball equals
 $((1-2x\cdot y+|x|^2|y|^2)^{(2-d)/2}-1)/(d-2)$.
 So $\nabla_1 H_0(0,y)=y$, $\nabla_1 H_0(x,x)=x(1-|x|^2)^{1-d}$, and
-$\nabla_x\rho|_{x=0}=-r^d\omega$. In (3) the first surface contribution
+$\nabla_x\rho|_{x=0}=-r^d\omega$. In \eqref{gr:3} the first surface contribution
 is $-r^d I/d$ and the second is $r^{2d}I/d$. At fixed radius the interior
 contribution is $-r^d I/d$ by the mean value property in the second argument.
 
@@ -373,16 +786,16 @@ Reflections in the transverse coordinates force $A$ to be parallel to
 $e_1$. In its first component, parity leaves only the cross term
 $2\avg{\omega_1P_2P_3}$. The difference $\omega_1P_2-P_3$ has
 degree one on the sphere, hence is orthogonal to $P_3$.
-On the boundary of (2), $R=|y|$ satisfies
+On the boundary of \eqref{gr:2}, $R=|y|$ satisfies
 $R^2=1+2\eps P(y)$. Taylor expansion gives
 $g(R)=-\eps P(y)+(d/2)\eps^2P(y)^2+O(\eps^3)$. Thus
-\[
+\begin{equation}\label{gr:6}
  \begin{aligned}
  \G_\eps(0,y)&=g(|y|)+\eps P(y)-(d/2)\eps^2 Q(y)+O(\eps^3),\\
  \nabla_x\G_\eps(0,v\omega)
    &=(v^{1-d}-v)\omega+\eps d W(v\omega)+\eps^2 Z(v\omega)+O(\eps^3).
- \end{aligned} \tag{6}
-\]
+ \end{aligned}
+\end{equation}
 For the first line $Q(y)=P(y)^2+O(\eps)$ on that boundary. In the second,
 the first variation cancels $(R^{1-d}-R)\omega=-d\eps P(\omega)\omega+O(\eps^2)$.
 To justify these expansions on the entire level surface, evaluate the
@@ -397,7 +810,7 @@ $Z(0)=-(d/2)\nabla Q(0)=-d^2 A/2$ by symmetry of $H_\eps$ and the
 degree-one projection $\nabla Q(0)=d\avg{\omega Q(\omega)}$. All expansions
 here are for the smooth parts after the singular terms are removed.
 
-\subsection{The quadratic contribution}
+\subsection{The Quadratic Contribution}
 Use $P_r=P(r\omega)$ and $D P_r=r\partial_r P_r$. The radial level at $x=0$
 is $\rho=r+\eps u+\eps^2 v_2+O(\eps^3)$, with
 \[
@@ -405,7 +818,7 @@ is $\rho=r+\eps u+\eps^2 v_2+O(\eps^3)$, with
  v_2=r^{2d-3}\left(\frac{d-1}{2}P_r^2+P_r D P_r\right)
                   -\frac d2 r^{d-1}Q(r\omega).
 \]
-This follows by setting the first line of (6) equal to $g(r)$. The coefficient
+This follows by setting the first line of \eqref{gr:6} equal to $g(r)$. The coefficient
 of $\eps$ in $K_\eps(0,r)$ vanishes since $\avg{\omega P_r}=W(0)=0$.
 By orthogonality of different degrees,
 \[
@@ -419,29 +832,29 @@ By orthogonality of different degrees,
 For the last identity keep degrees two and three of $W$ separately. Each
 inner product on the unit sphere is $A/2$.
 
-Integrating the second line of (6) up to the perturbed radius, the second
+Integrating the second line of \eqref{gr:6} up to the perturbed radius, the second
 coefficient of $K_\eps(0,r)$ is
 \[
  (1-r^d)\avg{\omega v_2}
- -\tfrac d2 r^{d-1}\avg{\omega u^2}
+ -\frac d2 r^{d-1}\avg{\omega u^2}
  +d r^{d-1}\avg{uW(r\omega)}+\frac{r^d}{d}Z(0).
 \]
 The contribution of $Z$ follows from its mean value property.
 Using $\avg{\omega v_2}=((d+4)r^{2d+2}-dr^d)A/2$ gives
-\[
+\begin{equation}\label{gr:7}
  \begin{aligned}
  K_\eps(0,r)&=\eps^2 A r^d b(r)+O(\eps^3 r^d),\\
- b(r)&=(d+2)r^{d+2}(1-r^d)-d+\tfrac d2r^d(1+r^4).
- \end{aligned}\tag{7}
-\]
-The remainder in (7) divided by $r^d$ is $O(\eps^3)$ in any fixed
+ b(r)&=(d+2)r^{d+2}(1-r^d)-d+\frac d2r^d(1+r^4).
+ \end{aligned}
+\end{equation}
+The remainder in \eqref{gr:7} divided by $r^d$ is $O(\eps^3)$ in any fixed
 finite smooth norm in $r$ by Section~\ref{sec:gradient}.
 
-\section{Strict motion for all exponents}
+\section{Strict Motion for All Exponents}
 Set $\RR(r)=-r^d b(r)/\dee(r)$, with the limiting value at $r=0$. It decreases strictly from $d^2/2$ to $0$.
 To verify this put $z=r^d$, $a=2/d\in(0,1)$ and write
 \[
- \RR=\tfrac{d^2}{2}(1-U(z)),\qquad
+ \RR=\frac{d^2}{2}(1-U(z)),\qquad
  U(z)=\frac{z^{1+a}\big(2(1+a)(1-z)+z^a\big)}{2-z}.
 \]
 For $0<z<1$, direct differentiation and $z^a\ge z$ give
@@ -453,19 +866,19 @@ For $0<z<1$, direct differentiation and $z^a\ge z$ give
 \end{aligned}
 \]
 
-By (4)--(5) the Jacobian in $x$ of $q^{-1}\nabla J_q$ at the unperturbed
+By \eqref{gr:4}--\eqref{gr:5} the Jacobian in $x$ of $q^{-1}\nabla J_q$ at the unperturbed
 center is $-(\Aq\dee)I$, uniformly negative definite on $[1,q_c]$.
 It stays negative definite on a fixed small neighborhood for small $\eps$.
-Every maximizer lies in this neighborhood by Section~\ref{sec:local},
-so the critical point there is the unique global maximizer
-for $q<q_c$. Orthogonal symmetries fixing $\eone$ put it on the first axis.
+Every maximizer lies in this neighborhood by Subsection~\ref{sec:local},
+so for $q<q_c$ there is a unique global maximizer. Since
+$J_q=\sigma^{q-1}h_q^q$, the Hessian of $h_q^q$ there is negative definite. Orthogonal symmetries fixing $\eone$ put it on the first axis.
 The implicit function theorem over the compact parameter interval gives a
-smooth branch through $x=0$ at $\eps=0$. By (7) its first variation
-vanishes. Inserting $r^d b=-\dee\RR$ in (4) gives
-\[
+smooth branch through $x=0$ at $\eps=0$. By \eqref{gr:7} its first variation
+vanishes. Inserting $r^d b=-\dee\RR$ in \eqref{gr:4} gives
+\begin{equation}\label{gr:8}
    x_\eps(q)=-\eps^2 A\,B(q)+O_{C^1([1,q_c])}(\eps^3),\qquad
-   B(q)=\frac{\Aq(\dee\RR)}{\Aq\dee}. \tag{8}
-\]
+   B(q)=\frac{\Aq(\dee\RR)}{\Aq\dee}.
+\end{equation}
 Here the point at $q_c$ denotes only the continuation of the stationary
 equation. We have $B(1)=0$. For $q>1$, $B$ is the mean of
 $\RR(r(t))$ against density proportional to $t^{q-2}\dee(r(t))$.
@@ -481,15 +894,17 @@ in Section~\ref{sec:gradient} also permits the logarithmic factor at $q=q_c$. At
  B'(1)=\dee(1)^{-1}\int_0^\infty \dee(r(t))\RR(r(t))\frac{\dd t}{t}>0 .
 \]
 The integral converges since $\RR(1)=0$. Hence $\min_{[1,q_c]} B'>0$.
-The first coordinate in (8) has strictly negative derivative for all
-sufficiently small fixed $\eps>0$. This proves Theorem \ref{main}. \hfill$\square$
+The first coordinate in \eqref{gr:8} has strictly negative derivative for all
+sufficiently small fixed $\eps>0$. This proves Theorem~\ref{main}. \hfill$\square$
 
-\Needspace{13\baselineskip}
-\section*{Acknowledgment}
-{\small This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par}
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
 
-\section*{Declaration on the Use of Generative AI}
-{\small\hyphenpenalty=10000 This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
 
 \begin{thebibliography}{9}
 \bibitem{AST}

@@ -1,69 +1,60 @@
-% Self-contained manuscript. Compile with pdfLaTeX three times.
-% The shared first-author note and affiliation are set in the authorinfo command.
-\documentclass[11pt]{article}
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
 \usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage[english]{babel}
-\usepackage{amsmath,amsthm,mathtools}
-\usepackage{newtxtext,newtxmath}
-\usepackage{microtype,booktabs,etoolbox}
-\usepackage[a4paper,top=28mm,bottom=27mm,left=27mm,right=27mm,headheight=16pt,headsep=9mm,footskip=13mm]{geometry}
-\usepackage{xcolor,fancyhdr,titlesec,needspace}
-\definecolor{deep}{HTML}{162E43}
-\definecolor{pine}{HTML}{065E57}
-\definecolor{quiet}{HTML}{455D6A}
-\usepackage[colorlinks=true,allcolors=pine,bookmarksnumbered=true,pdfencoding=auto,psdextra]{hyperref}
-\urlstyle{same}
-\newcommand{\shortname}{}
-\newcommand{\authorinfo}{%
-  \begingroup
-  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
-  Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par
-  \footnotetext{\normalcolor Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
-  \vspace{2pt}%
-  {\small\itshape\color{quiet}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
-  \endgroup
-}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\itshape\color{quiet}\shortname}
-\fancyhead[R]{\small\color{deep}\thepage}
-\fancyfoot[C]{}
-\renewcommand{\headrulewidth}{.35pt}
-\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small\thepage}}
-\newcommand{\paperhead}[5]{%
-\renewcommand{\shortname}{#2}%
-\hypersetup{pdftitle={#1},pdfsubject={#2},pdfkeywords={#4},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
-\thispagestyle{opening}
-\begingroup
-\centering\color{deep}\fontsize{20}{23.5}\selectfont\bfseries #1\par
-\ifx\authorinfo\empty\else\vspace{9pt}\normalfont\large\authorinfo\par\fi
-\endgroup
-\vspace{14pt}
-\begingroup
-\leftskip=12pt\rightskip=12pt\parindent=0pt\small
-{\color{deep}\bfseries Abstract.}\enspace #3\par
-\vspace{5pt}
-{\itshape Keywords.}\enspace #4.\par
-{\itshape 2020 Mathematics Subject Classification.}\enspace #5.\par
-\endgroup
-\vspace{3pt}}
-\titleformat{\section}{\normalfont\large\bfseries\color{deep}}{\thesection.}{.58em}{}
-\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{deep}}{\thesubsection.}{.5em}{}
-\titlespacing*{\section}{0pt}{13pt plus 3pt minus 2pt}{6pt}
-\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{3pt}
-\setlength{\parindent}{1.25em}
-\setlength{\parskip}{1.2pt plus .4pt minus .2pt}
-\linespread{1.065}
-\AtBeginDocument{\setlength{\abovedisplayskip}{6.5pt plus 1.5pt minus 1pt}\setlength{\belowdisplayskip}{6.5pt plus 1.5pt minus 1pt}\setlength{\abovedisplayshortskip}{4pt plus 1pt}\setlength{\belowdisplayshortskip}{4pt plus 1pt}}
-\setlength{\emergencystretch}{1.8em}
-\raggedbottom
-\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
-\allowdisplaybreaks[1]
-\newtheoremstyle{mt}{6pt}{5pt}{\itshape}{}{\bfseries\color{deep}}{.}{.5em}{}
-\theoremstyle{mt}
-\newtheorem{theorem}{Theorem}
+\usepackage{xcolor,booktabs,etoolbox}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered,pdfencoding=auto,psdextra]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Positivity of generalized Ces\`aro means},pdfkeywords={Ces\`aro means, subordination, trigonometric sums, positive real part}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[3]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par\smallskip
+  \noindent\textbf{2020 Mathematics Subject Classification.}\quad #3.\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{prop}[theorem]{Proposition}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -83,23 +74,17 @@
 \newcommand{\wt}{\widetilde}
 \newcommand{\p}{\partial}
 \newcommand{\link}[2]{\href{#1}{#2}}
-\AtBeginEnvironment{thebibliography}{\small}
-\newcommand{\sig}{S_n}
-\begin{document}
-\paperhead{A necessary condition for positivity\texorpdfstring{\\}{ }of generalized Ces\`aro means}
-{Positivity of generalized Ces\`aro means}
-{Two conjectures of Sangal and Swaminathan predict a common threshold
-for a subordination and a positivity inequality. Local uniform convergence
-forces the exponent $\mu$ to satisfy $\mu\le 2\rho$ in both problems.
-We determine when the proposed integral threshold exists and give a range of
-weights on which it exceeds this bound. The range includes ordinary Ces\`aro
-means of order one. A separate example with rational parameters violates both
-inequalities at degree two, strictly below an interior root of the proposed
-threshold equation.}
-{Ces\`aro means, subordination, trigonometric sums, positive real part}
-{40G05, 30C80, 42A24}
 
-\section{The two proposed thresholds}
+\newcommand{\sig}{S_n}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\begin{document}
+
+\paperheading{Positivity and Subordination for Generalized Ces\`aro Means}{Positivity and Subordination for Generalized Ces\`aro Means}
+
+\paperabstract{Sangal and Swaminathan conjectured that an integral equation determines the same threshold for a positivity inequality and a subordination relation. We disprove both conjectures. A necessary condition for a general triangular array of coefficients gives $\mu\le2\rho$. We characterize the parameters for which the proposed root exists and give a range on which it exceeds this bound. This range includes ordinary Ces\`aro means of order one. We also give a counterexample at degree two with rational parameters and $\mu$ strictly below the proposed root.}{Ces\`aro means, subordination, trigonometric sums, positive real part}{40G05, 30C80, 42A24}
+
+\section{Introduction}
 Questions about positivity of trigonometric sums can be expressed as
 inclusions of images of analytic functions in sectors or half-planes.
 Koumandos and Ruscheweyh \cite{KR} studied such questions for partial sums.
@@ -115,45 +100,63 @@ For $b\ge\max\{c,2c-1\}>0$ and $c>0$, let $d=b-c$ and
 These are the generalized means of $(1-z)^{-\mu}$, using rising factorials.
 Put $0<\rho\le1$, $T=(1+\rho)\pi$. The proposed threshold $\mu_*$ is the
 root in $(0,1]$ of
-\[
- I(\mu)=\int_0^T \sin(t-\rho\pi)t^{\mu-1}(1-t/T)^d\dd t=0. \tag{1}
-\]
+\begin{equation}\label{gr:1}
+ I(\mu)=\int_0^T \sin(t-\rho\pi)t^{\mu-1}(1-t/T)^d\dd t=0.
+\end{equation}
 For $f,g$ analytic in the unit disk $\D$, write $f\prec g$ when $f=g\circ\omega$
 for some analytic self-map $\omega$ of $\D$ fixing zero. Consider the two
 conditions
 \begin{align}
- (1-z)^\rho\sig(z)&\prec\left(\frac{1+z}{1-z}\right)^\rho,\tag{2}\\
- \Re\big[(1-z)^{2\rho-1}\sig(z)\big]&>0\qquad(z\in\D).\tag{3}
+ (1-z)^\rho\sig(z)&\prec\left(\frac{1+z}{1-z}\right)^\rho,\label{gr:2}\\
+ \Re\big[(1-z)^{2\rho-1}\sig(z)\big]&>0\qquad(z\in\D).\label{gr:3}
 \end{align}
 All powers use the branches positive on the real diameter. For each condition
 take the supremum of the endpoints $m\in[0,1]$ for which it holds for every
 $n\ge1$ and all $0<\mu\le m$. Denote these suprema by $m_S$ and $m_P$,
 respectively. The conjectures identify both with $\mu_*$. Since the target
-in (2) maps the disk onto $|\arg w|<\rho\pi/2$, multiplying by
+in \eqref{gr:2} maps the disk onto $|\arg w|<\rho\pi/2$, multiplying by
 $(1-z)^{\rho-1}$ shows $m_S\le m_P$.
 
 \begin{theorem}\label{obstruction}
 One has $m_S\le m_P\le\min(1,2\rho)$. In particular, for $b=2$ and $c=1$
-there is an open interval of $\rho$ for which (1) has a unique root in
+there is an open interval of $\rho$ for which \eqref{gr:1} has a unique root in
 $(0,1)$ and $m_S\le m_P<\mu_*$. At $b=60$, $c=30$, $\rho=1/32$ both
 conditions fail for $n=2$ and $\mu=9/10<\mu_*<1$.
 \end{theorem}
 
-\section{A necessary condition from the interior of the disk}
-If (3) holds for every $n$, then necessarily $\mu\le2\rho$. In fact
-$\sig(z)\to(1-z)^{-\mu}$ locally uniformly. Indeed $B_k$ is nondecreasing and
-$B_{n-k}/B_n\to1$ for each fixed $k$. Thus the binomial series at $|z|$ is a summable majorant on every smaller closed disk. If $\mu>2\rho$, then
-$\eta=1+\mu-2\rho>1$ and the limiting real part of $(1-z)^{-\eta}$ is
-negative at some point of the disk. Take $z=1-\cos\theta\,e^{-i\theta}$ with
-$\pi/(2\eta)<\theta<\min\{\pi/\eta,\pi/2\}$. Thus all sufficiently large
-$n$ violate (3) at that fixed interior point.
-The same bound applies even if all sufficiently small degrees are omitted.
+\section{The Necessary Condition and the Integral Equation}
+\begin{lemma}\label{lem:necessary}
+Let $(a_{n,k})_{0\le k\le n}$ be a triangular array such that
+$|a_{n,k}|\le C$ and $a_{n,k}\to1$ for every fixed $k$. Suppose that,
+for some $\mu>0$ and $0<\rho\le1$, the inequality
+\[
+ \Re\left[(1-z)^{2\rho-1}
+ \sum_{k=0}^n a_{n,k}\frac{(\mu)_k}{k!}z^k\right]>0
+ \qquad(z\in\D)
+\]
+holds for infinitely many $n$. Then $\mu\le2\rho$.
+\end{lemma}
+\begin{proof}
+Fix $0<r<1$. On $|z|\le r$ a summable majorant for the series before
+multiplication is $C(\mu)_k r^k/k!$. By termwise convergence the sums
+converge locally uniformly to $(1-z)^{-\mu}$. Suppose that $\mu>2\rho$.
+Then $\eta=1+\mu-2\rho>1$. Choose
+$\pi/(2\eta)<\theta<\min\{\pi/\eta,\pi/2\}$ and set
+$z=1-\cos\theta\,e^{-i\theta}$. Since $|z|=\sin\theta<1$ and
+$\Re(1-z)^{-\eta}=(\cos\theta)^{-\eta}\cos(\eta\theta)<0$,
+the required real part is negative at this point for all sufficiently
+large $n$, a contradiction.
+\end{proof}
 
-\section{The integral equation and its range of validity}
+In our case $a_{n,k}=B_{n-k}/B_n\le1$ since $B_1\ge1$ and
+$B_{j+1}/B_j=(b+j)/(c+j)\ge1$ for $j\ge1$. For fixed $k$,
+$a_{n,k}$ is eventually a product of $k$ factors tending to one.
+Lemma~\ref{lem:necessary} proves $m_P\le2\rho$.
+
 For $d\ge0$ put $J_d(x)=\int_0^x u^d\sin u\dd u$. The substitution $u=T-t$
 gives $I(1)=T^{-d}J_d(T)$.
 \begin{proposition}\label{exist}
-There is a unique zero $T_d$ of $J_d$ in $(\pi,2\pi]$. Equation (1) has a
+There is a unique zero $T_d$ of $J_d$ in $(\pi,2\pi]$. Equation \eqref{gr:1} has a
 root in $(0,1]$ if and only if $T\le T_d$. The root is then unique and
 equals one exactly when $T=T_d$. The map $d\mapsto T_d$ is continuous and
 strictly decreasing.
@@ -166,7 +169,7 @@ $(u/\pi)^{e-d}$ downweights the positive part and upweights the negative
 part. Hence $J_e(T_d)<0$. Continuity of the zero follows by compactness and
 uniqueness, since $(d,x)\mapsto J_d(x)$ is continuous.
 
-If $\rho<1$, the integrand in (1) has just one change of sign, at
+If $\rho<1$, the integrand in \eqref{gr:1} has just one change of sign, at
 $t_0=\rho\pi$. Thus $t_0^{1-\mu}I(\mu)$ is strictly increasing in $\mu$.
 Indeed $(t/t_0)^{\mu-1}$ decreases below $t_0$ and increases above it.
 The integral tends to $-\infty$ as $\mu\downarrow0$, since the sine is
@@ -193,27 +196,34 @@ Thus $2\rho<\mu<\mu_*<1$ and the necessary condition applies.
 For $b=2,c=1$ the weights are $B_n=n+1$, the ordinary first-order means.
 Here $J_1(T)=\sin T-T\cos T$. The right endpoint $\rho_1$ of the interval
 just constructed is obtained from the unique zero of this expression in
-$(\pi,3\pi/2)$. In contrast the unweighted partial sums have $b=c=1$.
+$(\pi,3\pi/2)$.
 
-\section{A counterexample at degree two}
+\section{A Counterexample at Degree Two}
+\begin{proof}[Completion of the proof of Theorem~\ref{obstruction}]
 The following test uses fixed rational parameters, a root strictly inside
 $(0,1)$ and no limiting degree. Take
 \[
               b=60,\qquad c=30,\qquad \rho=1/32,\qquad\mu=9/10 .
 \]
-These satisfy $b>\max\{c,2c-1\}$. Write $a=\pi/32$ and $T=33a$. To determine
-the sign of $I(v)$, let $X$ have the beta density proportional to
-$x^{v-1}(1-x)^{30}$ on $(0,1)$. The sign is that of
-$\mathbb E\sin(TX-a)$. The bound $\sin(t-a)\le-\sin a+t$ gives
+These parameters satisfy $b>\max\{c,2c-1\}$. Write $a=\pi/32$ and
+$T=33a$. For $v>0$ let
 \[
- \mathbb E_{9/10}\sin(TX-a)\le-\sin a+T\frac9{319}<0 .
+ A_v(g)=
+ \frac{\int_0^1 g(x)x^{v-1}(1-x)^{30}\dd x}
+      {\int_0^1 x^{v-1}(1-x)^{30}\dd x}.
 \]
-Indeed $\sin a/a\ge1-a^2/6>297/319$.
+By $t=Tx$, the sign of $I(v)$ is that of $A_v(\sin(Tx-a))$.
+Integration by parts gives $A_v(x^j)=(v)_j/(v+31)_j$.
+Using $\sin(t-a)\le-\sin a+t$ gives
+\[
+ A_{9/10}(\sin(Tx-a))\le-\sin a+T\frac{9}{319}<0,
+\]
+since $\sin a/a\ge1-a^2/6>297/319$.
 Conversely $\sin(t-a)\ge t-a-t^3/6$ for $t\ge0$ in the integration range,
 using $\sin y\ge y$ for $y\le0$ and the cubic lower bound for $y\ge0$.
-The first and third beta moments give
+The formulas for $A_1(x)$ and $A_1(x^3)$ give
 \[
- \mathbb E_1\sin(TX-a)\ \ge\
+ A_1(\sin(Tx-a))\ \ge\
  \frac{T}{32}-a-\frac{T^3}{32\cdot33\cdot34}
   =\frac{a}{32}\left(1-\frac{33^2a^2}{34}\right)>0 .
 \]
@@ -230,21 +240,23 @@ $(153\sqrt3/355)^2>5-2\sqrt5=\tan^2(\pi/5)$.
 Since $\arg(1-z_0)=-\pi/3$, the argument after multiplication by
 $(1-z_0)^{-15/16}$ lies strictly between $\pi/5+5\pi/16>\pi/2$ and
 $\pi/2+5\pi/16<\pi$. The real part is strictly negative. By continuity
-this persists at $rz_0$ with $r<1$ sufficiently close to one. This completes the proof of Theorem~\ref{obstruction}. \hfill\qedsymbol
+this persists at $rz_0$ with $r<1$ sufficiently close to one.
+Thus \eqref{gr:3} fails, and so does \eqref{gr:2}, since \eqref{gr:2} implies \eqref{gr:3}.
+\end{proof}
 
-The two examples separate the effects of the weights. The proposed integral
-depends only on $d$, whereas the finite-degree coefficients can depend on $b$
-and $c$ separately. In both examples the defining integral has an admissible
-root. The failure therefore also occurs in the parameter range where the
-proposed numerical threshold is well defined. Neither construction addresses
-the classical partial-sum conjecture of \cite{KR}.
+For fixed $\rho$ and $\mu$, the proposed integral depends on $b,c$ only through $d=b-c$, whereas the coefficients
+at fixed degree depend on $b$ and $c$ separately. Both examples have an
+admissible root of \eqref{gr:1}. The classical problem for unweighted partial
+sums in \cite{KR} corresponds to $b=c=1$.
 
-\Needspace{13\baselineskip}
-\section*{Acknowledgment}
-{\small This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par}
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
 
-\section*{Declaration on the Use of Generative AI}
-{\small\hyphenpenalty=10000 This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
 
 \begin{thebibliography}{9}
 \bibitem{KR} S. Koumandos and S. Ruscheweyh,

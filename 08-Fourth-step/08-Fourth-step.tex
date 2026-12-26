@@ -1,69 +1,60 @@
-% Self-contained manuscript. Compile with pdfLaTeX three times.
-% The shared first-author note and affiliation are set in the authorinfo command.
-\documentclass[11pt]{article}
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
 \usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage[english]{babel}
-\usepackage{amsmath,amsthm,mathtools}
-\usepackage{newtxtext,newtxmath}
-\usepackage{microtype,booktabs,etoolbox}
-\usepackage[a4paper,top=28mm,bottom=27mm,left=27mm,right=27mm,headheight=16pt,headsep=9mm,footskip=13mm]{geometry}
-\usepackage{xcolor,fancyhdr,titlesec,needspace}
-\definecolor{deep}{HTML}{162E43}
-\definecolor{pine}{HTML}{065E57}
-\definecolor{quiet}{HTML}{455D6A}
-\usepackage[colorlinks=true,allcolors=pine,bookmarksnumbered=true,pdfencoding=auto,psdextra]{hyperref}
-\urlstyle{same}
-\newcommand{\shortname}{}
-\newcommand{\authorinfo}{%
-  \begingroup
-  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
-  Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par
-  \footnotetext{\normalcolor Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
-  \vspace{2pt}%
-  {\small\itshape\color{quiet}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
-  \endgroup
-}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\itshape\color{quiet}\shortname}
-\fancyhead[R]{\small\color{deep}\thepage}
-\fancyfoot[C]{}
-\renewcommand{\headrulewidth}{.35pt}
-\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small\thepage}}
-\newcommand{\paperhead}[5]{%
-\renewcommand{\shortname}{#2}%
-\hypersetup{pdftitle={#1},pdfsubject={#2},pdfkeywords={#4},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
-\thispagestyle{opening}
-\begingroup
-\centering\color{deep}\fontsize{20}{23.5}\selectfont\bfseries #1\par
-\ifx\authorinfo\empty\else\vspace{9pt}\normalfont\large\authorinfo\par\fi
-\endgroup
-\vspace{14pt}
-\begingroup
-\leftskip=12pt\rightskip=12pt\parindent=0pt\small
-{\color{deep}\bfseries Abstract.}\enspace #3\par
-\vspace{5pt}
-{\itshape Keywords.}\enspace #4.\par
-{\itshape 2020 Mathematics Subject Classification.}\enspace #5.\par
-\endgroup
-\vspace{3pt}}
-\titleformat{\section}{\normalfont\large\bfseries\color{deep}}{\thesection.}{.58em}{}
-\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{deep}}{\thesubsection.}{.5em}{}
-\titlespacing*{\section}{0pt}{13pt plus 3pt minus 2pt}{6pt}
-\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{3pt}
-\setlength{\parindent}{1.25em}
-\setlength{\parskip}{1.2pt plus .4pt minus .2pt}
-\linespread{1.065}
-\AtBeginDocument{\setlength{\abovedisplayskip}{6.5pt plus 1.5pt minus 1pt}\setlength{\belowdisplayskip}{6.5pt plus 1.5pt minus 1pt}\setlength{\abovedisplayshortskip}{4pt plus 1pt}\setlength{\belowdisplayshortskip}{4pt plus 1pt}}
-\setlength{\emergencystretch}{1.8em}
-\raggedbottom
-\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
-\allowdisplaybreaks[1]
-\newtheoremstyle{mt}{6pt}{5pt}{\itshape}{}{\bfseries\color{deep}}{.}{.5em}{}
-\theoremstyle{mt}
-\newtheorem{theorem}{Theorem}
+\usepackage{xcolor,booktabs,etoolbox}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered,pdfencoding=auto,psdextra]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Fourth-step subordination for generalized Ces\`aro means},pdfkeywords={Ces\`aro means, subordination, convex functions, Hadamard product, Bernstein polynomials}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[3]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par\smallskip
+  \noindent\textbf{2020 Mathematics Subject Classification.}\quad #3.\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{prop}[theorem]{Proposition}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -83,24 +74,24 @@
 \newcommand{\wt}{\widetilde}
 \newcommand{\p}{\partial}
 \newcommand{\link}[2]{\href{#1}{#2}}
-\AtBeginEnvironment{thebibliography}{\small}
+
 \newcommand{\T}{\mathbb T}
 \newcommand{\co}{\mathcal C(1/2)}
 \newcommand{\E}{\mathcal E}
 \newcommand{\clD}{\overline{\D}}
 \newcommand{\opp}{\mathcal L}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
 \begin{document}
 
-\paperhead{Sharp fourth-step subordination\texorpdfstring{\\}{ }for generalized Ces\`aro means at \texorpdfstring{$c=9/25$}{c = 9/25}}
-{Fourth-step subordination for generalized Ces\`aro means}
-{For functions convex of order one half we determine when the fourth generalized Ces\`aro mean is subordinate to the fifth. With $c=9/25$ and $\delta\ge1$, the universal threshold coincides with the threshold $\sigma=1.006712518117525\ldots$ previously obtained by Ma for $-\log(1-z)$. At $\delta=\sigma$ only rotations of the logarithm admit a boundary contact. We prove this by choosing a linear multiplier at the critical tangency and representing the resulting convolution quotient by a probability measure. A computer-assisted proof using rational interval arithmetic and Bernstein coefficients establishes the required signs on the full parameter range.}
-{Ces\`aro means, subordination, convex functions, Hadamard product, Bernstein polynomials}
-{30C45, 30C80, 65G30}
+\paperheading{Sharp Fourth-Step Subordination for\\Generalized Ces\`aro Means at $c=\frac{9}{25}$}{Sharp Fourth-Step Subordination for Generalized Ces\`aro Means at c = 9/25}
+
+\paperabstract{For functions convex of order one half we determine when the fourth generalized Ces\`aro mean is subordinate to the fifth. For $c=9/25$ and $\delta\ge1$ the sharp threshold is $\sigma=1.006712518117525\ldots$, the value obtained by Ma for $-\log(1-z)$. At $\delta=\sigma$ only rotations of the logarithm give boundary contact. We prove a sufficient condition for subordination of two polynomial operators and characterize boundary contact under this condition. We verify the required signs by rational interval arithmetic and Bernstein coefficients.}{Ces\`aro means, subordination, convex functions, Hadamard product, Bernstein polynomials}{30C45, 30C80, 65G30}
 
 \section{Introduction}
 Write $\D=\{z\in\C:|z|<1\}$ and $\T=\p\D$. We consider the class $\co$ of holomorphic functions $f(z)=\sum_{k\ge1}a_kz^k$ with $a_1=1$, $f'\ne0$ and
 \[
-  \Re\left(1+\frac{zf''(z)}{f'(z)}\right)>\frac12
+  \Re\left(1+\frac{zf''(z)}{f'(z)}\right)>\frac{1}{2}
   \qquad(z\in\D).
 \]
 Fix $c=9/25$ throughout. For a real parameter $\delta\ge1$ define
@@ -129,9 +120,14 @@ For every $\delta\ge1$,
 For $\delta\ge\sigma$ and $f\in\co$, one has $U_4(f;\clD)\subset U_5(f;\D)$ except when $\delta=\sigma$ and $f(z)=\bar\eta\,\ell(\eta z)$ for some $\eta\in\T$. Each exceptional function has precisely two pairs $(z,w)\in\T^2$ with $U_4(f;z)=U_5(f;w)$.
 \end{theorem}
 
-We reduce the universal assertion to a half-plane inequality on $\T^2$. A rational computation establishes the signs, with a separate local test at each zero. We also verify failure below $\sigma$ independently of the computational supplement of \cite{Ma}. The theorem concerns only degrees four and five.
+The proof uses a sufficient condition for two polynomial operators to
+satisfy subordination on the whole class $\co$. We prove the condition
+and its equality statement in Section~\ref{sec:conv}. A tangency of the
+two logarithmic means determines a multiplier in this condition.
+We verify the sign of the resulting polynomial by rational interval
+arithmetic, treating the zeros separately.
 
-\section{A convolution test with boundary values}\label{sec:conv}
+\section{A Convolution Test with Boundary Values}\label{sec:conv}
 
 For analytic power series beginning at degree zero, $*$ denotes coefficientwise multiplication. Write $p=f'$ for $f\in\co$. The Herglotz representation of $1+2zp'(z)/p(z)$, followed by integration, gives
 \begin{equation}\label{curv}
@@ -166,7 +162,7 @@ If $|w|=1$ and $\rho_w$ is a point mass at $\zeta_0$, then $f(z)=\bar\eta\,\ell(
 First take $|w|<1$. The functional also makes sense there for $Q$ analytic in $\D$. It takes the constant $1$ to $1$. By Herglotz and local uniform convergence it suffices for strict positivity to use the functions $Q(z)=(1+\xi z)/(1-\xi z)$, $\xi\in\T$. Indeed the representing measure of a function with positive real part has positive mass and the imaginary constant contributes zero real part. Partial fractions give
 \[
  \opp_w(Q)=1+2A\left(\frac{p(\xi w)}{p(bw)}-1\right),
- \qquad A=\frac{\xi}{\xi-b},\qquad h=\Re A-\frac12>0.
+ \qquad A=\frac{\xi}{\xi-b},\qquad h=\Re A-\frac{1}{2}>0.
 \]
 For each $\eta\in\T$ we have
 \[
@@ -189,7 +185,56 @@ If $\rho_w$ is concentrated at $\zeta_0$, then for every $n\ge0$,
 Dividing by the identity for $n=0$ gives $p_n=(\zeta_0/w)^n$ when $|w|=1$. Integrating the series proves the last assertion.
 \end{proof}
 
-\section{The logarithmic contact and the multiplier}\label{sec:contact}
+The next proposition applies to arbitrary polynomial degrees. For a
+polynomial $A$ with $A(0)=0$, write
+$A_f(z)=\sum_{k\ge1} k a_k [z^k]A\, z^k$ for $f\in\co$,
+where $[z^k]A$ denotes the coefficient of $z^k$ in $A$. Thus $A_\ell=A$.
+
+\begin{proposition}\label{prop:transfer}
+Let $F,G$ be polynomials vanishing at zero. Suppose
+$\Re G'>0$ on $\clD$ and $|F'(0)|<|G'(0)|$. For each $\tau\in\T$ assume
+there are complex numbers $b,V$ with $|b|<1$ and $V\ne0$ such that
+\[
+ Q_\tau(Z)=\overline V(1-bZ)\frac{G(Z)-F(\tau Z)}{Z}
+\]
+has nonnegative real part on $\T$, with equality at no more than one point.
+Then $F_f\prec G_f$ for every $f\in\co$. If
+$F_f(z)=G_f(w)$ with $z\in\clD$ and $w\in\T$, then $|z|=1$ and
+$f(z)=\bar\eta\,\ell(\eta z)$ for some $\eta\in\T$. Moreover,
+$\eta w$ is the unique zero of $\Re Q_{z/w}$ on $\T$.
+\end{proposition}
+\begin{proof}
+By \eqref{avg}, $G_f'(w)=\int_\T G'(\xi w)\dd\nu(\xi)$ and hence
+$\Re G_f'>0$ on $\clD$. Integrating along segments gives injectivity
+on $\clD$. For each $\tau$ the harmonic minimum principle gives
+$\Re Q_\tau>0$ on $\D$. Since $p_{k-1}=ka_k$, coefficient comparison
+in \eqref{functional} gives
+\begin{equation}\label{key}
+ \opp_w(Q_\tau)=\frac{\overline V\big(G_f(w)-F_f(\tau w)\big)}{w p(bw)}
+   \qquad(0<|w|\le1).
+\end{equation}
+For $0<|w|<1$ the left side has positive real part by Lemma~\ref{lift}. Hence the source and target values cannot coincide at points of equal positive modulus less than one.
+
+For $\zeta\in\T$ let $0<r<1$ and count the zeros in $\D$ of
+\[
+     W\longmapsto \frac{G_f(rW)-F_f(r\zeta)}r.
+\]
+There are no boundary zeros, so the count is constant in $r$ by the argument principle. As $r\downarrow0$ the functions converge uniformly on $\clD$.
+The limiting polynomial is $G'(0)W-F'(0)\zeta$ and has exactly one
+zero in $\D$ because $|F'(0)|<|G'(0)|$. Thus $F_f(\D)\subset G_f(\D)$,
+and $G_f^{-1}\circ F_f$ is the required self-map fixing zero.
+
+The inclusion and continuity give $F_f(\clD)\subset G_f(\clD)$.
+If $F_f(z)=G_f(w)$ with $z\in\clD$ and $w\in\T$, then $|z|=1$
+by injectivity. Take $\tau=z/w$. By \eqref{key} and Lemma~\ref{lift},
+\[
+ 0=\Re\opp_w(Q_\tau)=\int_\T \Re Q_\tau(Z)\dd\rho_w(Z).
+\]
+Since the integrand is nonnegative with at most one zero, $\rho_w$ is
+a point mass at that zero. Lemma~\ref{lift} proves the assertion.
+\end{proof}
+
+\section{The Logarithmic Contact and the Multiplier}\label{sec:contact}
 
 We use the common scale $H=60(\delta+1)\prod_{j=1}^4(c+\delta+j)$ and write
 \[
@@ -199,18 +244,17 @@ We use the common scale $H=60(\delta+1)\prod_{j=1}^4(c+\delta+j)$ and write
 \]
 Here $\alpha_5=0$, $\alpha_k=H B_{4-k}/(k B_4)$ for $k\le4$, and $\beta_k=H B_{5-k}/(k B_5)$ for $k\le5$. By \eqref{weights} the coefficients are polynomials in $\delta$ of degree at most four. When needed, $F_d$ and $G_d$ with a real subscript mean the logarithmic polynomials evaluated at $\delta=d$.
 
-Write the source and target points on a circle of radius $r$ as $\tau w$ and $w$ with $|\tau|=1$ and $|w|=r$. The logarithmic difference
+For $\tau\in\T$, the polynomial
 \begin{equation}\label{defD}
  D(Z,\tau)=\frac{G(Z)-F(\tau Z)}{Z}
     =\sum_{k=1}^5(\beta_k-\alpha_k\tau^k) Z^{k-1}
 \end{equation}
-encodes all functions in the class, since $p_{k-1}=ka_k$ implies
-\begin{equation}\label{diff}
- \frac{G_f(w)-F_f(\tau w)}{w}=(p*D(\cdot,\tau))(w).
-\end{equation}
-Our strategy is to rotate $(1-bZ)D(Z,\tau)$ into a half-plane for each $\tau$. A natural reference value is $D(1,\tau)$. At a boundary zero, however, the tangent direction fixes the supporting line. We use a correction to the imaginary part of the reference value to match that line exactly.
+is the quotient occurring in Proposition~\ref{prop:transfer}.
+We choose $V$ by starting with a real multiple of $D(1,\tau)$ and
+adjusting the imaginary part so that the supporting line at a boundary
+zero is tangent to the image curve.
 
-\subsection{Specifying the threshold}
+\subsection{Specifying the Threshold}
 
 Put $R(t)=(1+it)/(1-it)$. With $z=R(t)$, $w=R(u)$ and $\delta=d$, consider the three real equations
 \begin{equation}\label{eqroot}
@@ -229,7 +273,7 @@ Section~\ref{sec:checks} proves that \eqref{eqroot} has exactly one solution $(\
 \]
 This specification uses the same tangency as \cite[(19)--(21)]{Ma}. All finite decimals used as bounds or centers in this paper are exact rational numbers.
 
-\subsection{Fixing the direction at tangency}
+\subsection{Fixing the Direction at Tangency}
 
 Set $b=999/1000$ and $M(\tau)=4-3\Re\tau$. In the next formula $D$ is evaluated at $\delta=\sigma$.
 \begin{equation}\label{constants}
@@ -259,31 +303,31 @@ Then $P_j>0$ for $1\le j\le8$ and $P_0\ge0$. The zero set of $P_0$ consists of $
 \end{proposition}
 Section~\ref{sec:checks} gives the computer-assisted proof. The expansion at the exact parameter $\sigma$ is important. A perturbation of the constant coefficient near its double zero could change the sign.
 
-\section{Proof of the threshold and equality cases}\label{sec:proof}
+\section{Proof of the Threshold and Equality Cases}\label{sec:proof}
 
-\subsection{Sufficiency on the full parameter ray}
-By \eqref{avg}, $G_f'(w)=\int_\T G'(\xi w)\dd\nu(\xi)$, so Proposition~\ref{signprop} implies $\Re G_f'>0$ on $\clD$. Integration along any segment shows that $G_f$ is injective on the closed disk. Fix $\delta\ge\sigma$. For each $\tau$, $\Re Q_\tau$ is nonnegative on $\T$ and vanishes there at most once, since $\Im\tau_*>0$. It is therefore strictly positive in $\D$ by the harmonic minimum principle. Lemma~\ref{lift} and \eqref{diff} yield
-\begin{equation}\label{key}
- \opp_w(Q_\tau)=\frac{\overline V\big(G_f(w)-F_f(\tau w)\big)}{w p(bw)}
-   \qquad(0<|w|\le1).
-\end{equation}
-For $0<|w|<1$ the left side has positive real part. Hence the source and target values cannot coincide at points of equal positive modulus less than one.
-
-For $\zeta\in\T$ let $0<r<1$ and count the zeros in $\D$ of
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose $\delta\ge\sigma$. The operators associated with $F$ and $G$
+in Proposition~\ref{prop:transfer} are precisely $H U_4(f)$ and
+$H U_5(f)$, since $p_{k-1}=ka_k$. By \eqref{weights},
 \[
-     W\longmapsto \frac{G_f(rW)-F_f(r\zeta)}r.
+ \frac{\beta_1}{H}=\frac{c+4}{c+\delta+4}>
+ \frac{c+3}{c+\delta+3}=\frac{\alpha_1}{H}>0 .
 \]
-There are no boundary zeros, so the count is constant in $r$ by the argument principle. As $r\downarrow0$ the functions converge uniformly on $\clD$ to $\beta_1W-\alpha_1\zeta$. By \eqref{weights},
-$\beta_1/H=(c+4)/(c+\delta+4)>(c+3)/(c+\delta+3)=\alpha_1/H$. The count is thus one. This proves $F_f(\D)\subset G_f(\D)$, and $G_f^{-1}\circ F_f$ gives the required self-map fixing zero.
+Proposition~\ref{signprop} gives $\Re G'>0$ on $\clD$ and
+$\Re Q_\tau\ge0$ on $\T$. For each $\tau$ there is at most one zero
+of $\Re Q_\tau$ there, since $\Im\tau_*>0$. In particular $V\ne0$.
+Proposition~\ref{prop:transfer} gives $U_4(f)\prec U_5(f)$.
 
-\subsection{Rigidity at the endpoint}
-The preceding inclusion implies $F_f(\clD)\subset G_f(\clD)$ by compactness. If $F_f(z)=G_f(w)$ with $|w|=1$, injectivity of $G_f$ on $\clD$ forces $|z|=1$ for $z\in\clD$. Set $\tau=z/w$. By \eqref{key} and Lemma~\ref{lift},
-\[
-  0=\Re\opp_w(Q_\tau)=\int_\T P(Z,\tau)\dd\rho_w(Z).
-\]
-By Proposition~\ref{signprop}, this requires $\delta=\sigma$ and $\rho_w$ supported on the single zero $\zeta_0$ of $P_0(\cdot,\tau)$. Lemma~\ref{lift} forces $f(z)=\bar\eta\,\ell(\eta z)$ with $\eta=\zeta_0/w$. Moreover $(\eta z,\eta w)$ is either $(z_*,w_*)$ or $(\bar z_*,\bar w_*)$. Conversely, for each such rotation both pairs give equality by \eqref{eqroot} and conjugation. The pairs are distinct since $\Im\tau_*>0$. Radial approximation and injectivity of $G_f$ on $\clD$ place each common value on both image boundaries.
+If $F_f(z)=G_f(w)$ for $z\in\clD$ and $w\in\T$, the same proposition
+gives $f(z)=\bar\eta\,\ell(\eta z)$ and $\Re Q_{z/w}(\eta w)=0$.
+By Proposition~\ref{signprop}, $\delta=\sigma$ and
+$(\eta z,\eta w)$ is either $(z_*,w_*)$ or $(\bar z_*,\bar w_*)$.
+Conversely both pairs give equality for each such rotation by
+\eqref{eqroot} and conjugation. They are distinct since $\Im\tau_*>0$.
+The common values belong to both image boundaries by radial approximation
+and injectivity of $G_f$ on $\clD$.
 
-\subsection{Failure below the contact parameter}
+It remains to prove failure for the logarithm below $\sigma$.
 For $1\le d\le\sigma$ fix the target point $w_*$ and define
 \[
  L_d(z)=z+\frac{G_d(w_*)-F_d(z)}{F_\sigma'(z_*)},
@@ -304,12 +348,13 @@ The first line makes $L_d$ a contraction of this disk into its interior. Its uni
                               \overline{F_d'(z_d)}\right]}{|F_d'(z_d)|^2}>0 .
 \]
 Thus $z_d\in\D$ whenever $d<\sigma$. Since $G_d$ is injective on $\clD$, the boundary value $G_d(w_*)$ is outside $G_d(\D)$. The function $\ell$ belongs to $\co$ because $1+z\ell''/\ell'=1/(1-z)$. Its failure of subordination proves necessity for both assertions.
+\end{proof}
 
-\section{Verification of the finite inequalities}\label{sec:checks}
+\section{Verification of the Finite Inequalities}\label{sec:checks}
 
 The accompanying file \texttt{cesaro\_fourth.py} is part of the proof. It builds the intervals and subdivisions from \eqref{weights} and the specified constants. All interval endpoints are integer multiples of $10^{-42}$. The program rounds outwards after each arithmetic operation, uses pairs of intervals for complex rectangles and makes all sign decisions by integer comparisons. We give the details of the tests, including the local argument needed at the zeros of $P_0$.
 
-\subsection{Isolating the contact}
+\subsection{Isolating the Contact}
 Let $A$ be the exact rational inverse of the midpoint matrix of the interval enclosure of $\E'(x_0)$. The function \texttt{contact} differentiates \eqref{eqroot} using $R'(t)=2iR(t)/(1+t^2)$. Evaluating the interval Jacobian throughout $B$, the routine \texttt{enclose} verifies
 \[
   \|A\E(x_0)\|_\infty<10^{-14},\qquad
@@ -329,12 +374,12 @@ where $m$ is its midpoint rounded down to the grid. The integral mean-value form
 \]
 Substitution into \eqref{constants} with the unrounded enclosures gives the asserted signs and the bound for $K$.
 
-\subsection{The lower interval and the target derivative}
+\subsection{The Lower Interval and the Target Derivative}
 The function \texttt{low\_side} uses the square centered at $z_*$ of half-width $r_0$ and the full parameter interval $[1,\sigma]$. For the first bound of \eqref{lower} expand $G_d(w_*)-F_d(z_*)$ in $d-\sigma$. The constant term vanishes by \eqref{eqroot}. Bound each remaining power by $(\sigma-1)^j$ in modulus. For the derivative and radial inequalities in \eqref{lower}, substitute the intervals directly into $1-F_d'(z)/F_\sigma'(z_*)$ and the expression in the second line. The sum of the two absolute component bounds suffices for each complex modulus.
 
 To verify the first assertion of Proposition~\ref{signprop}, expand $\Re G'(Z)$ in powers of $\delta-1$ and parameterize the upper semicircle by $Z=sR(sx)$ with $s=\pm1$ and $0\le x\le1$. After multiplication by $(1+x^2)^4$, each of the five coefficients on each chart is a polynomial of degree at most eight. The routine \texttt{derivative\_check} finds all Bernstein coefficients positive for all ten polynomials on the initial intervals. Conjugation and harmonic extension give the result on $\clD$.
 
-\subsection{The local minimum at each zero}
+\subsection{The Local Minimum at Each Zero}
 Near $(w_*,\tau_*)$ use $Z=R(x)$ and $\tau=R(y)$. The pair $(u_*,(t_*-u_*)/(1+t_*u_*))$ lies in the interior of the rectangle
 \begin{equation}\label{box}
  \mathcal B=[0.90830,0.90834]\times[0.00040,0.00044].
@@ -347,7 +392,7 @@ Its image under $(x,y)\mapsto(2\arctan x,2\arctan y)$ is a rectangle in the two 
 \]
 Since $61\cdot1611>179^2$, the Hessian is positive definite. The value and gradient vanish at the contact by Section~\ref{sec:contact}. Strict convexity gives positivity everywhere else in this rectangle. Simultaneous conjugation gives the same conclusion at the other contact.
 
-\subsection{Covering the angular domain}
+\subsection{Covering the Angular Domain}
 The routine \texttt{trig} forms \eqref{powers} by multiplying two polynomials of degree at most four in $\delta-\sigma$. In $(1-bZ)D$, the $Z$ exponents are in $[0,5]$ and the $\tau$ exponents in $[0,4]$. In $\overline V$ the $\tau$ exponents are in $[-5,1]$. Thus every $P_j$ is a real part of a sum of $Z^m\tau^n$ with $|m|,|n|\le5$. Simultaneous conjugation fixes $P_j$, so the eight charts
 \[
    Z=sR(sx),\qquad \tau=tR(ky),\qquad
@@ -374,21 +419,26 @@ Maximum depth&18&3&2&1&0&0&0&0&0\\
 \end{center}
 Every cell is covered, including its edges. This proves Proposition~\ref{signprop} and supplies all remaining inequalities in the proof of Theorem~\ref{main}.
 
-\subsection{Reproducing the calculation}
-With both scripts in one writable directory, run the following commands under Python 3.10 or later with assertions enabled. Only the standard library is used.
-\begin{quote}
-\ttfamily
-python cesaro\_fourth.py\\
-python cesaro\_recheck.py
-\end{quote}
-The first program checks the full certificate. Its CSV file records counts and is never used as an input. The optional second program reconstructs the weights by \eqref{weights} at five rational parameters and the cleared angular polynomials by interpolation on $11\times11$ grids. These sizes suffice by the degree bounds. It uses four charts on $[-1,1]^2$, propagates the coefficient errors through the inverse interpolation matrices and subdivides one coordinate at a time. It finds 483 positive cells and eight cells covered by \eqref{box} or its conjugate. This second calculation reuses the root and multiplier enclosures and relies on the same local Hessian proof.
+The calculation in \texttt{cesaro\_fourth.py} uses the Python standard
+library and exact integer comparisons. The supplementary calculation
+in \texttt{cesaro\_recheck.py} reconstructs the coefficients from
+\eqref{weights} at five rational parameters and uses interpolation on
+$11\times11$ grids. The degrees in $\delta$ and in the two angular
+coordinates justify these grid sizes. On four charts on $[-1,1]^2$ it
+propagates the coefficient errors through the inverse interpolation
+matrices and bisects one coordinate at a time. This gives 483 positive
+cells and eight cells in \eqref{box} or its conjugate. The calculation
+uses the same enclosures of the root and multiplier and the same local
+Hessian estimate.
 
-\Needspace{13\baselineskip}
-\section*{Acknowledgment}
-{\small This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par}
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
 
-\section*{Declaration on the Use of Generative AI}
-{\small\hyphenpenalty=10000 This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
 
 \begin{thebibliography}{9}
 
@@ -396,7 +446,6 @@ The first program checks the full certificate. Its CSV file records counts and i
 Y.~Ma,
 \emph{\link{https://zenodo.org/records/23189858/files/Sharp_Low_Degree_Cesaro_Subordination.pdf}{Sharp Low-Degree Subordination Thresholds for Generalized Ces\`aro Means}},
 Zenodo, 6 October 2026, \link{https://doi.org/10.5281/zenodo.23189858}{doi:10.5281/zenodo.23189858}.
-The title follows the PDF. The repository lists the thesis as \emph{Sharp Low-Degree Ces\`aro Subordination: Results Arising from the Koumandos--Ruscheweyh Conjecture}.
 
 \bibitem{Rus}
 S.~Ruscheweyh,

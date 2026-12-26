@@ -1,69 +1,60 @@
-% Self-contained manuscript. Compile with pdfLaTeX three times.
-% The shared first-author note and affiliation are set in the authorinfo command.
-\documentclass[11pt]{article}
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
 \usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage[english]{babel}
-\usepackage{amsmath,amsthm,mathtools}
-\usepackage{newtxtext,newtxmath}
-\usepackage{microtype,booktabs,etoolbox}
-\usepackage[a4paper,top=28mm,bottom=27mm,left=27mm,right=27mm,headheight=16pt,headsep=9mm,footskip=13mm]{geometry}
-\usepackage{xcolor,fancyhdr,titlesec,needspace}
-\definecolor{deep}{HTML}{162E43}
-\definecolor{pine}{HTML}{065E57}
-\definecolor{quiet}{HTML}{455D6A}
-\usepackage[colorlinks=true,allcolors=pine,bookmarksnumbered=true,pdfencoding=auto,psdextra]{hyperref}
-\urlstyle{same}
-\newcommand{\shortname}{}
-\newcommand{\authorinfo}{%
-  \begingroup
-  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
-  Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par
-  \footnotetext{\normalcolor Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
-  \vspace{2pt}%
-  {\small\itshape\color{quiet}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
-  \endgroup
-}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\itshape\color{quiet}\shortname}
-\fancyhead[R]{\small\color{deep}\thepage}
-\fancyfoot[C]{}
-\renewcommand{\headrulewidth}{.35pt}
-\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small\thepage}}
-\newcommand{\paperhead}[5]{%
-\renewcommand{\shortname}{#2}%
-\hypersetup{pdftitle={#1},pdfsubject={#2},pdfkeywords={#4},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
-\thispagestyle{opening}
-\begingroup
-\centering\color{deep}\fontsize{20}{23.5}\selectfont\bfseries #1\par
-\ifx\authorinfo\empty\else\vspace{9pt}\normalfont\large\authorinfo\par\fi
-\endgroup
-\vspace{14pt}
-\begingroup
-\leftskip=12pt\rightskip=12pt\parindent=0pt\small
-{\color{deep}\bfseries Abstract.}\enspace #3\par
-\vspace{5pt}
-{\itshape Keywords.}\enspace #4.\par
-{\itshape 2020 Mathematics Subject Classification.}\enspace #5.\par
-\endgroup
-\vspace{3pt}}
-\titleformat{\section}{\normalfont\large\bfseries\color{deep}}{\thesection.}{.58em}{}
-\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{deep}}{\thesubsection.}{.5em}{}
-\titlespacing*{\section}{0pt}{13pt plus 3pt minus 2pt}{6pt}
-\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{3pt}
-\setlength{\parindent}{1.25em}
-\setlength{\parskip}{1.2pt plus .4pt minus .2pt}
-\linespread{1.065}
-\AtBeginDocument{\setlength{\abovedisplayskip}{6.5pt plus 1.5pt minus 1pt}\setlength{\belowdisplayskip}{6.5pt plus 1.5pt minus 1pt}\setlength{\abovedisplayshortskip}{4pt plus 1pt}\setlength{\belowdisplayshortskip}{4pt plus 1pt}}
-\setlength{\emergencystretch}{1.8em}
-\raggedbottom
-\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
-\allowdisplaybreaks[1]
-\newtheoremstyle{mt}{6pt}{5pt}{\itshape}{}{\bfseries\color{deep}}{.}{.5em}{}
-\theoremstyle{mt}
-\newtheorem{theorem}{Theorem}
+\usepackage{xcolor,booktabs,etoolbox}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered,pdfencoding=auto,psdextra]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={One-mode bounds for weighted harmonic maps},pdfkeywords={Weighted harmonic mapping, univalence, coefficient estimate, starlike image}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[3]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par\smallskip
+  \noindent\textbf{2020 Mathematics Subject Classification.}\quad #3.\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{prop}[theorem]{Proposition}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -83,21 +74,16 @@
 \newcommand{\wt}{\widetilde}
 \newcommand{\p}{\partial}
 \newcommand{\link}[2]{\href{#1}{#2}}
-\AtBeginEnvironment{thebibliography}{\small}
-\begin{document}
-\paperhead{Sharp one-mode bounds\texorpdfstring{\\}{ }for univalent weighted harmonic maps}
-{One-mode bounds for weighted harmonic maps}
-{We give polynomial counterexamples to both coefficient bounds in
-Conjecture 2.1 of Qiao, Chang and Rasila. One is a degree-four map with
-$c_{-2}=1$. The other has $c_2=3$. For each sign and all mode numbers
-$k\ge2$, we characterize univalence with positive Jacobian in a family of
-weighted harmonic maps. In these families all concentric subdisks have
-starlike images. We also obtain the exact leading constant for growth of
-the largest admissible coefficient as the weight increases.}
-{Weighted harmonic mapping, univalence, coefficient estimate, starlike image}
-{31A05, 30C45, 35J70}
 
-\section{The coefficient problem}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\begin{document}
+
+\paperheading{Sharp One-Mode Bounds for Univalent Weighted Harmonic Maps}{Sharp One-Mode Bounds for Univalent Weighted Harmonic Maps}
+
+\paperabstract{We disprove both coefficient bounds in Conjecture 2.1 of Qiao, Chang and Rasila for every mode number $k\ge2$. In two families of normalized weighted harmonic polynomials the proposed bounds stay fixed while the coefficients become arbitrarily large. We characterize univalence with positive Jacobian in both families and determine the exact leading constants for the largest admissible coefficients. Every map satisfying our criterion takes each concentric subdisk onto a domain starlike about zero.}{Weighted harmonic mapping, univalence, coefficient estimate, starlike image}{31A05, 30C45, 35J70}
+
+\section{Introduction}
 The coefficient problem for normalized univalent harmonic maps studied by
 Clunie and Sheil-Small \cite{CS} has a weighted analogue in which each
 Fourier mode is multiplied by a radial hypergeometric factor. Qiao, Chang
@@ -132,46 +118,22 @@ of parameters $P_1=1$ and the relevant denominator decreases from one,
 so both infima under consideration equal one.
 
 \begin{theorem}\label{counter}
-Inequality \eqref{negative} fails at $k=2$ for every $(\alpha,\beta)=(0,A)$
-with $A>0$. Inequality \eqref{positive} fails at $k=2$ for
-$(\alpha,\beta)=(144,1)$. Both failures occur for maps taking each disk
-centered at the origin onto a domain starlike about the origin.
+For each $k\ge2$ and $L>0$ there are normalized univalent weighted
+harmonic polynomials with $|c_{-k}|>L$ for $(\alpha,\beta)=(0,A)$,
+and others with $|c_k|>L$ for $(\alpha,\beta)=(A,1)$, for every
+sufficiently large integer $A$. In each case the infimum on the
+right of the corresponding conjectured inequality equals one.
+Moreover, \eqref{negative} fails at $k=2$ for every $A>0$ in the first
+family, and \eqref{positive} fails at $k=2$ for $A=144$ in the second.
+All these maps take every disk centered at zero onto a domain starlike
+about zero.
 \end{theorem}
 
-\Needspace{8\baselineskip}
-\section{Two polynomial examples}
-\subsection{The negative second mode}
-Take $(\alpha,\beta)=(0,1)$ and
-\[
-                \boxed{u(z)=z+\bar z^2(1-2|z|^2/3).}
-\]
-Here $u_z=1-2\bar z^3/3$, $u_{\bar z}=2\bar z(1-|z|^2)$ and
-$u_{z\bar z}=-2\bar z^2$. The equation and the normalization follow directly.
-The operator norm of the real derivative of $u-z$ at $|z|=r$ is
-\[
- \tfrac23 r^3+2r(1-r^2)=2r-\tfrac43 r^3
-              \le 2\sqrt2/3<1 .
-\]
-Thus $u$ is bi-Lipschitz on the disk by integrating along segments, and its
-Jacobian is positive. But $F(-1,2;3;t)=1-2t/3$ and the first-mode factor
-is one. The infimum of their ratio is one, so the bound \eqref{negative} requires
-$|c_{-2}|\le1/2$ while $c_{-2}=1$. This also contradicts the corresponding
-one-parameter prediction immediately below Conjecture 2.1 in \cite{Q}.
+We first give a common univalence criterion for both signs. It gives
+explicit examples for $k=2$ and determines the leading term of the
+largest admissible coefficient for each fixed $k$ as $A\to\infty$.
 
-\subsection{The positive second mode}
-Take $(\alpha,\beta)=(144,1)$, $u(z)=z+3z^2 H(|z|^2)$, where
-\[
- H(t)=F(-144,1;3;t)=2\int_0^1(1-s)(1-ts)^{144}\dd s .
-\]
-This is a polynomial solution by \cite[(1.7)]{Q}. The identity
-$2H+tH'=2F(-144,1;2;t)>0$ and $H'\le0$ show that the perturbation
-has derivative norm $6rH(r^2)$. Now
-$H(t)\le\min(1,2/(145t))$, by dropping $1-s$ in the integral for the second
-bound. Thus $6rH(r^2)\le6\sqrt{2/145}<1$. The same argument gives
-univalence and positive Jacobian. Again the infimum in the proposed estimate
-is one, while $c_2=3>5/2$ violates \eqref{positive}.
-
-\section{The exact range in two families}
+\section{The Exact Range in Two Families}
 Fix an integer $k\ge2$ and $A>0$. The two choices of parameters and additional
 modes are
 \[
@@ -183,27 +145,27 @@ modes are
  H_+(t)=k(k-1)\int_0^1s^{k-2}(1-s)(1-ts)^A\dd s .
  \end{array}
 \]
-These Euler integrals are $F(-A,k;k+1;t)$ and $F(-A,k-1;k+1;t)$.
-The first-mode factor for each family is one. For either $H$ one has
+By the Euler representation, these integrals are $F(-A,k;k+1;t)$ and $F(-A,k-1;k+1;t)$.
+Thus both families solve the equation by \cite[(1.7)]{Q}. The first-mode factor for each family is one. For either $H$ one has
 $H'\le0$ and $kH+tH'>0$ for $0\le t<1$. The latter follows termwise from
 $kH+tH'=kF(-A,j;k;t)$ for $j=k,k-1$ respectively, using
 $F(-A,k;k;t)=(1-t)^A$ or the positive Euler integral for $j=k-1$.
 
 \begin{theorem}\label{criterion}
-The map belongs to the normalized class if and only if
-\[
-              k|c|\, r^{k-1}H(r^2)<1\quad\text{for all }0<r<1. \tag{3}
-\]
-Whenever (3) holds, every concentric subdisk has starlike image about zero.
+For either family the map belongs to $S^0_{(\alpha,\beta)}$ if and only if
+\begin{equation}\label{gr:3}
+              k|c|\, r^{k-1}H(r^2)<1\quad\text{for all }0<r<1.
+\end{equation}
+Whenever \eqref{gr:3} holds, every concentric subdisk has starlike image about zero.
 \end{theorem}
 \begin{proof}
 In either case the two Wirtinger derivatives of the perturbation have moduli,
 in some order,
 $|c|r^{k-1}(kH+tH')$ and $|c|r^{k-1}(-tH')$ for $t=r^2$.
-Their sum is the quantity in (3). On each smaller closed disk (3) gives a uniform bound $L<1$ for
+Their sum is the quantity in \eqref{gr:3}. On each smaller closed disk \eqref{gr:3} gives a uniform bound $L<1$ for
 the norm of the derivative of $u-z$. The resulting lower Lipschitz bound
 $|u(z)-u(w)|\ge(1-L)|z-w|$ gives injectivity, and
-$|u_z|-|u_{\bar z}|\ge1-L$ gives positive Jacobian. Conversely if (3) fails, at the first radius of
+$|u_z|-|u_{\bar z}|\ge1-L$ gives positive Jacobian. Conversely if \eqref{gr:3} fails, at the first radius of
 equality rotate $z$ so the $z$-derivative of the perturbation is real
 nonpositive. This is possible by its phase $e^{-i(k+1)\theta}$ or
 $e^{i(k-1)\theta}$ up to a fixed factor. Then $|u_z|=|u_{\bar z}|$,
@@ -216,13 +178,33 @@ Since $-|w|/(1-|w|)\le\Re(w/(1+w))\le |w|/(1+|w|)$, this is positive
 if $k|w|<1$. The simple closed image curve therefore gives starlikeness.
 \end{proof}
 
-For the negative mode at $k=2$, $\max_{[0,1]}rH_-(r^2)<1$ for every $A>0$.
-Thus (3) permits $|c|>1/2$ for every such $A$.
-Indeed $H_-(t)\le1$ on $[0,1]$ and $H_-(1)<1$. By continuity the maximum is
-strictly smaller than one. This observation and the two polynomial examples,
-together with the starlikeness conclusion, prove Theorem~\ref{counter}.
+\section{Counterexamples for the Second Mode}
+For the negative mode at $k=2$ and every $A>0$, the continuous function
+$rH_-(r^2)$ is strictly less than one on $[0,1]$. Indeed, $H_-(t)\le1$
+and $H_-(1)<1$. Thus \eqref{gr:3} permits $|c|>1/2$ for all such $A$, whereas
+\eqref{negative} gives $|c|\le1/2$.
 
-\section{The large-weight limit}
+For an explicit example, take $(\alpha,\beta)=(0,1)$ and
+$u(z)=z+\bar z^2(1-2|z|^2/3)$. Here $H_-(t)=1-2t/3$ and
+\[
+ 2rH_-(r^2)=2r-\frac{4}{3}r^3\le\frac{2\sqrt{2}}{3}<1 .
+\]
+Theorem~\ref{criterion} applies with $c_{-2}=1$. This also contradicts
+the one-parameter prediction immediately following Conjecture 2.1 in
+\cite{Q}.
+
+For the positive mode take $(\alpha,\beta)=(144,1)$ and
+$u(z)=z+3z^2H_+(|z|^2)$. Since
+\[
+ H_+(t)=2\int_0^1(1-s)(1-ts)^{144}\dd s
+   \le \min\left\{1,\frac{2}{145t}\right\}\qquad(0<t<1),
+\]
+we have $6rH_+(r^2)\le6\sqrt{2/145}<1$. The second bound in the
+minimum follows by dropping the factor $1-s$ and integrating.
+Again Theorem~\ref{criterion} applies, but $c_2=3$ exceeds the proposed
+bound $5/2$.
+
+\section{The Large-Weight Limit}
 For fixed $k$, let $C_\pm(A)$ be the supremum of $|c|$ allowed by
 Theorem~\ref{criterion} in each family. Write the two probability densities
 in the Euler integrals as
@@ -230,7 +212,7 @@ in the Euler integrals as
  w_-(s)=ks^{k-1},\qquad w_+(s)=k(k-1)s^{k-2}(1-s).
 \]
 Define $L_\pm(x)=\int_0^1 w_\pm(s)e^{-xs}\dd s$.
-\begin{theorem}
+\begin{theorem}\label{thm:asymptotic}
 For each $k\ge2$ and either sign one has
 \[
  \lim_{A\to\infty}A^{-(k-1)/2} C_\pm(A)
@@ -239,7 +221,7 @@ For each $k\ge2$ and either sign one has
 The constant is finite and strictly positive.
 \end{theorem}
 \begin{proof}
-By (3) the reciprocal of the expression on the left before taking the limit is
+By \eqref{gr:3} the reciprocal of the expression on the left before taking the limit is
 \[
  k\sup_{0\le y\le\sqrt A}y^{k-1}H_\pm(y^2/A),
 \]
@@ -258,6 +240,17 @@ The limiting function vanishes at zero and at infinity and is positive
 between them, so its maximum is attained and is positive.
 \end{proof}
 
+\begin{proof}[Completion of the proof of Theorem~\ref{counter}]
+For fixed $k\ge2$ both $C_-(A)$ and $C_+(A)$ tend to infinity by
+Theorem~\ref{thm:asymptotic}. Choose $A$ large enough that both exceed
+$L$, and choose the corresponding coefficients strictly between $L$ and
+the respective suprema in modulus. By \eqref{gr:3} both maps satisfy the desired
+conditions. For integral $A$ both Euler integrands are polynomials in $t$,
+so the maps are polynomials in $z,\bar z$. Finally $H_\pm(0)=1$ and
+$H_\pm$ are decreasing, so the two infima are one. The preceding
+examples give the remaining assertions.
+\end{proof}
+
 The dependence on the radius can already be seen in
 \cite[(2.4)]{Q}. On rescaling a circle of radius $r$ and normalizing the
 first coefficient, a mode of order $k$ contributes the factor $r^{k-1}$.
@@ -266,12 +259,14 @@ the coefficient. The separate gamma-function bounds in
 \cite[Theorem 2.4]{Q} have different right-hand sides. The examples give
 no counterexample in the ordinary harmonic case $(\alpha,\beta)=(0,0)$.
 
-\Needspace{13\baselineskip}
-\section*{Acknowledgment}
-{\small This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par}
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
 
-\section*{Declaration on the Use of Generative AI}
-{\small\hyphenpenalty=10000 This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
 
 \begin{thebibliography}{9}
 \bibitem{CS} J. Clunie and T. Sheil-Small,

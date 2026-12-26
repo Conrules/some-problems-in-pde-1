@@ -1,69 +1,60 @@
-% Self-contained manuscript. Compile with pdfLaTeX three times.
-% The shared first-author note and affiliation are set in the authorinfo command.
-\documentclass[11pt]{article}
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
 \usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage[english]{babel}
-\usepackage{amsmath,amsthm,mathtools}
-\usepackage{newtxtext,newtxmath}
-\usepackage{microtype,booktabs,etoolbox}
-\usepackage[a4paper,top=28mm,bottom=27mm,left=27mm,right=27mm,headheight=16pt,headsep=9mm,footskip=13mm]{geometry}
-\usepackage{xcolor,fancyhdr,titlesec,needspace}
-\definecolor{deep}{HTML}{162E43}
-\definecolor{pine}{HTML}{065E57}
-\definecolor{quiet}{HTML}{455D6A}
-\usepackage[colorlinks=true,allcolors=pine,bookmarksnumbered=true,pdfencoding=auto,psdextra]{hyperref}
-\urlstyle{same}
-\newcommand{\shortname}{}
-\newcommand{\authorinfo}{%
-  \begingroup
-  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
-  Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par
-  \footnotetext{\normalcolor Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
-  \vspace{2pt}%
-  {\small\itshape\color{quiet}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
-  \endgroup
-}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\itshape\color{quiet}\shortname}
-\fancyhead[R]{\small\color{deep}\thepage}
-\fancyfoot[C]{}
-\renewcommand{\headrulewidth}{.35pt}
-\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small\thepage}}
-\newcommand{\paperhead}[5]{%
-\renewcommand{\shortname}{#2}%
-\hypersetup{pdftitle={#1},pdfsubject={#2},pdfkeywords={#4},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
-\thispagestyle{opening}
-\begingroup
-\centering\color{deep}\fontsize{20}{23.5}\selectfont\bfseries #1\par
-\ifx\authorinfo\empty\else\vspace{9pt}\normalfont\large\authorinfo\par\fi
-\endgroup
-\vspace{14pt}
-\begingroup
-\leftskip=12pt\rightskip=12pt\parindent=0pt\small
-{\color{deep}\bfseries Abstract.}\enspace #3\par
-\vspace{5pt}
-{\itshape Keywords.}\enspace #4.\par
-{\itshape 2020 Mathematics Subject Classification.}\enspace #5.\par
-\endgroup
-\vspace{3pt}}
-\titleformat{\section}{\normalfont\large\bfseries\color{deep}}{\thesection.}{.58em}{}
-\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{deep}}{\thesubsection.}{.5em}{}
-\titlespacing*{\section}{0pt}{13pt plus 3pt minus 2pt}{6pt}
-\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{3pt}
-\setlength{\parindent}{1.25em}
-\setlength{\parskip}{1.2pt plus .4pt minus .2pt}
-\linespread{1.065}
-\AtBeginDocument{\setlength{\abovedisplayskip}{6.5pt plus 1.5pt minus 1pt}\setlength{\belowdisplayskip}{6.5pt plus 1.5pt minus 1pt}\setlength{\abovedisplayshortskip}{4pt plus 1pt}\setlength{\belowdisplayshortskip}{4pt plus 1pt}}
-\setlength{\emergencystretch}{1.8em}
-\raggedbottom
-\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
-\allowdisplaybreaks[1]
-\newtheoremstyle{mt}{6pt}{5pt}{\itshape}{}{\bfseries\color{deep}}{.}{.5em}{}
-\theoremstyle{mt}
-\newtheorem{theorem}{Theorem}
+\usepackage{xcolor,booktabs,etoolbox}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered,pdfencoding=auto,psdextra]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Potential recovery in planar elliptic growth},pdfkeywords={Elliptic growth, inverse boundary problem, Green function, free boundary}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[3]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par\smallskip
+  \noindent\textbf{2020 Mathematics Subject Classification.}\quad #3.\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{prop}[theorem]{Proposition}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -83,23 +74,16 @@
 \newcommand{\wt}{\widetilde}
 \newcommand{\p}{\partial}
 \newcommand{\link}[2]{\href{#1}{#2}}
-\AtBeginEnvironment{thebibliography}{\small}
-\begin{document}
-\paperhead{Recovering a potential from\texorpdfstring{\\}{ }planar Schr\"odinger growth}
-{Potential recovery in planar elliptic growth}
-{We study what a time-parametrized family of moving boundaries determines
-about a smooth nonnegative Schr\"odinger potential. Infinitely many strictly
-positive potentials produce the same expanding disks from an initial disk
-of positive radius. Conversely, if the areas tend to zero at the start,
-a smooth nested motion determines the potential on its entire union.
-The proof differentiates a Green identity twice and controls the resulting
-integral inequality by constructing the small-time domains on a fixed disk.
-For concentric observations we give an explicit recovery formula without
-assuming radial symmetry of the potential.}
-{Elliptic growth, inverse boundary problem, Green function, free boundary}
-{35R30, 35R35, 35J10}
 
-\section{The inverse problem}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\begin{document}
+
+\paperheading{Recovering a Potential from Planar Schr\"odinger Growth}{Recovering a Potential from Planar Schr\"odinger Growth}
+
+\paperabstract{We study Martin's inverse problem for planar Schr\"odinger growth. If the areas tend to zero at the initial time, a smooth nested motion determines a smooth nonnegative potential throughout the union of the domains. We also recover every derivative of the potential at the pole from the small-time conformal maps. For an initial disk of positive radius we construct infinitely many strictly positive potentials producing the same motion. When the observed boundaries are concentric circles, we give an explicit formula for the potential on the swept annulus without assuming radial symmetry.}{Elliptic growth, inverse boundary problem, Green function, free boundary}{35R30, 35R35, 35J10}
+
+\section{Introduction}
 An expanding boundary can be observed either once, through its instantaneous
 velocity, or throughout an interval of physical time. In the second experiment
 each new domain provides another Green function with the same pole. Martin
@@ -125,11 +109,12 @@ positive speed.
 Write $H_j=-G_{q_j,D(t)}$. Suppose two smooth nonnegative potentials $q_1,q_2$ give the same smooth
 nested bounded planar domains $D(t)$, $0<t<T$, with the same fixed pole $0$
 and outward speed $-\partial_\nu H_j$. If $|D(t)|\to0$ as $t\downarrow0$,
-then $q_1=q_2$ throughout $\bigcup_{0<t<T}D(t)$. This includes a start from a point as in \cite[Theorem 3.5]{M}. If observations instead begin at
+then $q_1=q_2$ throughout $\bigcup_{0<t<T}D(t)$. If observations begin at
 $t_0>0$ and the potentials are known to agree on $D(t_0)$, they agree throughout
 the subsequent motion.
 \end{theorem}
 
+The first assertion includes a start from a point as in \cite[Theorem 3.5]{M}.
 The initial-area condition cannot simply be dropped. We first exhibit an
 infinite-dimensional family of indistinguishable potentials, then recover
 the potential on the annulus swept out by concentric circles. For general
@@ -137,11 +122,13 @@ domains the obstacle is a singular endpoint in time. Sections~\ref{diff}
 and~\ref{startup} give a proof of Theorem~\ref{seed} that does not assume any
 regularity of the rescaled boundaries at that endpoint.
 
-\section{A common motion for every future time}
+\section{Growth of Concentric Disks}
+\subsection{Nonuniqueness in the Initial Disk}
 \begin{theorem}
-There are distinct, strictly positive $C^\infty$ radial potentials on $\R^2$
-which give the same growing disks $D(t)=B_{R(t)}(0)$ for all $t\ge0$, with
-$R(0)=1$. Their difference is supported strictly inside the initial disk.
+There is an infinite-dimensional family of strictly positive smooth radial
+potentials on $\R^2$ producing the same growing disks $D(t)=B_{R(t)}(0)$
+for all $t\ge0$, with $R(0)=1$. All these potentials agree outside
+$\{x:1/4<|x|<1/2\}$.
 \end{theorem}
 \begin{proof}
 Choose a nonzero real radial bump $\psi\in C^\infty_c(\{1/4<|x|<1/2\})$.
@@ -157,41 +144,40 @@ Multiplication by $\psi$ and integration by parts force $\psi=0$, a contradictio
 
 On $B_R$, rotational invariance makes $\partial_\nu G_{q_j,B_R}$ constant
 along the boundary. Green's identity with $h_j$ gives
-\[
+\begin{equation}\label{gr:1}
  1=h_j(0)=\int_{\partial B_R}h_j\,\partial_\nu G_{q_j,B_R}\dd s
    =2\pi R h_j(R)\,\partial_\nu G_{q_j,B_R}.
- \tag{1}
-\]
+\end{equation}
 For every $R\ge1$ this speed is $1/(2\pi R(1+R^2))$ for both potentials.
 Consequently the same family, with exactly the same time parameter, is given by
 \[
- t=\pi(R^2-1)+\tfrac{\pi}{2}(R^4-1),
+ t=\pi(R^2-1)+\frac{\pi}{2}(R^4-1),
  \qquad R(t)=\sqrt{\sqrt{4+2t/\pi}-1}.
- \tag{2}
 \]
 This is smooth and increasing for all $t\ge0$. In particular, the normal
 derivatives coincide at each boundary point for the whole motion.
+
+The map from sufficiently small radial perturbations $\eps\psi$ to
+$q_\eps$ is injective. Indeed, two functions $h$ producing the same
+potential differ by a compactly supported solution of the same homogeneous
+equation. The preceding energy identity forces this difference to vanish.
 \end{proof}
 
-Formula (1) is the radial calculation behind \cite[Theorem 3.6]{M}, with
-$\lambda=h_j^2$. Here positivity is checked directly. Arbitrary sufficiently
-small smooth radial bumps in the indicated annulus yield an infinite-dimensional
-family. Indeed, if two such potentials agree, their corresponding $h$'s differ by a
-compactly supported solution of the same homogeneous equation, hence coincide.
-The initial domain and the differing part of the potentials both lie inside
-every later disk.
+Formula \eqref{gr:1} is the radial calculation in \cite[Theorem 3.6]{M}
+with $\lambda=h_j^2$. The potentials in the construction may differ
+inside the initial disk.
 
-\section{Recovery on every observed circle}
+\subsection{Recovery on the Observed Circles}
 Suppose a smooth $q\ge0$ makes concentric disks grow with pole at the center.
 On the open interval $I$ of observed radii write $v(R)>0$ for the common value
 of the normal speed on $\partial B_R$ and $m(R)=(2\pi Rv(R))^{-1}$.
 
 \begin{theorem}
-No radial hypothesis on $q$ is needed. For all $R\in I$ and $|x|=R$,
-\[
+For every smooth nonnegative potential producing the given concentric motion,
+all $R\in I$ and all $|x|=R$, we have
+\begin{equation}\label{gr:3}
                  q(x)=\frac{m''(R)+m'(R)/R}{m(R)}.
- \tag{3}
-\]
+\end{equation}
 Thus the data determine $q$ throughout the swept annulus. If the observed
 radii fill $(0,R_*)$, they determine $q$ throughout $B_{R_*}$.
 \end{theorem}
@@ -212,11 +198,11 @@ Letting $r\uparrow R$ and using smooth boundary regularity yields
  = \big(m''(R)+m'(R)/R\big)u(0)
  = \frac{m''(R)+m'(R)/R}{m(R)}\,M_u(R).
 \]
-Arbitrariness of $f$ proves (3). Continuity gives the value at the center
+Arbitrariness of $f$ proves \eqref{gr:3}. Continuity gives the value at the center
 when all small radii are observed.
 \end{proof}
 
-\subsection{Comparison with a single boundary measurement}
+\subsection{A Single Boundary Measurement}
 The one-domain statement has a local obstruction. It persists even if one
 observes the Green function on an entire boundary collar.
 For a general smooth bounded connected domain and a fixed pole $w$, take
@@ -233,7 +219,7 @@ equals $G_0$ near the pole and near the entire boundary. The potentials are
 distinct by the same energy argument. This establishes nonuniqueness for the
 fixed-domain formulation, even with the full boundary germ at a single pole.
 
-\section{A differential inequality for the difference of two potentials}\label{diff}
+\section{An Estimate for the Difference of the Potentials}\label{diff}
 We now prove Theorem~\ref{seed}. Use the positive functions $H_j$ of that
 theorem and write $(-\Delta+q_j)H_j=\delta_0$. The two boundary fluxes agree
 pointwise for each observed time. We will use this first for solutions on a
@@ -247,10 +233,10 @@ $a=-2\pi r\partial_\nu H_j$. Write
 \]
 All parameter derivatives of functions on moving domains here are at fixed
 physical $x$. Differentiation removes the fixed pole, so that
-\[
+\begin{equation}\label{gr:4}
  (-\Delta+q_1)K_r=0\ \text{ in } D_r,\qquad
- K_r=-ra\partial_\nu H_1=a^2/(2\pi)\ \text{ on }\p D_r. \tag{4}
-\]
+ K_r=-ra\partial_\nu H_1=a^2/(2\pi)\ \text{ on }\p D_r.
+\end{equation}
 For positive $r$, smooth dependence follows by subtracting a fixed local
 fundamental solution and pulling the regular Dirichlet problem back by a
 smooth deformation fixed near the pole. The boundary formula is the derivative
@@ -272,29 +258,28 @@ from the left yields
 \]
 Take boundary values $f/(f^2+\delta^2)^{1/2}$ and let $\delta\downarrow0$.
 The maximum principle gives $|u|\le1$. Since $A'(R)=\int_{\p D_R} |f|a\,\dd s$,
-\[
+\begin{equation}\label{gr:5}
              A'(R)\le
       \frac{\|\partial_R K_R\|_{L^\infty(D_R)}}{\min_{\p D_R}K_R}\,A(R).
-      \tag{5}
-\]
+\end{equation}
 On compact positive intervals the quotient is bounded. Gronwall's inequality
 already proves the assertion with a known initial region. To start at zero
 we prove next that the quotient is $O(R)$. This is the only step requiring
 information on the geometry near time zero.
 
-\section{Control at the initial point}\label{startup}
+\section{Control at the Initial Point}\label{startup}
 Ross and Witt Nystr\"om \cite[Theorem 2.1]{RW} studied short-time evolution
 from a point for Hele-Shaw flow with variable permeability multiplying a
 Laplace Green function's normal derivative. In the present problem $q$ enters
 the interior equation. We derive the regularity required at the start by
 combining a time integral with a conformal parametrization.
 
-\subsection{The integrated equation}
+\subsection{The Integrated Equation}
 Fix $q=q_1$ and extend $H_1(\cdot,t)$ by zero. When the initial area is zero,
 $U(x,t)=\int_0^t H_1(x,s)\dd s$ has positivity set $D(t)$ and satisfies
-\[
-           (\Delta-q)U=\boldsymbol 1_{\{U>0\}}-t\delta_0. \tag{6}
-\]
+\begin{equation}\label{gr:6}
+           (\Delta-q)U=\boldsymbol 1_{\{U>0\}}-t\delta_0.
+\end{equation}
 Indeed, writing $\widetilde H_1$ for the zero extension, integration by
 parts gives
 \[
@@ -303,19 +288,20 @@ parts gives
 \]
 The boundary measure is the speed times arclength. Time integration of this measure gives $\boldsymbol 1_{D(t)}$
 by transport of volume. The Green functions are bounded above by the one
-at time $t$. Nonnegative compactly supported $L^1_{\rm loc}$ distributional solutions of (6) are unique. The
-difference has bounded right-hand side, hence is locally $H^1$ by elliptic
-regularity. Testing its equation with the difference gives a nonpositive
-energy on the left and a nonnegative integral on the right, forcing equality. More explicitly, for two such solutions $U_1,U_2$,
-put $W=U_1-U_2$. Then
+at time $t$, so the time integral is locally integrable. To prove
+uniqueness, take two compactly supported nonnegative $L^1_{\rm loc}$
+solutions $U_1,U_2$ of \eqref{gr:6}. Their difference $W=U_1-U_2$ has bounded
+right-hand side and hence belongs to $H^1_{\rm loc}$ by elliptic regularity.
+Testing its equation against $W$ gives
 \[
  -\int (|\nabla W|^2+qW^2)\dd x
  =\int W\big(\boldsymbol 1_{\{U_1>0\}}-\boldsymbol 1_{\{U_2>0\}}\big)\dd x\ge0.
 \]
+Thus $\nabla W=0$, and compact support implies $W=0$.
 All supports in this calculation are contained in the common ambient
 open set. The pole cancels, so no singular boundary term is present.
 
-\subsection{A local conformal parametrization}
+\subsection{A Local Conformal Parametrization}
 We construct the solution for small $r$ by a conformal map $x=rF(z)$ on $\D$.
 Require $F(0)=0$, $F'(0)>0$ and take $F$ near the identity in the holomorphic
 $C^{k,\alpha}(\overline\D)$ space, $k\ge4$ and $0<\alpha<1$. Such maps are
@@ -324,13 +310,13 @@ injective. For $v(z)=U(rF(z),\pi r^2)/r^2$ solve the Dirichlet problem
    \Delta v-r^2|F'|^2 q(rF)v=|F'|^2-\pi\delta_0,\qquad v|_{\p\D}=0 .
 \]
 The map $(r,F)\mapsto\partial_\nu v$ into real $C^{k,\alpha}(\p\D)$ is smooth.
-Subtract $-\tfrac12\log|z|$. The remaining source is smooth in the parameters
+Subtract $-\frac{1}{2}\log|z|$. The remaining source is smooth in the parameters
 into $L^p$ for fixed $p>2$, giving smooth dependence in $W^{2,p}$ by Dirichlet
 inversion \cite[Chapters 6 and 9]{GT}. On a boundary collar the data depend smoothly in $C^{k-1,\alpha}$.
 Local boundary Schauder estimates on successively smaller collars give the
 claim, also for the parameter derivatives.
 
-At $(0,\mathrm{id})$ the solution is $(|z|^2-1)/4-\tfrac12\log|z|$ and has zero
+At $(0,\mathrm{id})$ the solution is $(|z|^2-1)/4-\frac{1}{2}\log|z|$ and has zero
 normal derivative. In a variation $h$ of $F$, $\Delta\dot v=2\Re h'$ with
 zero trace. Thus $\dot v=(|z|^2-1)\Re(h/z)/2$, giving
 $D_F(\partial_\nu v)h=\Re(h/z)$ on the circle. This is an isomorphism.
@@ -341,11 +327,11 @@ $h(0)=0$, $\Im h'(0)=0$.
 The implicit function theorem gives $F_r=\mathrm{id}+O(r^2)$ smoothly, since
 the first $r$ derivative of the equation vanishes at zero.
 
-\subsection{Identification with the given domains}
+\subsection{Identification with the Given Domains}
 This $v$ is positive inside. At the boundary $v=\nabla v=0$ and
 $\partial_{\nu\nu}v=|F_r'|^2$ uniformly positive, while positivity elsewhere
 follows from convergence after subtracting the logarithm. Zero extension
-therefore gives (6) with no boundary measure. Uniqueness forces
+therefore gives \eqref{gr:6} with no boundary measure. Uniqueness forces
 $D_r=rF_r(\D)$. The equality of the positivity sets is pointwise away
 from the pole by continuity. For $|z|=1$ the outward normal is
 $zF_r'(z)/|F_r'(z)|$, and hence
@@ -353,22 +339,60 @@ $zF_r'(z)/|F_r'(z)|$, and hence
  a(rF_r(z))=\Re\!\left[(F_r(z)+r\partial_rF_r(z))
        \overline{\frac{zF_r'(z)}{|F_r'(z)|}}\right]=1+O(r^2).
 \]
-By (4), in these coordinates $K_r$ solves the homogeneous pulled-back
+By \eqref{gr:4}, in these coordinates $K_r$ solves the homogeneous pulled-back
 equation with boundary data $a^2/(2\pi)$. Thus
 $K_r\circ(rF_r)=1/(2\pi)+O(r^2)$ smoothly in $C^1$. In particular the parameter derivative
 of the pullback is $O(r)$ and its spatial gradient is $O(r^2)$.
 Differentiating $x=rF_r(z)$ with $x$ fixed gives $\partial_r z=O(1/r)$.
 The chain rule yields $\|\partial_r K_r\|_\infty=O(r)$, and the denominator
-in (5) is bounded away from zero.
-Now (5) and $A(0+)=0$ prove Theorem \ref{seed}. \hfill\qedsymbol
+in \eqref{gr:5} is bounded away from zero.
+Applying Gronwall's inequality to \eqref{gr:5} on $[r_0,R]$ and letting
+$r_0\downarrow0$ gives $A(R)=0$, since $A(r_0)\to0$ and the coefficient
+in \eqref{gr:5} is integrable at zero. This proves Theorem~\ref{seed}.\hfill\qedsymbol
 
-\section{Reading two coefficients from small domains}
-The argument also gives direct information at the pole. The observed domain
-fixes the map $F_r$ by the normalization at zero, so its first two Taylor
-coefficients in $z$ are observables. In the normalized coordinates let
-$c=q_{x_1}(0)-i q_{x_2}(0)$. Then
+\section{Recovery of the Derivatives at the Pole}
+The normalized map $F_r$ is determined by the observed domain. We show
+that its Taylor coefficients in $r$ recover all derivatives of the
+potential at the pole. This gives a local reconstruction in addition to
+the uniqueness assertion of Theorem~\ref{seed}.
+
+\begin{proposition}
+For each integer $k\ge0$, the Taylor coefficients of $F_r$ in $r$ up to
+order $k+2$ determine all partial derivatives of $q$ at $0$ up to order $k$.
+\end{proposition}
+\begin{proof}
+Let $Q_k$ be the homogeneous term of degree $k$ in the Taylor expansion of
+$q$ at zero. We proceed by induction on $k$. Assume that the terms of lower
+degree have been determined, with no assumption when $k=0$.
+The equation for $v$ in the disk can be written as
 \[
- F_r(z)=z-\tfrac{q(0)}{16}r^2z-\tfrac{c}{96}r^3 z^2+O(r^4).
+ \Delta v=|F_r'|^2-\pi\delta_0+r^2|F_r'|^2q(rF_r)v .
+\]
+The zero trace determines the coefficients of $v$ through order $k+1$
+successively, since the term containing $q$ has a factor $r^2$.
+At order $k+2$, all terms on the right are known except
+$Q_k(z)v_0(z)$, where $v_0(z)=(|z|^2-1)/4-\frac{1}{2}\log|z|$.
+Here we used $F_0(z)=z$. The smooth dependence proved in
+Section~\ref{startup} justifies these finite expansions.
+
+The normal derivative of $v$ vanishes on the circle for every $r$.
+Consequently the known terms determine the normal derivative of the
+zero-trace solution $w$ of $\Delta w=Q_kv_0$. For each integer $m$,
+test against the harmonic function $s^{|m|}e^{-im\theta}$, where
+$z=se^{i\theta}$. Green's identity shows that the $m$th Fourier
+coefficient of $\partial_\nu w$ equals the corresponding coefficient of
+$Q_k(e^{i\theta})$ times
+\[
+ \int_0^1 s^{k+|m|+1}v_0(s)\dd s
+    =\frac{1}{a^2(a+2)},\qquad a=k+|m|+2 .
+\]
+Each factor is positive. Hence $Q_k$ is determined on the circle and,
+by homogeneity, on the plane.
+\end{proof}
+
+For example, put $c=q_{x_1}(0)-i q_{x_2}(0)$. Then
+\[
+ F_r(z)=z-\frac{q(0)}{16}r^2z-\frac{c}{96}r^3 z^2+O(r^4).
 \]
 Indeed to orders two and three the extra sources in the equation for $\Delta v$
 are $q(0)v_0$ and $\Re(cz)v_0$, with $v_0$ the unperturbed solution. Their
@@ -378,12 +402,14 @@ integrals are $1/16$ and $1/96$. Cancel them with the displayed isomorphism.
 Thus the initial radial correction recovers the value of the potential,
 and the first asymmetric correction recovers its gradient.
 
-\Needspace{13\baselineskip}
-\section*{Acknowledgment}
-{\small This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par}
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
 
-\section*{Declaration on the Use of Generative AI}
-{\small\hyphenpenalty=10000 This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
 
 \begin{thebibliography}{9}
 \bibitem{GT} D. Gilbarg and N.~S. Trudinger,
